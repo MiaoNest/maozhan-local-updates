@@ -13,7 +13,6 @@
 
 const fs = require('fs');
 const SteamUser = require('steam-user');
-const SteamSession = require('steam-session');
 
 const APP_ID = 2868840;
 const DEPOT_ID = 2868840;
@@ -44,25 +43,7 @@ function pickIds() {
   return Array.from(ids).slice(0, LIMIT);
 }
 
-async function getAccessToken() {
-  if (REFRESH_TOKEN) {
-    const session = new SteamSession.LoginSession();
-    session.on('steamGuard', function (domain, callback) {
-      // 有 shared_secret 时可以在这里本地算 TOTP；没有就交给交互式登录
-      const code = require('steam-totp').generateAuthCode(SHARED_SECRET);
-      log('steamGuard requested for', domain || 'mobile');
-      callback(code);
-    });
-    await session.startWithRefreshToken(REFRESH_TOKEN);
-    const r = await session.getWebCookies();
-    log('refresh-token login ok, cookies=' + r.length);
-    return true;
-  }
-  throw new Error('STEAM_REFRESH_TOKEN is empty');
-}
-
 async function main() {
-  await getAccessToken();
   const user = new SteamUser();
   user.on('error', function (e) { log('steam error', e.message); });
   await user.logOn({ refreshToken: REFRESH_TOKEN });
