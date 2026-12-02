@@ -14,6 +14,7 @@
 const fs = require('fs');
 const SteamUser = require('steam-user');
 
+const UA = 'maozhan-ops/1.0';
 const APP_ID = 2868840;
 const DEPOT_ID = 2868840;
 const LIMIT = Number(process.env.REFRESH_LIMIT || 60);
@@ -54,7 +55,11 @@ async function main() {
 
   let depotKey = null;
   try {
-    depotKey = (await user.getDepotDecryptionKey(DEPOT_ID, APP_ID)).key.toString('base64');
+    const dk = await Promise.race([
+      user.getDepotDecryptionKey(DEPOT_ID, APP_ID),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('depotKey timeout')), 20000)),
+    ]);
+    depotKey = dk.key.toString('base64');
     log('depot key fetched (constant per app, cached in repo)');
   } catch (e) {
     log('depot key failed:', e.message);
