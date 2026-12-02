@@ -1,0 +1,45 @@
+name: refresh-workshop-descriptors
+
+on:
+  schedule:
+    # requestCode 只有 10 分钟寿命，所以 7 分钟刷一次（Actions cron 最小 5 分钟）
+    - cron: '*/7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-descriptors
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install deps
+        run: npm init -y > /dev/null 2>&1; npm i --silent steam-user steam-session steam-totp
+
+      - name: Refresh descriptors
+        env:
+          STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
+          STEAM_SHARED_SECRET: ${{ secrets.STEAM_SHARED_SECRET }}
+          REFRESH_LIMIT: '60'
+        run: node scripts/refresh_descriptors.js
+
+      - name: Publish to the descriptors branch
+        run: |
+          git config user.name "maozhan-bot"
+          git config user.email "maozhan-bot@users.noreply.github.com"
+          # 单独一条分支，主分支历史保持干净；force push 只保留最新一份快照
+          git checkout --orphan descriptors-tmp 2>/dev/null || git checkout descriptors-tmp
+          git add -f descriptors.json branches.json hot-ids.json 2>/dev/null || true
+          git commit -m "chore: descriptors $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
+          git push --force origin HEAD:descriptors
