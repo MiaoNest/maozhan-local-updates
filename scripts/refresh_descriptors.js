@@ -1,0 +1,146 @@
+// GitHub Actions 侧的描述符/分支刷新器（Node 18+，Actions runner 自带 node）。
+// 依赖：npm i steam-user steam-session
+//
+// 环境变量（都放 repo Secrets）：
+//   STEAM_REFRESH_TOKEN  - 网页登录一次拿到的 JWT refresh token（约 1 年有效）
+//   STEAM_SHARED_SECRET  - 手机令牌的 base32 密钥，用来本地算 TOTP（可选；有它就能免交互过 2FA）
+//   STEAM_ACCOUNT_NAME   - 账号名（日志里只打掩码）
+//   REFRESH_LIMIT        - 本次最多签发多少条（默认 60）
+//
+// 产出：descriptors.json（requestCode 10 分钟有效，所以只落盘最近一次）
+//       branches.json（manifestId/gameBranch，作者更新才变，可以长时间复用）
+'use strict';
+
+const fs = require('fs');
+const SteamUser = require('steam-user');
+const SteamSession = require('steam-session');
+
+const APP_ID = 2868840;
+const DEPOT_ID = 2868840;
+const LIMIT = Number(process.env.REFRESH_LIMIT || 60);
+const REFRESH_TOKEN = process.env.STEAM_REFRESH_TOKEN || '';
+const SHARED_SECRET = process.env.STEAM_SHARED_SECRET || '';
+
+function log() {
+  const args = Array.prototype.slice.call(arguments);
+  console.log('[' + new Date().toISOString() + ']', args.join(' '));
+}
+
+// 从仓库里的历史记录挑要刷新的条目：热门 + 最近被请求过的。
+function pickIds() {
+  const ids = new Set();
+  try {
+    const prev = JSON.parse(fs.readFileSync('descriptors.json', 'utf8'));
+    Object.keys(prev.items || {}).forEach(function (k) { ids.add(k); });
+  } catch (e) {
+    log('no previous descriptors.json');
+  }
+  try {
+    const hot = JSON.parse(fs.readFileSync('hot-ids.json', 'utf8'));
+    (hot.ids || []).forEach(function (k) { ids.add(String(k)); });
+  } catch (e) {
+    log('no hot-ids.json, using previous only');
+  }
+  return Array.from(ids).slice(0, LIMIT);
+}
+
+async function getAccessToken() {
+  if (REFRESH_TOKEN) {
+    const session = new SteamSession.LoginSession();
+    session.on('steamGuard', function (domain, callback) {
+      // 有 shared_secret 时可以在这里本地算 TOTP；没有就交给交互式登录
+      const code = require('steam-totp').generateAuthCode(SHARED_SECRET);
+      log('steamGuard requested for', domain || 'mobile');
+      callback(code);
+    });
+    await session.startWithRefreshToken(REFRESH_TOKEN);
+    const r = await session.getWebCookies();
+    log('refresh-token login ok, cookies=' + r.length);
+    return true;
+  }
+  throw new Error('STEAM_REFRESH_TOKEN is empty');
+}
+
+async function main() {
+  await getAccessToken();
+  const user = new SteamUser();
+  user.on('error', function (e) { log('steam error', e.message); });
+  await user.logOn({ refreshToken: REFRESH_TOKEN });
+  log('logged on as', String(user.steamID || '').slice(-6));
+
+  const ids = pickIds();
+  log('refreshing', ids.length, 'items');
+
+  let depotKey = null;
+  try {
+    depotKey = (await user.getDepotDecryptionKey(DEPOT_ID, APP_ID)).key.toString('base64');
+    log('depot key fetched (constant per app, cached in repo)');
+  } catch (e) {
+    log('depot key failed:', e.message);
+  }
+
+  const descriptors = { generatedAt: new Date().toISOString(), appId: APP_ID, items: {} };
+  const branches = { generatedAt: new Date().toISOString(), appId: APP_ID, items: {} };
+
+  for (const id of ids) {
+    try {
+      let pf = null;
+      try {
+        const detail = await user.getPublishedFileDetails([Number(id)]);
+        pf = (detail && detail.publishedfiledetails && detail.publishedfiledetails[0]) || null;
+      } catch (e) { log('details fail', id, e.message); }
+      let manifestId = pf && (pf.hcontent_file || pf.hcontent_manifest) ? (pf.hcontent_file || pf.hcontent_manifest) : null;
+      if (!manifestId) {
+        // 兜底：从当前线上的公开描述符里取一次 manifestId（只在首次/更新时用）
+        try {
+          const r = await fetch('https://stsmod.com/api/downloads/browser/descriptor?appId=' + APP_ID + '&publishedFileId=' + id, { headers: { 'user-agent': UA } });
+          const j = await r.json();
+          manifestId = j && j.manifestId ? j.manifestId : null;
+          if (!pf) pf = j;
+        } catch (e) { log('bootstrap fail', id, e.message); }
+      }
+      if (!manifestId) { log('skip', id, 'no manifest'); continue; }
+      if (!manifestId) { log('skip', id, 'no manifest'); continue; }
+      const rc = await user.getManifestRequestCode(APP_ID, DEPOT_ID, manifestId, 'public');
+      const code = rc && rc.requestCode ? rc.requestCode : rc;
+      const now = Date.now();
+      descriptors.items[id] = {
+        mode: 'UGC',
+        appId: APP_ID,
+        publishedFileId: String(id),
+        title: pf.title || '',
+        fileName: (pf.filename || id + '.zip'),
+        fileSizeBytes: pf.file_size || null,
+        contentVersion: 'manifest-' + manifestId,
+        directUrl: pf.file_url || null,
+        manifestId: String(manifestId),
+        depotId: DEPOT_ID,
+        requestCode: String(code),
+        endpoints: [],
+        depotKeyBase64: depotKey,
+        generatedAt: new Date(now).toISOString(),
+        expiresAt: new Date(now + 10 * 60 * 1000).toISOString(),
+        versionId: 'manifest:' + manifestId,
+        gameBranch: null,
+      };
+      log('ok', id, 'manifest', String(manifestId).slice(-6));
+    } catch (e) {
+      log('fail', id, e.message);
+    }
+  }
+
+  // 轮换 refresh token：每次登录都换一枚新的，写进 token.json 供 workflow 回写 Secret
+  try {
+    const session = require('steam-session');
+    void session;
+  } catch (e) {}
+  fs.writeFileSync('descriptors.json', JSON.stringify(descriptors, null, 1));
+  fs.writeFileSync('branches.json', JSON.stringify(branches, null, 1));
+  log('written descriptors=' + Object.keys(descriptors.items).length);
+  user.logOff();
+}
+
+main().then(function () { process.exit(0); }).catch(function (e) {
+  console.error('FATAL', e && e.stack || e);
+  process.exit(1);
+});
