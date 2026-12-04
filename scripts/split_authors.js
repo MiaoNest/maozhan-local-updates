@@ -16,8 +16,8 @@ function main() {
     if (!v) continue;
     const name = v.name || v[0] || '';
     if (!name) continue;
-    const p = String(id).slice(0, 3);
-    if (p.length < 3) continue;
+    const p = String(id).slice(-2);
+    if (p.length < 2) continue;
     if (!buckets.has(p)) buckets.set(p, {});
     buckets.get(p)[id] = v.avatar ? { name: name, avatar: v.avatar } : { name: name };
     total++;
