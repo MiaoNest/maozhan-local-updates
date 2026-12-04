@@ -83,8 +83,10 @@ async function fetchGuardCode() {
   s.on('authenticated', async function () {
     try {
       const cookies = await s.getWebCookies();
-      const header = cookies.join('; ');
-      log('cookies: ' + cookies.length + ' bytes=' + header.length);
+      // 只保留 Worker 需要的两条，避免超过 secret 长度限制
+      const keep = cookies.filter(function (c) { return /^(steamLoginSecure|sessionid)=/.test(String(c)); });
+      const header = keep.join('; ');
+      log('cookies: ' + cookies.length + ' kept=' + keep.length + ' bytes=' + header.length);
       if (!/steamLoginSecure/.test(header)) { log('no steamLoginSecure'); process.exit(2); }
       const r = await putSecret('STEAM_WEB_COOKIE', header);
       log('secret write: ' + r.status);
