@@ -71,6 +71,53 @@ async function fetchGuardCode() {
   return null;
 }
 
+
+async function crawlComments(header) {
+  const fs2 = require('fs');
+  const idsFile = 'hot-ids.json';
+  if (!fs2.existsSync(idsFile)) { log('no hot-ids.json, skip crawl'); return; }
+  const ids = (JSON.parse(fs2.readFileSync(idsFile, 'utf8')).ids || []).slice(0, 60);
+  fs2.mkdirSync('comments', { recursive: true });
+  let ok = 0, fail = 0;
+  for (const id of ids) {
+    try {
+      const r = await fetch('https://steamcommunity.com/sharedfiles/filedetails/comments/' + id, {
+        headers: {
+          'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+          cookie: header,
+          referer: 'https://steamcommunity.com/sharedfiles/filedetails/?id=' + id,
+          accept: 'text/html,application/xhtml+xml',
+        },
+      });
+      if (!r.ok) { fail++; await new Promise(function (x) { setTimeout(x, 1500); }); continue; }
+      const html = await r.text();
+      const items = parseBlocks(html);
+      if (items.length) { fs2.writeFileSync('comments/' + id + '.json', JSON.stringify({ id: id, fetchedAt: new Date().toISOString(), total: items.length, items: items })); ok++; }
+      await new Promise(function (x) { setTimeout(x, 900); });
+    } catch (e) { fail++; }
+  }
+  log('crawl done ok=' + ok + ' fail=' + fail);
+}
+
+function parseBlocks(html) {
+  const items = [];
+  const parts = html.split(/<div[^>]*class="commentthread_comment(?:\s[^"]*)?"[^>]*id="comment_(\d+)"/);
+  for (let i = 1; i < parts.length; i += 2) {
+    const cid = parts[i], chunk = parts[i + 1] || '';
+    const t = /<div[^>]*class="commentthread_comment_text"[^>]*>([\s\S]*?)<\/div>/.exec(chunk);
+    if (!t) continue;
+    const text = t[1].replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+    if (!text) continue;
+    const sid = (/\/profiles\/(\d{17})/.exec(chunk) || [])[1] || '';
+    const nm = /class="[^"]*commentthread_author_link[^"]*"[^>]*>([\s\S]*?)<\/a>/.exec(chunk);
+    const name = nm ? nm[1].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim() : '';
+    const ts = Number((/data-timestamp="(\d+)"/.exec(chunk) || [])[1] || 0);
+    const av = (/<div class="commentthread_comment_avatar[^"]*">([\s\S]*?)<\/div>\s*<div class="author_name_group"/.exec(chunk) || [])[1] || '';
+    const imgs = (av.match(/<img[^>]*>/g) || []).map(function (tag) { let u = (/src="([^"]+)"/.exec(tag) || [])[1] || (/srcset="([^"\s]+)/.exec(tag) || [])[1] || ''; return u; }).filter(Boolean);
+    items.push({ id: cid, author: name.slice(0, 32), steamId: sid, avatar: imgs.length ? imgs[imgs.length - 1] : '', ts: ts ? new Date(ts * 1000).toISOString() : null, tsText: '', text: text.slice(0, 1200) });
+  }
+  return items;
+}
 (async function main() {
   if (!ACC || !PASS) { log('no reader account configured, skip'); return; }
   if (!CF_TOKEN || !CF_ACC) { log('no CF credentials, skip'); return; }
@@ -99,6 +146,7 @@ async function fetchGuardCode() {
       log('cookies: ' + cookies.length + ' kept=' + keep.length + ' bytes=' + header.length);
       log('names: ' + Object.keys(pick).join(','));
       if (!/steamLoginSecure/.test(header)) { log('no steamLoginSecure'); process.exit(2); }
+      await crawlComments(header).catch(function (e) { log('crawl failed: ' + e.message); });
       const r = await putSecret('STEAM_WEB_COOKIE', header);
       log('secret write: ' + r.status);
       if (r.status !== 200 && r.status !== 201) { log(r.body); process.exit(4); }
