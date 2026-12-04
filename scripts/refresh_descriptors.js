@@ -47,6 +47,10 @@ function pickIds() {
 async function main() {
   const user = new SteamUser();
   user.on('error', function (e) { log('steam error', e.message); });
+  // Steam 每次 logOn 都可能轮换 refresh token，抓到就写盘，交给 workflow 回写 Secret
+  user.on('refreshToken', function (tok) {
+    try { fs.writeFileSync('new_refresh_token.txt', tok, 'utf8'); log('rotated refresh token captured'); } catch (e) {}
+  });
   await user.logOn({ refreshToken: REFRESH_TOKEN });
   log('logged on as', String(user.steamID || '').slice(-6));
 
