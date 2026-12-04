@@ -95,9 +95,9 @@ async function fetchGuardCode() {
   const start = await s.startWithCredentials({ accountName: ACC, password: PASS });
   if (start.actionRequired) {
     const types = (start.validActions || []).map(function (a) { return a.type; });
-    const names = { 1: 'EmailCode(邮件码)', 2: 'DeviceCode(手机动态码)', 3: 'DeviceConfirmation(手机确认)', 4: 'EmailConfirmation(邮件确认)', 5: 'MachineToken' };
+    const names = { 1: 'None', 2: 'EmailCode(邮件码)', 3: 'DeviceCode(手机动态码)', 4: 'DeviceConfirmation(手机确认)', 5: 'EmailConfirmation', 6: 'MachineToken', 7: 'LegacyMachineAuth' };
     log('action required: ' + types.map(function (t) { return t + '=' + (names[t] || '?'); }).join(', '));
-    if (types.indexOf(2) >= 0) { log('需要手机确认，无法无人值守'); process.exit(5); }
+    if (types.indexOf(3) >= 0 || types.indexOf(4) >= 0) { log('需要手机动态码/手机确认，无法无人值守'); process.exit(5); }
   }
   setTimeout(function () { log('timeout'); process.exit(6); }, 180000);
 })().catch(function (e) { log('fatal', e.message); process.exit(7); });
