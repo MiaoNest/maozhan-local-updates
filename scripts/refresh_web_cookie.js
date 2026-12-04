@@ -76,11 +76,16 @@ async function fetchGuardCode(sinceMs) {
 
 async function crawlComments(header) {
   const fs2 = require('fs');
-  const idsFile = 'hot-ids.json';
-  if (!fs2.existsSync(idsFile)) { log('no hot-ids.json, skip crawl'); return; }
-  const ids = (JSON.parse(fs2.readFileSync(idsFile, 'utf8')).ids || []).slice(0, 60);
+  const hotFile = 'hot-ids.json';
+  if (!fs2.existsSync(hotFile)) { log('no hot-ids.json, skip crawl'); return; }
+  const hot = (JSON.parse(fs2.readFileSync(hotFile, 'utf8')).ids || []);
+  // 优先重试上次失败的，再补热门
+  let pending = [];
+  try { if (fs2.existsSync('comments/pending.json')) pending = JSON.parse(fs2.readFileSync('comments/pending.json', 'utf8')).ids || []; } catch (e) {}
+  const ids = Array.from(new Set(pending.concat(hot))).slice(0, 20);
   fs2.mkdirSync('comments', { recursive: true });
-  let ok = 0, fail = 0;
+  const failed = [];
+  let ok = 0;
   for (const id of ids) {
     try {
       const r = await fetch('https://steamcommunity.com/sharedfiles/filedetails/comments/' + id, {
@@ -91,16 +96,19 @@ async function crawlComments(header) {
           accept: 'text/html,application/xhtml+xml',
         },
       });
-      if (!r.ok) { fail++; await new Promise(function (x) { setTimeout(x, 1500); }); continue; }
+      if (!r.ok) { failed.push(id); await new Promise(function (x) { setTimeout(x, 2000); }); continue; }
       const html = await r.text();
       const items = parseBlocks(html);
-      if (items.length) { fs2.writeFileSync('comments/' + id + '.json', JSON.stringify({ id: id, fetchedAt: new Date().toISOString(), total: items.length, items: items })); ok++; }
-      await new Promise(function (x) { setTimeout(x, 900); });
-    } catch (e) { fail++; }
+      if (items.length) {
+        fs2.writeFileSync('comments/' + id + '.json', JSON.stringify({ id: id, fetchedAt: new Date().toISOString(), total: items.length, items: items }));
+        ok++;
+      } else failed.push(id);
+      await new Promise(function (x) { setTimeout(x, 1200); });
+    } catch (e) { failed.push(id); }
   }
-  log('crawl done ok=' + ok + ' fail=' + fail);
+  fs2.writeFileSync('comments/pending.json', JSON.stringify({ updatedAt: new Date().toISOString(), ids: failed.slice(0, 200) }));
+  log('crawl done ok=' + ok + ' fail=' + failed.length + ' pending=' + failed.length);
 }
-
 function parseBlocks(html) {
   const items = [];
   const parts = html.split(/<div[^>]*class="commentthread_comment(?:\s[^"]*)?"[^>]*id="comment_(\d+)"/);
