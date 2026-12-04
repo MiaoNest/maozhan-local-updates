@@ -25,16 +25,19 @@ async function fetchGuardCodeOnce() {
     const lock = await client.getMailboxLock('INBOX');
     try {
       // 最近 10 分钟内的 Steam 邮件
-      const since = new Date(Date.now() - 10 * 60 * 1000);
+      const since = new Date(Date.now() - 5 * 60 * 1000);
+      const msgs = [];
+      for await (const msg of client.fetch({ since: since }, { envelope: true, source: true })) msgs.push(msg);
+      msgs.sort(function (a, b) { return new Date(b.envelope.date || 0) - new Date(a.envelope.date || 0); });
       let code = null;
-      for await (const msg of client.fetch({ since: since }, { envelope: true, source: true })) {
+      for (const msg of msgs) {
         const from = (msg.envelope.from || []).map(function (a) { return (a.address || '').toLowerCase(); }).join(',');
         if (from.indexOf('steampowered.com') < 0) continue;
         const body = msg.source ? msg.source.toString('utf8') : '';
         const flat = body.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
         const near = /(?:Steam Guard[^A-Z0-9]{0,40}|code[^A-Z0-9]{0,20}|验证码[^A-Z0-9]{0,10})([A-Z0-9]{5})(?![A-Z0-9])/i.exec(flat);
         const any = near || /(?:^|[^A-Za-z0-9])([A-Z0-9]{5})(?:[^A-Za-z0-9]|$)/.exec(flat);
-        if (any) { code = any[1].toUpperCase(); }
+        if (any) { code = any[1].toUpperCase(); log('using code from ' + String(msg.envelope.date || '').slice(0, 25) + ': ' + code); break; }
       }
       return code;
     } finally { lock.release(); }
@@ -105,7 +108,7 @@ async function fetchGuardCode() {
       const code = await fetchGuardCode();
       if (!code) { log('no code found in mailbox'); process.exit(3); }
       log('code acquired, submitting');
-      try { await s.submitSteamGuardCode(code); } catch (e) { log('submit failed: ' + e.message); process.exit(4); }
+      try { await s.submitSteamGuardCode(code); log('code submitted ok'); } catch (e) { log('submit failed: ' + e.message + ' eresult=' + (e.eresult || '')); process.exit(4); }
     }
   }
   setTimeout(function () { log('timeout'); process.exit(6); }, 300000);
