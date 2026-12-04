@@ -35,6 +35,13 @@ jobs:
           REFRESH_LIMIT: '60'
         run: node scripts/refresh_descriptors.js
 
+      - name: Persist rotated refresh token
+        if: ${{ hashFiles('new_refresh_token.txt') != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          gh secret set STEAM_REFRESH_TOKEN --repo ${{ github.repository }} --body "$(cat new_refresh_token.txt)" && echo 'secret updated'
+
       - name: Publish to the descriptors branch
         run: |
           git config user.name "maozhan-bot"
