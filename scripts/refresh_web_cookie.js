@@ -13,7 +13,7 @@ const WORKER = 'spire-workshop';
 
 function log() { console.log.apply(console, arguments); }
 
-async function fetchGuardCode() {
+async function fetchGuardCodeOnce() {
   const host = process.env.STEAM_READER_IMAP_HOST || 'imap.gmail.com';
   const user = process.env.STEAM_READER_IMAP_USER || '';
   const pass = process.env.STEAM_READER_IMAP_PASS || '';
@@ -31,8 +31,10 @@ async function fetchGuardCode() {
         const from = (msg.envelope.from || []).map(function (a) { return (a.address || '').toLowerCase(); }).join(',');
         if (from.indexOf('steampowered.com') < 0) continue;
         const body = msg.source ? msg.source.toString('utf8') : '';
-        const m = /(?:[^A-Za-z0-9])([A-Z0-9]{5})(?:[^A-Za-z0-9]|$)/.exec(body.replace(/<[^>]+>/g, ' '));
-        if (m) { code = m[1]; }
+        const flat = body.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+        const near = /(?:Steam Guard[^A-Z0-9]{0,40}|code[^A-Z0-9]{0,20}|验证码[^A-Z0-9]{0,10})([A-Z0-9]{5})(?![A-Z0-9])/i.exec(flat);
+        const any = near || /(?:^|[^A-Za-z0-9])([A-Z0-9]{5})(?:[^A-Za-z0-9]|$)/.exec(flat);
+        if (any) { code = any[1].toUpperCase(); }
       }
       return code;
     } finally { lock.release(); }
@@ -57,12 +59,21 @@ function putSecret(name, value) {
   });
 }
 
+async function fetchGuardCode() {
+  for (let i = 0; i < 24; i++) {
+    const c = await fetchGuardCodeOnce().catch(function (e) { log('imap attempt ' + i + ' failed: ' + e.message); return null; });
+    if (c) return c;
+    await new Promise(function (r) { setTimeout(r, 5000); });
+  }
+  return null;
+}
+
 (async function main() {
   if (!ACC || !PASS) { log('no reader account configured, skip'); return; }
   if (!CF_TOKEN || !CF_ACC) { log('no CF credentials, skip'); return; }
   const s = new LoginSession(EAuthTokenPlatformType.WebBrowser);
-  s.on('steamGuard', function (domain, callback) {
-    log('steam guard required, fetching code from mailbox (domain=' + (domain || 'app') + ')');
+  s.on('steamGuard', function (domain, callback, lastCodeWrong) {
+    log('steam guard required (domain=' + (domain || 'app') + ', lastCodeWrong=' + !!lastCodeWrong + '), polling mailbox…');
     fetchGuardCode().then(function (code) {
       if (!code) { log('no code found'); process.exit(3); }
       log('code acquired'); callback(code);
@@ -84,7 +95,8 @@ function putSecret(name, value) {
   const start = await s.startWithCredentials({ accountName: ACC, password: PASS });
   if (start.actionRequired) {
     const types = (start.validActions || []).map(function (a) { return a.type; });
-    log('action required: ' + JSON.stringify(types));
+    const names = { 1: 'EmailCode(邮件码)', 2: 'DeviceCode(手机动态码)', 3: 'DeviceConfirmation(手机确认)', 4: 'EmailConfirmation(邮件确认)', 5: 'MachineToken' };
+    log('action required: ' + types.map(function (t) { return t + '=' + (names[t] || '?'); }).join(', '));
     if (types.indexOf(2) >= 0) { log('需要手机确认，无法无人值守'); process.exit(5); }
   }
   setTimeout(function () { log('timeout'); process.exit(6); }, 180000);
