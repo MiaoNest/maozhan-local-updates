@@ -98,6 +98,13 @@ async function fetchGuardCode() {
     const names = { 1: 'None', 2: 'EmailCode(邮件码)', 3: 'DeviceCode(手机动态码)', 4: 'DeviceConfirmation(手机确认)', 5: 'EmailConfirmation', 6: 'MachineToken', 7: 'LegacyMachineAuth' };
     log('action required: ' + types.map(function (t) { return t + '=' + (names[t] || '?'); }).join(', '));
     if (types.indexOf(3) >= 0 || types.indexOf(4) >= 0) { log('需要手机动态码/手机确认，无法无人值守'); process.exit(5); }
+    if (types.indexOf(2) >= 0) {
+      log('email code required, polling mailbox…');
+      const code = await fetchGuardCode();
+      if (!code) { log('no code found in mailbox'); process.exit(3); }
+      log('code acquired, submitting');
+      try { await s.submitSteamGuardCode(code); } catch (e) { log('submit failed: ' + e.message); process.exit(4); }
+    }
   }
-  setTimeout(function () { log('timeout'); process.exit(6); }, 180000);
+  setTimeout(function () { log('timeout'); process.exit(6); }, 300000);
 })().catch(function (e) { log('fatal', e.message); process.exit(7); });
