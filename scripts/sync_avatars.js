@@ -23,8 +23,17 @@ async function bget(u) { const r = await fetch(u, { headers: { 'user-agent': UA 
     try { d = await jget(API + '/comments?publishedFileId=' + id + '&count=10'); } catch (e) { console.error('comments fail ' + id + ': ' + e.message); continue; }
     for (const it of (d.items || [])) {
       const sid = String(it.steamId || '').replace(/\D/g, '');
-      const av = String(it.avatar || '');
-      if (!sid || !av) continue;
+      let av = String(it.avatar || '');
+      if (!av && sid) {
+        try {
+          const r = await fetch('https://steamcommunity.com/profiles/' + sid + '/?xml=1', { headers: { 'user-agent': UA, 'accept-language': 'zh-CN,zh;q=0.9' } });
+          const xml = await r.text();
+          const m = /<avatarFull>\s*<!\[CDATA\[([^\]]+)\]\]>/i.exec(xml) || /<avatarMedium>\s*<!\[CDATA\[([^\]]+)\]\]>/i.exec(xml);
+          if (m) av = m[1].trim();
+        } catch (e) { /* 忽略，下一轮再试 */ }
+      }
+      if (!sid) continue;
+      if (!av) { failed++; continue; }
       seen++;
       if (have.has(sid)) continue;
       if (added >= MAX_NEW) break;
