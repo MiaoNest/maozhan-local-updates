@@ -5,7 +5,7 @@ const path = require('path');
 
 const API = 'https://stsmod.com/api/workshop';
 const DIR = 'avatars';
-const MAX_NEW = Number(process.env.MAX_NEW || 80);
+const MAX_NEW = Number(process.env.MAX_NEW || 260);
 
 const UA = 'maozhan-avatar-sync/1.0';
 async function jget(u) { const r = await fetch(u, { headers: { 'user-agent': UA } }); if (!r.ok) throw new Error(u + ' -> ' + r.status); return r.json(); }
@@ -13,7 +13,7 @@ async function bget(u) { const r = await fetch(u, { headers: { 'user-agent': UA 
 
 (async () => {
   const hot = JSON.parse(fs.readFileSync('hot-ids.json', 'utf8'));
-  const ids = (hot.ids || []).slice(0, 60);
+  const ids = (hot.ids || []).slice(0, 120);
   fs.mkdirSync(DIR, { recursive: true });
   const have = new Set(fs.readdirSync(DIR).filter((f) => f.endsWith('.jpg')).map((f) => f.replace('.jpg', '')));
   let added = 0, seen = 0, failed = 0;
