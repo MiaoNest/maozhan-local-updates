@@ -13,7 +13,7 @@ const WORKER = 'spire-workshop';
 
 function log() { console.log.apply(console, arguments); }
 
-async function fetchGuardCodeOnce() {
+async function fetchGuardCodeOnce(sinceMs) {
   const host = process.env.STEAM_READER_IMAP_HOST || 'imap.gmail.com';
   const user = process.env.STEAM_READER_IMAP_USER || '';
   const pass = process.env.STEAM_READER_IMAP_PASS || '';
@@ -25,7 +25,7 @@ async function fetchGuardCodeOnce() {
     const lock = await client.getMailboxLock('INBOX');
     try {
       // 最近 10 分钟内的 Steam 邮件
-      const since = new Date(Date.now() - 5 * 60 * 1000);
+      const since = new Date(Math.max(Date.now() - 5 * 60 * 1000, (sinceMs || 0) - 60000));
       const msgs = [];
       for await (const msg of client.fetch({ since: since }, { envelope: true, source: true })) msgs.push(msg);
       msgs.sort(function (a, b) { return new Date(b.envelope.date || 0) - new Date(a.envelope.date || 0); });
@@ -33,6 +33,8 @@ async function fetchGuardCodeOnce() {
       for (const msg of msgs) {
         const from = (msg.envelope.from || []).map(function (a) { return (a.address || '').toLowerCase(); }).join(',');
         if (from.indexOf('steampowered.com') < 0) continue;
+        const when = new Date(msg.envelope.date || 0).getTime();
+        if (sinceMs && when < sinceMs - 60000) continue;
         const body = msg.source ? msg.source.toString('utf8') : '';
         const flat = body.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
         const near = /(?:Steam Guard[^A-Z0-9]{0,40}|code[^A-Z0-9]{0,20}|验证码[^A-Z0-9]{0,10})([A-Z0-9]{5})(?![A-Z0-9])/i.exec(flat);
@@ -62,9 +64,9 @@ function putSecret(name, value) {
   });
 }
 
-async function fetchGuardCode() {
+async function fetchGuardCode(sinceMs) {
   for (let i = 0; i < 24; i++) {
-    const c = await fetchGuardCodeOnce().catch(function (e) { log('imap attempt ' + i + ' failed: ' + e.message); return null; });
+    const c = await fetchGuardCodeOnce(sinceMs).catch(function (e) { log('imap attempt ' + i + ' failed: ' + e.message); return null; });
     if (c) return c;
     await new Promise(function (r) { setTimeout(r, 5000); });
   }
@@ -121,6 +123,7 @@ function parseBlocks(html) {
 (async function main() {
   if (!ACC || !PASS) { log('no reader account configured, skip'); return; }
   if (!CF_TOKEN || !CF_ACC) { log('no CF credentials, skip'); return; }
+  const startedAt = Date.now();
   const s = new LoginSession(EAuthTokenPlatformType.WebBrowser);
   s.on('steamGuard', function (domain, callback, lastCodeWrong) {
     log('steam guard required (domain=' + (domain || 'app') + ', lastCodeWrong=' + !!lastCodeWrong + '), polling mailbox…');
@@ -161,7 +164,7 @@ function parseBlocks(html) {
     if (types.indexOf(3) >= 0 || types.indexOf(4) >= 0) { log('需要手机动态码/手机确认，无法无人值守'); process.exit(5); }
     if (types.indexOf(2) >= 0) {
       log('email code required, polling mailbox…');
-      const code = await fetchGuardCode();
+      const code = await fetchGuardCode(startedAt);
       if (!code) { log('no code found in mailbox'); process.exit(3); }
       log('code acquired, submitting');
       try { await s.submitSteamGuardCode(code); log('code submitted ok'); } catch (e) { log('submit failed: ' + e.message + ' eresult=' + (e.eresult || '')); process.exit(4); }
