@@ -74,6 +74,17 @@ function pickIds() {
 }
 
 // Steam CDN 节点列表：客户端要靠它拉分块，必须在描述符里给出来
+// 全球候选节点：签发机在美国，只能拿到美洲节点；国内用户需要亚洲节点，所以固定补几个
+const CURATED_CDN = [
+  'https://cache1-hkg1.steamcontent.com',
+  'https://cache1-hkg2.steamcontent.com',
+  'https://cache2-hkg1.steamcontent.com',
+  'https://cache1-tyo1.steamcontent.com',
+  'https://cache1-sgp1.steamcontent.com',
+  'https://cache1-lax1.steamcontent.com',
+  'https://cache1-fra1.steamcontent.com',
+];
+
 async function fetchCdnEndpoints() {
   const key = process.env.STEAM_API_KEY;
   if (!key) { log('no STEAM_API_KEY, endpoints empty'); return []; }
@@ -87,8 +98,9 @@ async function fetchCdnEndpoints() {
       .filter(function (x) { return x.host && String(x.type || '') !== 'SteamCacheGDS'; })
       .slice(0, 8)
       .map(function (x) { return 'https://' + x.host; });
-    log('cdn endpoints', hosts.length, hosts[0] || '');
-    return hosts;
+    const merged = Array.from(new Set(hosts.concat(CURATED_CDN))).slice(0, 14);
+    log('cdn endpoints', merged.length, merged[0] || '');
+    return merged;
   } catch (e) { log('cdn list failed', e.message); return []; }
 }
 
