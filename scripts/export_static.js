@@ -46,6 +46,13 @@ async function main() {
       const dir = path.join(OUT, 'item');
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: item.item || item, stats: stats }, null, 0));
+      // 留言第 1 页一起快照（客户端先渲染快照，下拉时才实时拉取）
+      try {
+        const cm = await getJson(API + '/comments?publishedFileId=' + id + '&start=0&count=10');
+        const cdir = path.join(OUT, 'comments');
+        fs.mkdirSync(cdir, { recursive: true });
+        fs.writeFileSync(path.join(cdir, id + '.json'), JSON.stringify({ items: cm.items || [], total: cm.total, more: cm.more, generatedAt: new Date().toISOString() }, null, 0));
+      } catch (e) {}
       index.ids.push(id);
       ok++;
       if (ok % 20 === 0) log('  ...', ok);
