@@ -1,0 +1,45 @@
+name: cookie-health
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe worker health
+        id: probe
+        run: |
+          out=$(curl -sS -m 60 https://stsmod.com/api/workshop/healthz || echo '{}')
+          echo "resp=$out"
+          state=$(echo "$out" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("cookie","unknown"))' 2>/dev/null || echo unknown)
+          echo "state=$state" >> $GITHUB_OUTPUT
+      - name: Open issue when the web cookie dies
+        if: steps.probe.outputs.state == 'invalid'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = 'Steam web cookie expired - comments fall back to newest 10';
+            const body = [
+              'Worker 报告 STEAM_WEB_COOKIE 已失效（抓不到全部留言页）。',
+              '',
+              '影响：App 留言退回「最新 10 条 + 点此看全部」，下载与统计不受影响。',
+              '',
+              '恢复方式（任一台机器，1 分钟）：',
+              '1. 浏览器登录 steamcommunity.com（勾住「记住我」）',
+              '2. Chrome 带 `--remote-debugging-port=9222` 启动',
+              '3. `node scripts/cdp_cookie_header.js` 抓 Cookie 头',
+              '4. `python scripts/push_web_cookie.py "<cookie>"` 写入 secret',
+              '',
+              '如果有专用小号：跑 `refresh-web-cookie` 工作流即可自动续。'
+            ].join('\n');
+            const issues = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'cookie' });
+            if (issues.data.length === 0) {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['cookie'] });
+            }

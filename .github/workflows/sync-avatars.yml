@@ -1,0 +1,32 @@
+name: sync-comment-avatars
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-avatars
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Sync avatars
+        run: node scripts/sync_avatars.js
+        env:
+          MAX_NEW: '80'
+      - name: Commit
+        run: |
+          git config user.name 'avatar-sync'
+          git config user.email 'avatar-sync@users.noreply.github.com'
+          git add avatars
+          if git diff --cached --quiet; then echo 'no new avatars'; else git commit -m 'chore: sync comment avatars'; git push; fi

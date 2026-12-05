@@ -1,0 +1,55 @@
+name: export-static
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: export-static
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Export
+        env:
+          STATIC_LIMIT: '300'
+          STATIC_HOT: '200'
+          STATIC_WARM: '800'
+          STATIC_WARM_SLICE: '67'
+        run: node scripts/export_static.js
+      - name: Fetch comments (direct from Steam, runner IP)
+        continue-on-error: true
+        run: node scripts/fetch_comments.js
+        env:
+          STATIC_OUT: out-static
+          COMMENT_LIMIT: '300'
+          COMMENT_PAGES: '3'
+          COMMENT_CONCURRENCY: '4'
+          STEAM_WEB_COOKIE: ${{ secrets.STEAM_WEB_COOKIE }}
+      - name: Warm CDN edge
+        run: |
+          for f in item/*.json; do
+            [ -f "$f" ] || continue
+            curl -s -o /dev/null -m 8 "https://cdn.jsdelivr.net/gh/MiaoNest/maozhan-local-updates@data/$f" || true
+            curl -s -o /dev/null -m 8 "https://fastly.jsdelivr.net/gh/MiaoNest/maozhan-local-updates@data/$f" || true
+          done
+      - name: Publish to data branch
+        run: |
+          git config user.name "maozhan-bot"
+          git config user.email "maozhan-bot@users.noreply.github.com"
+          git checkout --orphan data-tmp 2>/dev/null || git checkout data-tmp
+          cp -r out-static/* . 2>/dev/null || true
+          git add -f item comments index.json 2>/dev/null || true
+          git commit -m "chore: static snapshot $(date -u +%Y-%m-%dT%H:%MZ)" || echo nothing
+          git push --force origin HEAD:data

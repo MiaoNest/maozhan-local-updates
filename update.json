@@ -1,0 +1,12 @@
+{
+  "versionCode": 214,
+  "versionName": "1.0.5",
+  "title": "猫站本地版更新",
+  "dialogMessage": "发现新版本 {latestVersion}。当前版本：{currentVersion}\n\n加载更快、传输更稳、下载更快，并解决了塔Ⅱ手机版本体包无法下载等N多问题\n\n完整更新日志见 GitHub 发布页。\n\n签名与 1.0.4 一致，可直接覆盖安装。",
+  "downloadLabel": "Github下载",
+  "backupLabel": "夸克网盘",
+  "changelog": "加载更快、传输更稳、下载更快，并解决了塔Ⅱ手机版本体包无法下载等N多问题\n\n完整更新日志见 GitHub 发布页。\n\n签名与 1.0.4 一致，可直接覆盖安装。",
+  "githubUrl": "https://github.com/MiaoNest/maozhan-local-updates/releases/tag/v1.0.5",
+  "backupUrl": "https://pan.quark.cn/s/c8f00f29f922",
+  "force": false
+}
