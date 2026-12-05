@@ -72,11 +72,16 @@ async function main() {
   const descriptors = { generatedAt: new Date().toISOString(), appId: APP_ID, items: {} };
   const branches = { generatedAt: new Date().toISOString(), appId: APP_ID, items: {} };
 
+  const withTimeout = (p, ms, label) => Promise.race([
+    p,
+    new Promise((_, rej) => setTimeout(() => rej(new Error(label + ' timeout ' + ms + 'ms')), ms)),
+  ]);
+  let doneCount = 0;
   async function processOne(id) {
     try {
       let pf = null;
       try {
-        const detail = await user.getPublishedFileDetails([Number(id)]);
+        const detail = await withTimeout(user.getPublishedFileDetails([Number(id)]), 20000, 'details');
         pf = (detail && detail.publishedfiledetails && detail.publishedfiledetails[0]) || null;
       } catch (e) { log('details fail', id, e.message); }
       let manifestId = pf && (pf.hcontent_file || pf.hcontent_manifest) ? (pf.hcontent_file || pf.hcontent_manifest) : null;
@@ -90,7 +95,7 @@ async function main() {
         } catch (e) { log('bootstrap fail', id, e.message); }
       }
       if (!manifestId) { log('skip', id, 'no manifest'); return; }
-      const rc = await user.getManifestRequestCode(APP_ID, DEPOT_ID, manifestId, 'public');
+      const rc = await withTimeout(user.getManifestRequestCode(APP_ID, DEPOT_ID, manifestId, 'public'), 20000, 'requestCode');
       const code = rc && rc.requestCode ? rc.requestCode : rc;
       const now = Date.now();
       descriptors.items[id] = {
@@ -113,6 +118,9 @@ async function main() {
         gameBranch: null,
       };
       log('ok', id, 'manifest', String(manifestId).slice(-6));
+      if (++doneCount % 5 === 0) {
+        try { fs.writeFileSync('descriptors.json', JSON.stringify(descriptors, null, 1)); log('checkpoint', Object.keys(descriptors.items).length); } catch (e) {}
+      }
     } catch (e) {
       log('fail', id, e.message);
     }
@@ -120,9 +128,12 @@ async function main() {
 
   // 并发抓取：单个模组约 20~40 秒，串行跑 40 个必然超过作业上限
   const CONCURRENCY = Number(process.env.REFRESH_CONCURRENCY || 6);
+  // 作业上限 28 分钟；留出收尾余量，20 分钟必须自己停下来，保证 Publish 能跑
+  const GLOBAL_DEADLINE = Date.now() + 20 * 60 * 1000;
   const queue = ids.slice();
   async function drain() {
     while (queue.length) {
+      if (Date.now() > GLOBAL_DEADLINE) { log('deadline reached, stopping'); break; }
       const id = queue.shift();
       await processOne(id);
     }
