@@ -160,6 +160,16 @@ function parseBlocks(html) {
       await crawlComments(header).catch(function (e) { log('crawl failed: ' + e.message); });
       const r = await putSecret('STEAM_WEB_COOKIE', header);
       log('secret write: ' + r.status);
+      // 同时刷新 CM 用的 refresh token：descriptors 作业靠它登录，过期就会 AccessDenied
+      try {
+        const rt = s && s.refreshToken;
+        if (rt) {
+          const r2 = await putSecret('STEAM_REFRESH_TOKEN', rt);
+          log('token write: ' + r2.status);
+        } else {
+          log('token write: skipped (no refreshToken on session)');
+        }
+      } catch (e) { log('token write fail: ' + e.message); }
       if (r.status !== 200 && r.status !== 201) { log(r.body); process.exit(4); }
       process.exit(0);
     } catch (e) { log('cookie fail', e.message); process.exit(2); }
