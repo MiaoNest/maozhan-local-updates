@@ -22,9 +22,9 @@ const REFRESH_TOKEN = process.env.STEAM_REFRESH_TOKEN || '';
 const SHARED_SECRET = process.env.STEAM_SHARED_SECRET || '';
 
 async function fetchGuardCodeOnce(sinceMs) {
-  const host = process.env.STEAM_READER_IMAP_HOST || 'imap.gmail.com';
-  const user = process.env.STEAM_READER_IMAP_USER || '';
-  const pass = process.env.STEAM_READER_IMAP_PASS || '';
+  const host = process.env.MINT_IMAP_HOST || process.env.STEAM_READER_IMAP_HOST || 'imap.gmail.com';
+  const user = process.env.MINT_IMAP_USER || process.env.STEAM_READER_IMAP_USER || '';
+  const pass = process.env.MINT_IMAP_PASS || process.env.STEAM_READER_IMAP_PASS || '';
   if (!user || !pass) throw new Error('IMAP credentials missing');
   const { ImapFlow } = require('imapflow');
   const client = new ImapFlow({ host: host, port: 993, secure: true, auth: { user: user, pass: pass }, logger: false });
@@ -80,8 +80,8 @@ async function main() {
   user.on('refreshToken', function (tok) {
     try { fs.writeFileSync('new_refresh_token.txt', tok, 'utf8'); log('rotated refresh token captured'); } catch (e) {}
   });
-  const ACC = process.env.STEAM_READER_ACCOUNT || '';
-  const PASS = process.env.STEAM_READER_PASSWORD || '';
+  const ACC = process.env.MINT_ACCOUNT || process.env.STEAM_READER_ACCOUNT || '';
+  const PASS = process.env.MINT_PASSWORD || process.env.STEAM_READER_PASSWORD || '';
   if (ACC && PASS) {
     let attempt = 0;
     user.on('steamGuard', async function (domain, callback, lastWrong) {
@@ -89,7 +89,7 @@ async function main() {
       if (attempt > 3) { log('guard attempts exhausted'); return; }
       log('steamGuard requested (attempt ' + attempt + ', lastWrong=' + !!lastWrong + ')');
       // 有手机令牌时直接用 shared_secret 算 TOTP，不必等邮件
-      const shared = process.env.STEAM_SHARED_SECRET || '';
+      const shared = process.env.MINT_SHARED_SECRET || process.env.STEAM_SHARED_SECRET || '';
       if (shared) {
         try {
           const SteamTotp = require('steam-totp');
