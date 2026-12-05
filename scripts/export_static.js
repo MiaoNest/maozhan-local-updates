@@ -63,7 +63,7 @@ async function main() {
   log('exporting', ids.length, 'mods');
   const index = { generatedAt: new Date().toISOString(), ids: [] };
   let ok = 0, fail = 0;
-  for (const id of ids) {
+  async function processOne(id) {
     try {
       const b = await getJson(API + '/bundle?id=' + id + '&n=30');
       const dir = path.join(OUT, 'item');
@@ -79,7 +79,13 @@ async function main() {
       ok++;
       if (ok % 20 === 0) log('  ...', ok);
     } catch (e) { fail++; }
+
   }
+  const CONC = Number(process.env.STATIC_CONCURRENCY || 6);
+  const queue = ids.slice();
+  async function drain() { while (queue.length) { const id = queue.shift(); await processOne(id); } }
+  await Promise.all(Array.from({ length: Math.min(CONC, ids.length) }, drain));
+
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 1));
   log('done ok=' + ok + ' fail=' + fail);
 }
