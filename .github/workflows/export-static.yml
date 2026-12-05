@@ -23,7 +23,7 @@ jobs:
           node-version: '20'
       - name: Export
         env:
-          STATIC_LIMIT: '200'
+          STATIC_LIMIT: '120'
         run: node scripts/export_static.js
       - name: Publish to data branch
         run: |
