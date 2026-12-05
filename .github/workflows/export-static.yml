@@ -1,0 +1,36 @@
+name: export-static
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: export-static
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Export
+        env:
+          STATIC_LIMIT: '120'
+        run: node scripts/export_static.js
+      - name: Publish to data branch
+        run: |
+          git config user.name "maozhan-bot"
+          git config user.email "maozhan-bot@users.noreply.github.com"
+          git checkout --orphan data-tmp 2>/dev/null || git checkout data-tmp
+          cp -r out-static/* . 2>/dev/null || true
+          git add -f item index.json 2>/dev/null || true
+          git commit -m "chore: static snapshot $(date -u +%Y-%m-%dT%H:%MZ)" || echo nothing
+          git push --force origin HEAD:data
