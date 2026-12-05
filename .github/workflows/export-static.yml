@@ -2,7 +2,7 @@ name: export-static
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,6 +31,6 @@ jobs:
           git config user.email "maozhan-bot@users.noreply.github.com"
           git checkout --orphan data-tmp 2>/dev/null || git checkout data-tmp
           cp -r out-static/* . 2>/dev/null || true
-          git add -f item index.json 2>/dev/null || true
+          git add -f item comments index.json 2>/dev/null || true
           git commit -m "chore: static snapshot $(date -u +%Y-%m-%dT%H:%MZ)" || echo nothing
           git push --force origin HEAD:data
