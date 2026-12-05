@@ -108,7 +108,15 @@ async function main() {
       }
       log('guard code timeout');
     });
-    await user.logOn({ accountName: ACC, password: PASS });
+    // 必须等 loggedOn 事件，否则会在鉴权完成前就开始签发（全部超时）
+    await new Promise(function (resolve, reject) {
+      let done = false;
+      const timer = setTimeout(function () { if (!done) { done = true; reject(new Error('login timeout 120s')); } }, 120000);
+      user.once('loggedOn', function () { if (done) return; done = true; clearTimeout(timer); resolve(); });
+      user.once('error', function (e) { if (done) return; done = true; clearTimeout(timer); reject(e); });
+      user.logOn({ accountName: ACC, password: PASS });
+    });
+    log('loggedOn 事件已到达');
   } else {
     await user.logOn({ refreshToken: REFRESH_TOKEN });
   }
