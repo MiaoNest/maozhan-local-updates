@@ -23,7 +23,10 @@ jobs:
           node-version: '20'
       - name: Export
         env:
-          STATIC_LIMIT: '120'
+          STATIC_LIMIT: '300'
+          STATIC_HOT: '200'
+          STATIC_WARM: '800'
+          STATIC_WARM_SLICE: '67'
         run: node scripts/export_static.js
       - name: Warm CDN edge
         run: |
