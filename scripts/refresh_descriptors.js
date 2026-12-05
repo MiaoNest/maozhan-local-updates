@@ -73,6 +73,25 @@ function pickIds() {
   return Array.from(ids).slice(0, LIMIT);
 }
 
+// Steam CDN 节点列表：客户端要靠它拉分块，必须在描述符里给出来
+async function fetchCdnEndpoints() {
+  const key = process.env.STEAM_API_KEY;
+  if (!key) { log('no STEAM_API_KEY, endpoints empty'); return []; }
+  try {
+    const u = 'https://api.steampowered.com/IContentServerDirectoryService/GetServersForSteamPipe/v1/?key=' + key + '&cellid=0&max_servers=20&qos_level=2';
+    const r = await fetch(u);
+    if (!r.ok) { log('cdn list http', r.status); return []; }
+    const j = await r.json();
+    const list = ((j.response || {}).servers) || [];
+    const hosts = list
+      .filter(function (x) { return x.host && String(x.type || '') !== 'SteamCacheGDS'; })
+      .slice(0, 8)
+      .map(function (x) { return 'https://' + x.host; });
+    log('cdn endpoints', hosts.length, hosts[0] || '');
+    return hosts;
+  } catch (e) { log('cdn list failed', e.message); return []; }
+}
+
 async function main() {
   const user = new SteamUser();
   user.on('error', function (e) { log('steam error', e.message); });
@@ -128,6 +147,7 @@ async function main() {
   }
   log('logged on as', String(user.steamID || '').slice(-6));
 
+  const CDN = await fetchCdnEndpoints();
   const ids = pickIds();
   log('refreshing', ids.length, 'items');
 
@@ -223,7 +243,7 @@ async function main() {
         manifestId: String(manifestId),
         depotId: DEPOT_ID,
         requestCode: String(code),
-        endpoints: [],
+        endpoints: CDN,
         depotKeyBase64: depotKey,
         generatedAt: new Date(now).toISOString(),
         expiresAt: new Date(now + 10 * 60 * 1000).toISOString(),
