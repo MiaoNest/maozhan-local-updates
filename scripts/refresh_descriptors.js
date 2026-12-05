@@ -92,62 +92,7 @@ async function fetchCdnEndpoints() {
   } catch (e) { log('cdn list failed', e.message); return []; }
 }
 
-async function main() {
-  const user = new SteamUser();
-  user.on('error', function (e) { log('steam error', e.message); });
-  // Steam 每次 logOn 都可能轮换 refresh token，抓到就写盘，交给 workflow 回写 Secret
-  user.on('refreshToken', function (tok) {
-    try { fs.writeFileSync('new_refresh_token.txt', tok, 'utf8'); log('rotated refresh token captured'); } catch (e) {}
-  });
-  const ACC = process.env.MINT_ACCOUNT || process.env.STEAM_READER_ACCOUNT || '';
-  const PASS = process.env.MINT_PASSWORD || process.env.STEAM_READER_PASSWORD || '';
-  const TOKEN = process.env.MINT_REFRESH_TOKEN || '';
-
-  function waitLoggedOn(start) {
-    return new Promise(function (resolve, reject) {
-      let done = false;
-      const timer = setTimeout(function () { if (!done) { done = true; reject(new Error('login timeout 90s')); } }, 90000);
-      user.once('loggedOn', function () { if (done) return; done = true; clearTimeout(timer); resolve(); });
-      user.once('error', function (e) { if (done) return; done = true; clearTimeout(timer); reject(e); });
-      start();
-    });
-  }
-
-  if (TOKEN) {
-    log('使用 MINT_REFRESH_TOKEN 登录（免验证码）');
-    await waitLoggedOn(function () { user.logOn({ refreshToken: TOKEN }); });
-  } else if (ACC && PASS) {
-    let attempt = 0;
-    user.on('steamGuard', async function (domain, callback, lastWrong) {
-      attempt++;
-      if (attempt > 3) { log('guard attempts exhausted'); return; }
-      log('steamGuard requested (attempt ' + attempt + ', lastWrong=' + !!lastWrong + ')');
-      const shared = process.env.MINT_SHARED_SECRET || process.env.STEAM_SHARED_SECRET || '';
-      if (shared) {
-        try {
-          const SteamTotp = require('steam-totp');
-          const tc = SteamTotp.generateAuthCode(shared);
-          log('totp code generated');
-          return callback(tc);
-        } catch (e) { log('totp failed', e.message); }
-      }
-      for (let i = 0; i < 24; i++) {
-        try {
-          const code = await fetchGuardCodeOnce(Date.now() - 10 * 60 * 1000);
-          log('guard code found:', code);
-          callback(code);
-          return;
-        } catch (e) { await new Promise(function (r) { setTimeout(r, 5000); }); }
-      }
-      log('guard code timeout');
-    });
-    await waitLoggedOn(function () { user.logOn({ accountName: ACC, password: PASS }); });
-  } else {
-    await waitLoggedOn(function () { user.logOn({ refreshToken: REFRESH_TOKEN }); });
-  }
-  log('logged on as', String(user.steamID || '').slice(-6));
-
-  const CDN = await fetchCdnEndpoints();
+async function mintOnce(user, CDN) {
   const ids = pickIds();
   log('refreshing', ids.length, 'items');
 
@@ -291,6 +236,43 @@ async function main() {
   fs.writeFileSync('branches.json', JSON.stringify(branches, null, 1));
   log('written descriptors=' + Object.keys(descriptors.items).length);
   user.logOff();
+}
+
+async function main() {
+  const LOOP_MIN = Number(process.env.MINT_LOOP_MINUTES || 330);
+  const INTERVAL_S = Number(process.env.MINT_INTERVAL_SECONDS || 300);
+  const deadline = Date.now() + LOOP_MIN * 60 * 1000;
+  const user = new SteamUser();
+  user.on('error', function (e) { log('steam error', e.message); });
+  user.on('refreshToken', function (tok) {
+    try { fs.writeFileSync('new_refresh_token.txt', tok, 'utf8'); log('rotated refresh token captured'); } catch (e) {}
+  });
+  const TOKEN = process.env.MINT_REFRESH_TOKEN || '';
+  if (!TOKEN) { log('缺少 MINT_REFRESH_TOKEN'); process.exit(3); }
+  log('使用 MINT_REFRESH_TOKEN 登录（免验证码）');
+  await new Promise(function (resolve, reject) {
+    let done = false;
+    const timer = setTimeout(function () { if (!done) { done = true; reject(new Error('login timeout 90s')); } }, 90000);
+    user.once('loggedOn', function () { if (done) return; done = true; clearTimeout(timer); resolve(); });
+    user.once('error', function (e) { if (done) return; done = true; clearTimeout(timer); reject(e); });
+    user.logOn({ refreshToken: TOKEN });
+  });
+  log('登录取成功，进入常驻签发循环（每 ' + INTERVAL_S + 's，共 ' + LOOP_MIN + ' 分钟）');
+  const CDN = await fetchCdnEndpoints();
+  let round = 0;
+  while (Date.now() < deadline) {
+    round++;
+    log('=== 第 ' + round + ' 轮 ===');
+    try {
+      await mintOnce(user, CDN);
+    } catch (e) { log('round failed', e && e.message || e); }
+    const left = Math.floor((deadline - Date.now()) / 1000);
+    log('next round in ' + INTERVAL_S + 's (remaining ' + left + 's)');
+    await new Promise(function (r) { setTimeout(r, INTERVAL_S * 1000); });
+  }
+  log('loop finished');
+  try { user.logOff(); } catch (e) {}
+  process.exit(0);
 }
 
 main().then(function () { process.exit(0); }).catch(function (e) {
