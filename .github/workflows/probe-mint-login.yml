@@ -1,0 +1,24 @@
+name: probe-mint-login
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm init -y > /dev/null 2>&1; npm i --silent steam-session imapflow
+      - name: Probe login
+        env:
+          MINT_ACCOUNT: ${{ secrets.MINT_ACCOUNT }}
+          MINT_PASSWORD: ${{ secrets.MINT_PASSWORD }}
+          MINT_IMAP_HOST: ${{ secrets.MINT_IMAP_HOST }}
+          MINT_IMAP_USER: ${{ secrets.MINT_IMAP_USER }}
+          MINT_IMAP_PASS: ${{ secrets.MINT_IMAP_PASS }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: node scripts/mint_login.js
