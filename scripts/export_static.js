@@ -41,18 +41,16 @@ async function main() {
   let ok = 0, fail = 0;
   for (const id of ids) {
     try {
-      const item = await getJson(API + '/item?publishedFileId=' + id);
-      const stats = await getJson(API + '/stats?publishedFileId=' + id).catch(function () { return null; });
+      const b = await getJson(API + '/bundle?id=' + id);
       const dir = path.join(OUT, 'item');
       fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: item.item || item, stats: stats }, null, 0));
-      // 留言第 1 页一起快照（客户端先渲染快照，下拉时才实时拉取）
-      try {
-        const cm = await getJson(API + '/comments?publishedFileId=' + id + '&start=0&count=10');
+      fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: b.item || {}, stats: b.stats || null }, null, 0));
+      const cm = b.comments || null;
+      if (cm && (cm.items || []).length) {
         const cdir = path.join(OUT, 'comments');
         fs.mkdirSync(cdir, { recursive: true });
-        fs.writeFileSync(path.join(cdir, id + '.json'), JSON.stringify({ items: cm.items || [], total: cm.total, more: cm.more, generatedAt: new Date().toISOString() }, null, 0));
-      } catch (e) {}
+        fs.writeFileSync(path.join(cdir, id + '.json'), JSON.stringify({ items: cm.items, total: cm.total, more: cm.more, generatedAt: new Date().toISOString() }, null, 0));
+      }
       index.ids.push(id);
       ok++;
       if (ok % 20 === 0) log('  ...', ok);
