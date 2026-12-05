@@ -245,6 +245,14 @@ async function main() {
     const session = require('steam-session');
     void session;
   } catch (e) {}
+  // 一个都没签成（登录失败/无权）时不要覆盖旧快照，避免把可用数据冲掉
+  const minted = Object.keys(descriptors.items).length;
+  if (minted === 0) {
+    log('nothing minted, keeping previous descriptors (login or permission problem)');
+    try { user.logOff(); } catch (e) {}
+    setTimeout(function () { process.exit(0); }, 500);
+    return;
+  }
   fs.writeFileSync('descriptors.json', JSON.stringify(descriptors, null, 1));
   fs.writeFileSync('branches.json', JSON.stringify(branches, null, 1));
   log('written descriptors=' + Object.keys(descriptors.items).length);
