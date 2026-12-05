@@ -26,12 +26,17 @@ jobs:
           node-version: '20'
 
       - name: Install deps
-        run: npm init -y > /dev/null 2>&1; npm i --silent steam-user steam-session steam-totp
+        run: npm init -y > /dev/null 2>&1; npm i --silent steam-user steam-session steam-totp imapflow
 
       - name: Refresh descriptors
         env:
           STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_READER_ACCOUNT: ${{ secrets.STEAM_READER_ACCOUNT }}
+          STEAM_READER_PASSWORD: ${{ secrets.STEAM_READER_PASSWORD }}
+          STEAM_READER_IMAP_HOST: ${{ secrets.STEAM_READER_IMAP_HOST }}
+          STEAM_READER_IMAP_USER: ${{ secrets.STEAM_READER_IMAP_USER }}
+          STEAM_READER_IMAP_PASS: ${{ secrets.STEAM_READER_IMAP_PASS }}
           STEAM_SHARED_SECRET: ${{ secrets.STEAM_SHARED_SECRET }}
           REFRESH_LIMIT: '60'
           REFRESH_CONCURRENCY: '6'
