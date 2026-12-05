@@ -188,24 +188,22 @@ async function mintOnce(user, CDN) {
       const rc = await withTimeout(user.getManifestRequestCode(APP_ID, DEPOT_ID, manifestId, 'public'), 20000, 'requestCode');
       const code = rc && rc.requestCode ? rc.requestCode : rc;
       const now = Date.now();
+      // 严格按 Kotlin @Serializable 的 Descriptor 定义构造，字段名/类型/数量都必须精确
       descriptors.items[id] = {
         mode: 'UGC',
         appId: APP_ID,
         publishedFileId: String(id),
-        title: pf.title || '',
-        fileName: (pf.filename || id + '.zip'),
-        fileSizeBytes: pf.file_size || null,
+        title: String(pf.title || ''),
+        fileName: String(pf.filename || (id + '.zip')),
+        fileSizeBytes: Number(pf.file_size || 0),
         contentVersion: 'manifest-' + manifestId,
-        directUrl: pf.file_url || null,
+        directUrl: String(pf.file_url || ''),
         manifestId: String(manifestId),
-        depotId: DEPOT_ID,
+        depotId: APP_ID,
         requestCode: String(code),
-        endpoints: CDN,
-        depotKeyBase64: depotKey,
-        generatedAt: new Date(now).toISOString(),
+        endpoints: CDN.map(function (u) { return { origin: u, query: '' }; }),
+        depotKeyBase64: String(depotKey || ''),
         expiresAt: new Date(now + 10 * 60 * 1000).toISOString(),
-        versionId: 'manifest:' + manifestId,
-        gameBranch: null,
       };
       log('ok', id, 'manifest', String(manifestId).slice(-6));
       if (++doneCount % 5 === 0) {
