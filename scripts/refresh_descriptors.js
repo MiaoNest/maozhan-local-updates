@@ -72,7 +72,7 @@ async function main() {
   const descriptors = { generatedAt: new Date().toISOString(), appId: APP_ID, items: {} };
   const branches = { generatedAt: new Date().toISOString(), appId: APP_ID, items: {} };
 
-  for (const id of ids) {
+  async function processOne(id) {
     try {
       let pf = null;
       try {
@@ -89,8 +89,7 @@ async function main() {
           if (!pf) pf = j;
         } catch (e) { log('bootstrap fail', id, e.message); }
       }
-      if (!manifestId) { log('skip', id, 'no manifest'); continue; }
-      if (!manifestId) { log('skip', id, 'no manifest'); continue; }
+      if (!manifestId) { log('skip', id, 'no manifest'); return; }
       const rc = await user.getManifestRequestCode(APP_ID, DEPOT_ID, manifestId, 'public');
       const code = rc && rc.requestCode ? rc.requestCode : rc;
       const now = Date.now();
@@ -118,6 +117,18 @@ async function main() {
       log('fail', id, e.message);
     }
   }
+
+  // 并发抓取：单个模组约 20~40 秒，串行跑 40 个必然超过作业上限
+  const CONCURRENCY = Number(process.env.REFRESH_CONCURRENCY || 6);
+  const queue = ids.slice();
+  async function drain() {
+    while (queue.length) {
+      const id = queue.shift();
+      await processOne(id);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, ids.length) }, drain));
+  log('refreshed', Object.keys(descriptors.items).length, '/', ids.length, 'concurrency', CONCURRENCY);
 
   // 轮换 refresh token：每次登录都换一枚新的，写进 token.json 供 workflow 回写 Secret
   try {
