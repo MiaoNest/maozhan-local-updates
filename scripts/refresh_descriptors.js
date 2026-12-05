@@ -250,6 +250,21 @@ async function mintOnce(user, CDN) {
   user.logOff();
 }
 
+// 结束前派发下一个作业，形成「接力」，避免断档
+async function scheduleSuccessor() {
+  const pat = process.env.GH_PAT || '';
+  if (!pat) { log('no GH_PAT, cannot schedule successor'); return false; }
+  try {
+    const r = await fetch('https://api.github.com/repos/MiaoNest/maozhan-local-updates/actions/workflows/refresh-workshop.yml/dispatches', {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + pat, accept: 'application/vnd.github+json', 'user-agent': 'mint-daemon', 'content-type': 'application/json' },
+      body: JSON.stringify({ ref: 'main' }),
+    });
+    log('successor dispatched', r.status);
+    return r.ok || r.status === 204;
+  } catch (e) { log('successor failed', e.message); return false; }
+}
+
 async function main() {
   const LOOP_MIN = Number(process.env.MINT_LOOP_MINUTES || 330);
   const INTERVAL_S = Number(process.env.MINT_INTERVAL_SECONDS || 300);
@@ -278,6 +293,10 @@ async function main() {
     try {
       await mintOnce(user, CDN);
     } catch (e) { log('round failed', e && e.message || e); }
+    if (!global.__succ && (deadline - Date.now()) < 6 * 60 * 1000) {
+      global.__succ = true;
+      await scheduleSuccessor();
+    }
     const left = Math.floor((deadline - Date.now()) / 1000);
     log('next round in ' + INTERVAL_S + 's (remaining ' + left + 's)');
     await new Promise(function (r) { setTimeout(r, INTERVAL_S * 1000); });
