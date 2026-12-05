@@ -18,7 +18,7 @@ const UA = 'maozhan-ops/1.0';
 const APP_ID = 2868840;
 const DEPOT_ID = 2868840;
 const LIMIT = Number(process.env.REFRESH_LIMIT || 60);
-const REFRESH_TOKEN = process.env.STEAM_REFRESH_TOKEN || '';
+const REFRESH_TOKEN = process.env.MINT_REFRESH_TOKEN || process.env.STEAM_REFRESH_TOKEN || '';
 const SHARED_SECRET = process.env.STEAM_SHARED_SECRET || '';
 
 async function fetchGuardCodeOnce(sinceMs) {
@@ -82,13 +82,27 @@ async function main() {
   });
   const ACC = process.env.MINT_ACCOUNT || process.env.STEAM_READER_ACCOUNT || '';
   const PASS = process.env.MINT_PASSWORD || process.env.STEAM_READER_PASSWORD || '';
-  if (ACC && PASS) {
+  const TOKEN = process.env.MINT_REFRESH_TOKEN || '';
+
+  function waitLoggedOn(start) {
+    return new Promise(function (resolve, reject) {
+      let done = false;
+      const timer = setTimeout(function () { if (!done) { done = true; reject(new Error('login timeout 90s')); } }, 90000);
+      user.once('loggedOn', function () { if (done) return; done = true; clearTimeout(timer); resolve(); });
+      user.once('error', function (e) { if (done) return; done = true; clearTimeout(timer); reject(e); });
+      start();
+    });
+  }
+
+  if (TOKEN) {
+    log('使用 MINT_REFRESH_TOKEN 登录（免验证码）');
+    await waitLoggedOn(function () { user.logOn({ refreshToken: TOKEN }); });
+  } else if (ACC && PASS) {
     let attempt = 0;
     user.on('steamGuard', async function (domain, callback, lastWrong) {
       attempt++;
       if (attempt > 3) { log('guard attempts exhausted'); return; }
       log('steamGuard requested (attempt ' + attempt + ', lastWrong=' + !!lastWrong + ')');
-      // 有手机令牌时直接用 shared_secret 算 TOTP，不必等邮件
       const shared = process.env.MINT_SHARED_SECRET || process.env.STEAM_SHARED_SECRET || '';
       if (shared) {
         try {
@@ -108,17 +122,9 @@ async function main() {
       }
       log('guard code timeout');
     });
-    // 必须等 loggedOn 事件，否则会在鉴权完成前就开始签发（全部超时）
-    await new Promise(function (resolve, reject) {
-      let done = false;
-      const timer = setTimeout(function () { if (!done) { done = true; reject(new Error('login timeout 120s')); } }, 120000);
-      user.once('loggedOn', function () { if (done) return; done = true; clearTimeout(timer); resolve(); });
-      user.once('error', function (e) { if (done) return; done = true; clearTimeout(timer); reject(e); });
-      user.logOn({ accountName: ACC, password: PASS });
-    });
-    log('loggedOn 事件已到达');
+    await waitLoggedOn(function () { user.logOn({ accountName: ACC, password: PASS }); });
   } else {
-    await user.logOn({ refreshToken: REFRESH_TOKEN });
+    await waitLoggedOn(function () { user.logOn({ refreshToken: REFRESH_TOKEN }); });
   }
   log('logged on as', String(user.steamID || '').slice(-6));
 
