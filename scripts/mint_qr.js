@@ -6,8 +6,14 @@ const REPO = 'MiaoNest/maozhan-local-updates';
 const PAT = process.env.GH_PAT || '';
 function log(){ console.log.apply(console, ['[' + new Date().toISOString().slice(11,19) + ']'].concat([].slice.call(arguments))); }
 function publish(url) {
-  fs.writeFileSync('qr.txt', url);
-  execSync('git add -f qr.txt && git -c user.name=qr-bot -c user.email=qr-bot@users.noreply.github.com commit -m qr --no-verify && git push -f origin HEAD:qrs', { stdio: 'ignore' });
+  const fs2 = require('fs');
+  const https = require('https');
+  const body = JSON.stringify({ url: url });
+  const req = https.request('https://stsmod.com/api/workshop/_qr', { method: 'POST', headers: { 'content-type': 'text/plain', 'content-length': Buffer.byteLength(url) } }, function (res) {
+    let d = ''; res.on('data', c => d += c); res.on('end', () => log('publish status', res.statusCode, d.slice(0, 60)));
+  });
+  req.on('error', e => log('publish error', e.message));
+  req.write(url); req.end();
 }
 async function oneRound() {
   const s = new LoginSession(1);
