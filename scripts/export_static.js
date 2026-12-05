@@ -41,7 +41,7 @@ async function main() {
   let ok = 0, fail = 0;
   for (const id of ids) {
     try {
-      const b = await getJson(API + '/bundle?id=' + id);
+      const b = await getJson(API + '/bundle?id=' + id + '&n=30');
       const dir = path.join(OUT, 'item');
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: b.item || {}, stats: b.stats || null }, null, 0));
@@ -49,7 +49,7 @@ async function main() {
       if (cm && (cm.items || []).length) {
         const cdir = path.join(OUT, 'comments');
         fs.mkdirSync(cdir, { recursive: true });
-        fs.writeFileSync(path.join(cdir, id + '.json'), JSON.stringify({ items: cm.items, total: cm.total, more: cm.more, generatedAt: new Date().toISOString() }, null, 0));
+        fs.writeFileSync(path.join(cdir, id + '.json'), JSON.stringify({ items: cm.items, total: cm.total, more: cm.more, pageSize: 10, generatedAt: new Date().toISOString() }, null, 0));
       }
       index.ids.push(id);
       ok++;
