@@ -36,7 +36,7 @@ async function pickIds() {
   try {
     const pages = Math.ceil(WARM_MAX / 100);
     for (let p = 1; p <= pages; p++) {
-      const d = await getJson(API + '/mods?mode=trend&page=' + p + '&limit=100');
+      const d = await getJson(API + '/mods?mode=trend&page=' + p + '&pageSize=100');
       (d.items || []).forEach(function (it) {
         const id = String(it.publishedFileId || it.id || '');
         if (/^\d+$/.test(id) && !hot.has(id)) warmAll.push(id);
