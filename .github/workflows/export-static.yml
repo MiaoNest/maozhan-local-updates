@@ -32,7 +32,7 @@ jobs:
         continue-on-error: true
         run: node scripts/fetch_comments.js
         env:
-          STATIC_OUT: static
+          STATIC_OUT: out-static
           COMMENT_LIMIT: '300'
           COMMENT_PAGES: '3'
           COMMENT_CONCURRENCY: '4'
