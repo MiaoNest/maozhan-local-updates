@@ -76,6 +76,19 @@ async function main() {
     p,
     new Promise((_, rej) => setTimeout(() => rej(new Error(label + ' timeout ' + ms + 'ms')), ms)),
   ]);
+  // 增量发布：每 5 项就把 descriptors.json 推到 descriptors 分支，
+  // 这样即使整轮跑不完，下载也能立刻用上已经拿到的那些模组。
+  const cp = require('child_process');
+  let publishCount = 0;
+  function publishNow() {
+    try {
+      fs.writeFileSync('descriptors.json', JSON.stringify(descriptors, null, 1));
+      cp.execSync('git add -f descriptors.json', { stdio: 'ignore' });
+      cp.execSync('git -c user.name=maozhan-bot -c user.email=maozhan-bot@users.noreply.github.com commit -m "chore: descriptors checkpoint" --no-verify', { stdio: 'ignore' });
+      cp.execSync('git push -f origin HEAD:descriptors', { stdio: 'ignore' });
+      log('published checkpoint', ++publishCount);
+    } catch (e) { log('publish skip', e.message.split('\n')[0]); }
+  }
   let doneCount = 0;
   async function processOne(id) {
     try {
@@ -119,7 +132,7 @@ async function main() {
       };
       log('ok', id, 'manifest', String(manifestId).slice(-6));
       if (++doneCount % 5 === 0) {
-        try { fs.writeFileSync('descriptors.json', JSON.stringify(descriptors, null, 1)); log('checkpoint', Object.keys(descriptors.items).length); } catch (e) {}
+        try { log('checkpoint', Object.keys(descriptors.items).length); publishNow(); } catch (e) {}
       }
     } catch (e) {
       log('fail', id, e.message);
