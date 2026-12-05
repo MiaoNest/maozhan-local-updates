@@ -57,20 +57,22 @@ function log() {
 
 // 从仓库里的历史记录挑要刷新的条目：热门 + 最近被请求过的。
 function pickIds() {
-  const ids = new Set();
+  // hot-ids 里是「用户真正点过的模组」，优先级最高；上一轮快照只用来填空
+  const hot = [];
+  const prev = [];
   try {
-    const prev = JSON.parse(fs.readFileSync('descriptors.json', 'utf8'));
-    Object.keys(prev.items || {}).forEach(function (k) { ids.add(k); });
-  } catch (e) {
-    log('no previous descriptors.json');
-  }
+    const h = JSON.parse(fs.readFileSync('hot-ids.json', 'utf8'));
+    (h.ids || []).forEach(function (k) { hot.push(String(k)); });
+  } catch (e) { log('no hot-ids.json'); }
   try {
-    const hot = JSON.parse(fs.readFileSync('hot-ids.json', 'utf8'));
-    (hot.ids || []).forEach(function (k) { ids.add(String(k)); });
-  } catch (e) {
-    log('no hot-ids.json, using previous only');
-  }
-  return Array.from(ids).slice(0, LIMIT);
+    const p = JSON.parse(fs.readFileSync('descriptors.json', 'utf8'));
+    Object.keys(p.items || {}).forEach(function (k) { prev.push(k); });
+  } catch (e) { log('no previous descriptors.json'); }
+  const seen = new Set();
+  const out = [];
+  hot.concat(prev).forEach(function (k) { if (!seen.has(k)) { seen.add(k); out.push(k); } });
+  log('pickIds: hot=' + hot.length + ' prev=' + prev.length + ' -> ' + Math.min(out.length, LIMIT));
+  return out.slice(0, LIMIT);
 }
 
 // Steam CDN 节点列表：客户端要靠它拉分块，必须在描述符里给出来
