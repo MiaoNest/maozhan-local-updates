@@ -21,6 +21,35 @@ const LIMIT = Number(process.env.REFRESH_LIMIT || 60);
 const REFRESH_TOKEN = process.env.STEAM_REFRESH_TOKEN || '';
 const SHARED_SECRET = process.env.STEAM_SHARED_SECRET || '';
 
+async function fetchGuardCodeOnce(sinceMs) {
+  const host = process.env.STEAM_READER_IMAP_HOST || 'imap.gmail.com';
+  const user = process.env.STEAM_READER_IMAP_USER || '';
+  const pass = process.env.STEAM_READER_IMAP_PASS || '';
+  if (!user || !pass) throw new Error('IMAP credentials missing');
+  const { ImapFlow } = require('imapflow');
+  const client = new ImapFlow({ host: host, port: 993, secure: true, auth: { user: user, pass: pass }, logger: false });
+  await client.connect();
+  try {
+    const lock = await client.getMailboxLock('INBOX');
+    try {
+      const since = new Date(Math.max(Date.now() - 8 * 60 * 1000, (sinceMs || 0) - 60000));
+      let best = null;
+      for await (const msg of client.fetch({ since: since }, { source: true, internalDate: true })) {
+        const raw = msg.source ? msg.source.toString('utf8') : '';
+        const m = /(?:Steam|steam)[\s\S]{0,400}?\b([A-Z0-9]{5})\b/.exec(raw) || /\b([A-Z0-9]{5})\b/.exec(raw);
+        if (m) {
+          const ts = msg.internalDate ? new Date(msg.internalDate).getTime() : 0;
+          if (!best || ts > best.ts) best = { code: m[1], ts: ts };
+        }
+      }
+      if (best) return best.code;
+      throw new Error('no steam mail found');
+    } finally { lock.release(); }
+  } finally {
+    try { await client.logout(); } catch (e) {}
+  }
+}
+
 function log() {
   const args = Array.prototype.slice.call(arguments);
   console.log('[' + new Date().toISOString() + ']', args.join(' '));
@@ -51,7 +80,28 @@ async function main() {
   user.on('refreshToken', function (tok) {
     try { fs.writeFileSync('new_refresh_token.txt', tok, 'utf8'); log('rotated refresh token captured'); } catch (e) {}
   });
-  await user.logOn({ refreshToken: REFRESH_TOKEN });
+  const ACC = process.env.STEAM_READER_ACCOUNT || '';
+  const PASS = process.env.STEAM_READER_PASSWORD || '';
+  if (ACC && PASS) {
+    let trying = false;
+    user.on('steamGuard', async function (domain, callback) {
+      if (trying) { log('steamGuard fired twice, giving up'); return; }
+      trying = true;
+      log('steamGuard requested, polling mailbox');
+      for (let i = 0; i < 24; i++) {
+        try {
+          const code = await fetchGuardCodeOnce(Date.now() - 8 * 60 * 1000);
+          log('guard code found');
+          callback(code);
+          return;
+        } catch (e) { await new Promise(function (r) { setTimeout(r, 5000); }); }
+      }
+      log('guard code timeout');
+    });
+    await user.logOn({ accountName: ACC, password: PASS });
+  } else {
+    await user.logOn({ refreshToken: REFRESH_TOKEN });
+  }
   log('logged on as', String(user.steamID || '').slice(-6));
 
   const ids = pickIds();
