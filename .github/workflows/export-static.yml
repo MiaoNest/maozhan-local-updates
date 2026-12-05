@@ -35,12 +35,28 @@ jobs:
             curl -s -o /dev/null -m 8 "https://cdn.jsdelivr.net/gh/MiaoNest/maozhan-local-updates@data/$f" || true
             curl -s -o /dev/null -m 8 "https://fastly.jsdelivr.net/gh/MiaoNest/maozhan-local-updates@data/$f" || true
           done
-      - name: Publish to data branch
+      - name: Publish to data branch (accumulate)
         run: |
           git config user.name "maozhan-bot"
           git config user.email "maozhan-bot@users.noreply.github.com"
-          git checkout --orphan data-tmp 2>/dev/null || git checkout data-tmp
-          cp -r out-static/* . 2>/dev/null || true
-          git add -f item comments index.json 2>/dev/null || true
+          # 关键：检出已有 data 分支，让历次快照累积，而不是每次重建
+          git fetch origin data --depth=1 || true
+          if git rev-parse --verify origin/data >/dev/null 2>&1; then
+            git checkout -f -B data origin/data
+          else
+            git checkout --orphan data
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          # 合并 index.json（旧 id + 新 id），保证客户端能查到所有已导出模组
+          node -e "
+            const fs=require('fs');
+            const old=fs.existsSync('index.json')?JSON.parse(fs.readFileSync('index.json','utf8')):{ids:[]};
+            const cur=JSON.parse(fs.readFileSync('out-static/index.json','utf8'));
+            const ids=Array.from(new Set([...(old.ids||[]),...(cur.ids||[])]));
+            fs.writeFileSync('out-static/index.json',JSON.stringify({generatedAt:cur.generatedAt,ids}));
+            console.log('index merged: old='+(old.ids||[]).length+' new='+(cur.ids||[]).length+' total='+ids.length);
+          "
+          cp -r out-static/* .
+          git add -A item comments index.json
           git commit -m "chore: static snapshot $(date -u +%Y-%m-%dT%H:%MZ)" || echo nothing
           git push --force origin HEAD:data
