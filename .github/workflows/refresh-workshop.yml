@@ -31,6 +31,7 @@ jobs:
       - name: Refresh descriptors
         env:
           STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           STEAM_SHARED_SECRET: ${{ secrets.STEAM_SHARED_SECRET }}
           REFRESH_LIMIT: '60'
           REFRESH_CONCURRENCY: '6'
