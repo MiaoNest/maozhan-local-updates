@@ -1,7 +1,8 @@
 'use strict';
 // 探测：用买了游戏的账号走一次 steam-session 登录，确认 Steam 要求哪种验证，
 // 成功后把 client 平台的 refresh token 写成 MINT_REFRESH_TOKEN secret。
-const { LoginSession, EAuthTokenPlatformType } = require('steam-session');
+const { LoginSession } = require('steam-session');
+const PLATFORM_WEB = 3; // EAuthTokenPlatformType.WebBrowser
 const https = require('https');
 const ACC = process.env.MINT_ACCOUNT || '';
 const PASS = process.env.MINT_PASSWORD || '';
@@ -43,7 +44,7 @@ async function ghSecret(name, value) {
 }
 (async function main(){
   if (!ACC || !PASS) { log('missing creds'); process.exit(2); }
-  const s = new LoginSession({ platformType: EAuthTokenPlatformType.WebBrowser });
+  const s = new LoginSession({ platformType: PLATFORM_WEB });
   s.on('authenticated', async function(){
     try {
       const rt = s.refreshToken;
