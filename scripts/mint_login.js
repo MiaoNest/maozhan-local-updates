@@ -43,7 +43,7 @@ async function ghSecret(name, value) {
 }
 (async function main(){
   if (!ACC || !PASS) { log('missing creds'); process.exit(2); }
-  const s = new LoginSession({ platformType: EAuthTokenPlatformType.SteamClient });
+  const s = new LoginSession({ platformType: EAuthTokenPlatformType.WebBrowser });
   s.on('authenticated', async function(){
     try {
       const rt = s.refreshToken;
