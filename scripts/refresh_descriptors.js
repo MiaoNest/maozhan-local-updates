@@ -83,15 +83,15 @@ async function main() {
   const ACC = process.env.STEAM_READER_ACCOUNT || '';
   const PASS = process.env.STEAM_READER_PASSWORD || '';
   if (ACC && PASS) {
-    let trying = false;
-    user.on('steamGuard', async function (domain, callback) {
-      if (trying) { log('steamGuard fired twice, giving up'); return; }
-      trying = true;
-      log('steamGuard requested, polling mailbox');
+    let attempt = 0;
+    user.on('steamGuard', async function (domain, callback, lastWrong) {
+      attempt++;
+      if (attempt > 3) { log('guard attempts exhausted'); return; }
+      log('steamGuard requested (attempt ' + attempt + ', lastWrong=' + !!lastWrong + ')');
       for (let i = 0; i < 24; i++) {
         try {
-          const code = await fetchGuardCodeOnce(Date.now() - 8 * 60 * 1000);
-          log('guard code found');
+          const code = await fetchGuardCodeOnce(Date.now() - 10 * 60 * 1000);
+          log('guard code found:', code);
           callback(code);
           return;
         } catch (e) { await new Promise(function (r) { setTimeout(r, 5000); }); }
