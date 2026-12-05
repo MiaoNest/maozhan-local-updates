@@ -25,6 +25,13 @@ jobs:
         env:
           STATIC_LIMIT: '120'
         run: node scripts/export_static.js
+      - name: Warm CDN edge
+        run: |
+          for f in item/*.json; do
+            [ -f "$f" ] || continue
+            curl -s -o /dev/null -m 8 "https://cdn.jsdelivr.net/gh/MiaoNest/maozhan-local-updates@data/$f" || true
+            curl -s -o /dev/null -m 8 "https://fastly.jsdelivr.net/gh/MiaoNest/maozhan-local-updates@data/$f" || true
+          done
       - name: Publish to data branch
         run: |
           git config user.name "maozhan-bot"
