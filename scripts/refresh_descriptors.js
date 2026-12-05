@@ -88,6 +88,16 @@ async function main() {
       attempt++;
       if (attempt > 3) { log('guard attempts exhausted'); return; }
       log('steamGuard requested (attempt ' + attempt + ', lastWrong=' + !!lastWrong + ')');
+      // 有手机令牌时直接用 shared_secret 算 TOTP，不必等邮件
+      const shared = process.env.STEAM_SHARED_SECRET || '';
+      if (shared) {
+        try {
+          const SteamTotp = require('steam-totp');
+          const tc = SteamTotp.generateAuthCode(shared);
+          log('totp code generated');
+          return callback(tc);
+        } catch (e) { log('totp failed', e.message); }
+      }
       for (let i = 0; i < 24; i++) {
         try {
           const code = await fetchGuardCodeOnce(Date.now() - 10 * 60 * 1000);
