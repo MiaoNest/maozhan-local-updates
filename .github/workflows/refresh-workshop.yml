@@ -32,6 +32,7 @@ jobs:
         env:
           STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          MINT_REFRESH_TOKEN: ${{ secrets.MINT_REFRESH_TOKEN }}
           MINT_ACCOUNT: ${{ secrets.MINT_ACCOUNT }}
           MINT_PASSWORD: ${{ secrets.MINT_PASSWORD }}
           MINT_IMAP_HOST: ${{ secrets.MINT_IMAP_HOST }}
