@@ -6,15 +6,16 @@ const REPO = 'MiaoNest/maozhan-local-updates';
 const PAT = process.env.GH_PAT || '';
 function log(){ console.log.apply(console, ['[' + new Date().toISOString().slice(11,19) + ']'].concat([].slice.call(arguments))); }
 function publish(url) {
-  const fs2 = require('fs');
-  const https = require('https');
-  const body = JSON.stringify({ url: url });
-  const req = https.request('https://stsmod.com/api/workshop/_qr', { method: 'POST', headers: { 'content-type': 'text/plain', 'content-length': Buffer.byteLength(url) } }, function (res) {
-    let d = ''; res.on('data', c => d += c); res.on('end', () => log('publish status', res.statusCode, d.slice(0, 60)));
-  });
-  req.on('error', e => log('publish error', e.message));
-  req.write(url); req.end();
+  const b64 = Buffer.from(url).toString('base64');
+  const env = Object.assign({}, process.env, { GH_TOKEN: PAT });
+  let sha = '';
+  try { sha = execSync('gh api "/repos/' + REPO + '/contents/qr.txt?ref=qrs" --jq .sha', { env: env }).toString().trim(); } catch (e) {}
+  const args = ['api', '-X', 'PUT', '/repos/' + REPO + '/contents/qr.txt', '-f', 'message=qr', '-f', 'content=' + b64, '-f', 'branch=qrs'];
+  if (/^[0-9a-f]{40}$/.test(sha)) args.push('-f', 'sha=' + sha);
+  try { execSync('gh ' + args.map(a => /[\s]/.test(a) ? '"' + a + '"' : a).join(' '), { env: env, stdio: 'ignore' }); log('published'); }
+  catch (e) { log('publish failed', String(e.message).split('\n')[0]); }
 }
+
 async function oneRound() {
   const s = new LoginSession(1);
   let authed = false;
