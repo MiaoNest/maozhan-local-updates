@@ -44,13 +44,13 @@ async function oneRound() {
   return false;
 }
 (async function main(){
-  const deadline = Date.now() + 9 * 60 * 1000;
+  const deadline = Date.now() + 25 * 60 * 1000;
   let round = 0;
   while (Date.now() < deadline) {
     round++;
     log('round ' + round);
     try { const ok = await oneRound(); if (ok) return; } catch (e) { log('round failed', e.message); await new Promise(r => setTimeout(r, 2000)); }
   }
-  log('gave up after 9 minutes');
+  log('gave up after 25 minutes');
   process.exit(6);
 })().catch(e => { log('FATAL', e && e.message || e); process.exit(1); });
