@@ -1,0 +1,19 @@
+name: mint-qr
+
+on:
+  workflow_dispatch:
+
+jobs:
+  qr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm init -y > /dev/null 2>&1; npm i --silent steam-session
+      - name: QR login
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: node scripts/mint_qr.js
