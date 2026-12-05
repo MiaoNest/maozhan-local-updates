@@ -72,6 +72,29 @@ async function main() {
   const descriptors = { generatedAt: new Date().toISOString(), appId: APP_ID, items: {} };
   const branches = { generatedAt: new Date().toISOString(), appId: APP_ID, items: {} };
 
+  // Steam Web API 取发布文件详情：比 CM 稳定得多，且能拿到 hcontent_file / file_url
+  async function steamWebDetails(id) {
+    const key = process.env.STEAM_API_KEY;
+    if (!key) return null;
+    const body = new URLSearchParams({ itemcount: '1', 'publishedfileids[0]': String(id) });
+    const r = await fetch('https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+    });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const d = j && j.response && j.response.publishedfiledetails && j.response.publishedfiledetails[0];
+    if (!d || d.result !== 1) return null;
+    return {
+      title: d.title,
+      filename: d.filename,
+      file_size: d.file_size,
+      file_url: d.file_url,
+      hcontent_file: d.hcontent_file,
+      hcontent_manifest: d.hcontent_manifest,
+    };
+  }
   const withTimeout = (p, ms, label) => Promise.race([
     p,
     new Promise((_, rej) => setTimeout(() => rej(new Error(label + ' timeout ' + ms + 'ms')), ms)),
@@ -93,10 +116,13 @@ async function main() {
   async function processOne(id) {
     try {
       let pf = null;
-      try {
-        const detail = await withTimeout(user.getPublishedFileDetails([Number(id)]), 20000, 'details');
-        pf = (detail && detail.publishedfiledetails && detail.publishedfiledetails[0]) || null;
-      } catch (e) { log('details fail', id, e.message); }
+      try { pf = await steamWebDetails(id); } catch (e) { log('web details fail', id, e.message); }
+      if (!pf) {
+        try {
+          const detail = await withTimeout(user.getPublishedFileDetails([Number(id)]), 20000, 'details');
+          pf = (detail && detail.publishedfiledetails && detail.publishedfiledetails[0]) || null;
+        } catch (e) { log('details fail', id, e.message); }
+      }
       let manifestId = pf && (pf.hcontent_file || pf.hcontent_manifest) ? (pf.hcontent_file || pf.hcontent_manifest) : null;
       if (!manifestId) {
         // 兜底：从当前线上的公开描述符里取一次 manifestId（只在首次/更新时用）
