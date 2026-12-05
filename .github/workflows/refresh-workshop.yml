@@ -32,7 +32,8 @@ jobs:
         env:
           STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
           STEAM_SHARED_SECRET: ${{ secrets.STEAM_SHARED_SECRET }}
-          REFRESH_LIMIT: '40'
+          REFRESH_LIMIT: '60'
+          REFRESH_CONCURRENCY: '6'
         run: node scripts/refresh_descriptors.js
 
       - name: Persist rotated refresh token
