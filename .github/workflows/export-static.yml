@@ -28,6 +28,15 @@ jobs:
           STATIC_WARM: '800'
           STATIC_WARM_SLICE: '67'
         run: node scripts/export_static.js
+      - name: Fetch comments (direct from Steam, runner IP)
+        continue-on-error: true
+        run: node scripts/fetch_comments.js
+        env:
+          STATIC_OUT: static
+          COMMENT_LIMIT: '300'
+          COMMENT_PAGES: '3'
+          COMMENT_CONCURRENCY: '4'
+          STEAM_WEB_COOKIE: ${{ secrets.STEAM_WEB_COOKIE }}
       - name: Warm CDN edge
         run: |
           for f in item/*.json; do
