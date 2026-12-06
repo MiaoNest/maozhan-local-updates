@@ -1,33 +1,42 @@
-const path = require('path'), fs = require('fs');
+const SteamUser = require('steam-user');
+const path = require('path');
+const protobuf = require('protobufjs');
 const pkgRoot = path.dirname(require.resolve('steam-user/package.json'));
 const genDir = path.join(pkgRoot, 'protobufs', 'generated');
-const all = fs.readdirSync(genDir).filter(f => f.endsWith('.json'));
-const hitsMRC = [], hitsSM = [];
-for (const f of all) {
-  const t = fs.readFileSync(path.join(genDir, f), 'utf8');
-  if (t.includes('GetManifestRequestCode')) hitsMRC.push(f);
-  if (t.includes('ServiceMethod')) hitsSM.push(f);
-}
-console.log('[..] 含 GetManifestRequestCode 的文件: ' + hitsMRC.join(', '));
-console.log('[..] 含 ServiceMethod 的文件: ' + hitsSM.join(', '));
-if (hitsMRC.length) {
-  const j = JSON.parse(fs.readFileSync(path.join(genDir, hitsMRC[0]), 'utf8'));
-  const ns = Object.keys(j.nested || {});
-  console.log('[..] ' + hitsMRC[0] + ' 顶层: ' + ns.join(', '));
-  for (const k of ns) {
-    const sub = Object.keys(j.nested[k].nested || {});
-    const m = sub.filter(x => /ManifestRequestCode/.test(x));
-    if (m.length) console.log('     ' + k + ' -> ' + m.join(', '));
+const root = new protobuf.Root();
+root.addJSON(require(path.join(genDir, 'steammessages_contentsystem.steamclient.json')));
+root.addJSON(require(path.join(genDir, 'steammessages_clientserver_2.json')));
+root.resolveAll();
+const Req = root.lookupType('CContentServerDirectory_GetManifestRequestCode_Request');
+const Res = root.lookupType('CContentServerDirectory_GetManifestRequestCode_Response');
+const SM = root.lookupType('CMsgClientServiceMethodLegacy');
+console.log('[ok] 三个类型全部加载成功');
+console.log('[..] EMsg.ServiceMethodCallFromClient = ' + (SteamUser.EMsg ? SteamUser.EMsg.ServiceMethodCallFromClient : 'n/a'));
+
+const client = new SteamUser({ enablePicsCache: false, autoRelogin: false });
+client.on('loggedOn', () => {
+  console.log('[OK] 匿名登录 steamID=' + client.steamID);
+  const conn = client._connection;
+  const req = Req.create({ app_id: 2868840, depot_id: 2868840, manifest_id: 3189583547542308026, app_branch: '' });
+  const reqBuf = Buffer.from(Req.encode(req).finish());
+  const sm = SM.create({ method_name: 'ContentServerDirectory.GetManifestRequestCode#1', serialized_method: reqBuf, is_notification: false });
+  let sent = false;
+  try {
+    conn.send(SM, sm, (eresult, body) => {
+      console.log('[<<] 回调 eresult=' + eresult);
+      if (body) {
+        try { const r = Res.decode(body); console.log('[OK] requestCode = ' + r.manifest_request_code); }
+        catch (e) { console.log('[..] 响应解码失败: ' + e.message); }
+      }
+      process.exit(0);
+    });
+    sent = true;
+    console.log('[>>] 已发送（带回调）');
+  } catch (e) {
+    console.log('[xx] send 失败: ' + e.message);
   }
-}
-if (hitsSM.length) {
-  const j2 = JSON.parse(fs.readFileSync(path.join(genDir, hitsSM[0]), 'utf8'));
-  const ns2 = Object.keys(j2.nested || {});
-  for (const k of ns2) {
-    const sub = Object.keys(j2.nested[k].nested || {});
-    const m = sub.filter(x => /ServiceMethod/.test(x));
-    if (m.length) console.log('     [SM] ' + k + ' -> ' + m.join(', '));
-  }
-  const top = ns2.filter(x => /ServiceMethod/.test(x));
-  if (top.length) console.log('     [SM-top] ' + top.join(', '));
-}
+  setTimeout(() => { console.log('[--] 等待结束 sent=' + sent); process.exit(sent ? 0 : 1); }, 20000);
+});
+client.on('error', (e) => { console.log('[xx] ' + e.message); process.exit(1); });
+client.logOn({ anonymous: true });
+setTimeout(() => { console.log('[xx] 总超时'); process.exit(2); }, 50000);
