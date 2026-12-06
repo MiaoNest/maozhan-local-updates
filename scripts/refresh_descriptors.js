@@ -17,7 +17,7 @@ const SteamUser = require('steam-user');
 const UA = 'maozhan-ops/1.0';
 const APP_ID = 2868840;
 const DEPOT_ID = 2868840;
-const LIMIT = Number(process.env.REFRESH_LIMIT || 60);
+const LIMIT = Number(process.env.REFRESH_LIMIT || 120);
 const REFRESH_TOKEN = process.env.MINT_REFRESH_TOKEN || process.env.STEAM_REFRESH_TOKEN || '';
 const SHARED_SECRET = process.env.STEAM_SHARED_SECRET || '';
 
@@ -56,7 +56,26 @@ function log() {
 }
 
 // 从仓库里的历史记录挑要刷新的条目：热门 + 最近被请求过的。
-function pickIds() {
+async function fetchCatalogIds() {
+  // 从静态快照目录取全站 id（index.json 由导出任务持续增长），用于轮转覆盖
+  const urls = [
+    'https://raw.githubusercontent.com/MiaoNest/maozhan-local-updates/data/index.json',
+    'https://cdn.jsdelivr.net/gh/MiaoNest/maozhan-local-updates@data/index.json',
+  ];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u + '?_=' + Date.now(), { headers: { 'user-agent': UA } });
+      if (!r.ok) continue;
+      const j = await r.json();
+      const ids = (j.ids || []).map(String).filter(Boolean);
+      if (ids.length) { log('catalog ids=' + ids.length); return ids; }
+    } catch (e) {}
+  }
+  log('catalog unavailable');
+  return [];
+}
+
+async function pickIds() {
   // hot-ids 里是「用户真正点过的模组」，优先级最高；上一轮快照只用来填空
   const hot = [];
   const prev = [];
@@ -71,6 +90,22 @@ function pickIds() {
   const seen = new Set();
   const out = [];
   hot.concat(prev).forEach(function (k) { if (!seen.has(k)) { seen.add(k); out.push(k); } });
+  // 轮转补位：每一轮取目录里不同的一段，让常备签发集随时间覆盖全站
+  const catalog = await fetchCatalogIds();
+  if (catalog.length) {
+    const room = Math.max(0, LIMIT - out.length);
+    if (room > 0) {
+      const windowSize = Math.min(catalog.length, Math.max(room * 8, 400));
+      const step = Math.max(1, Math.floor(Date.now() / 120000));
+      const start = (step * room) % Math.max(1, catalog.length);
+      let added = 0;
+      for (let i = 0; i < catalog.length && added < room; i++) {
+        const k = catalog[(start + i) % catalog.length];
+        if (!seen.has(k)) { seen.add(k); out.push(k); added++; }
+      }
+      log('rotation start=' + start + ' added=' + added + ' window=' + windowSize);
+    }
+  }
   log('pickIds: hot=' + hot.length + ' prev=' + prev.length + ' -> ' + Math.min(out.length, LIMIT));
   return out.slice(0, LIMIT);
 }
