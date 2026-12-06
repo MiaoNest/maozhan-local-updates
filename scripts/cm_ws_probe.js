@@ -9,8 +9,7 @@ const fr = (emsg, body, hdr) => {
   const h = hdr || Buffer.alloc(0);
   const p = Buffer.concat([Buffer.from([emsg&255,(emsg>>8)&255,(emsg>>16)&255,(emsg>>24)&255]),
     Buffer.from([h.length&255,(h.length>>8)&255,(h.length>>16)&255,(h.length>>24)&255]), h, body]);
-  const pre = Buffer.alloc(4); pre.writeUInt32LE((p.length|0x80000000)>>>0,0);
-  return Buffer.concat([pre,p]);
+  return p;   // WebSocket 传输自带分帧，不再加 4 字节长度前缀
 };
 
 async function cmList() {
@@ -54,12 +53,12 @@ async function cmList() {
     ws2.onmessage = (ev) => {
       const buf = Buffer.from(ev.data);
       if (buf.length < 8) return;
-      const len = buf.readUInt32LE(0) & 0x7fffffff;
-      const emsg = buf.readUInt32LE(4);
-      const hl = buf.readUInt32LE(8);
+      const emsg = buf.readUInt32LE(0);
+      const hl = buf.readUInt32LE(4);
+      const len = buf.length;
       console.log('[<<] EMsg=' + emsg + ' len=' + len);
       if (emsg === 751) {
-        const b = buf.slice(12 + hl, 4 + len);
+        const b = buf.slice(8 + hl);
         let r = -1;
         if (b.length >= 2 && b[0] === 8) { let sh=0,v=0,j=1; while(j<b.length){const x=b[j++]; v|=(x&127)<<sh; if(!(x&128))break; sh+=7;} r=v; }
         console.log('[!!] eresult=' + r + (r===1?' => 登录成功':' => 失败'));
