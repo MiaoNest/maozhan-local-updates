@@ -1,63 +1,83 @@
-const SteamUser = require('steam-user');
-const path = require('path');
-const protobuf = require('protobufjs');
-const ByteBuffer = require('bytebuffer');
-const pkgRoot = path.dirname(require.resolve('steam-user/package.json'));
-const genDir = path.join(pkgRoot, 'protobufs', 'generated');
-function load(f, names) {
-  const root = protobuf.Root.fromJSON(require(path.join(genDir, f)));
-  const o = {};
-  for (const n of names) { try { o[n] = root.lookupType(n); } catch (e) {} }
-  return o;
+// 纯手写 CM 客户端：TCP + protobuf，全程可见
+const net = require('net');
+const wv = (n) => { const o=[]; let v=BigInt(n); if(v<0n)v=0n; while(v>127n){o.push(Number(v&127n)|128); v>>=7n;} o.push(Number(v)); return Buffer.from(o); };
+const tg = (f,w) => wv((f<<3)|w);
+const pU = (f,v) => Buffer.concat([tg(f,0), wv(v)]);
+const pB = (f,v) => Buffer.concat([tg(f,0), wv(v?1:0)]);
+const pS = (f,s) => { const b=Buffer.from(s,'utf8'); return Buffer.concat([tg(f,2), wv(b.length), b]); };
+const pY = (f,b) => Buffer.concat([tg(f,2), wv(b.length), b]);
+const pF = (f,v) => { const b=Buffer.alloc(8); b.writeBigUInt64LE(BigInt(v)); return Buffer.concat([tg(f,1), b]); };
+function frame(emsg, hdr, body) {
+  const p = Buffer.concat([Buffer.from([emsg&255,(emsg>>8)&255,(emsg>>16)&255,(emsg>>24)&255]),
+    Buffer.from([hdr.length&255,(hdr.length>>8)&255,(hdr.length>>16)&255,(hdr.length>>24)&255]), hdr, body]);
+  const pre = Buffer.alloc(4); pre.writeUInt32LE((p.length|0x80000000)>>>0,0);
+  return Buffer.concat([pre,p]);
 }
-const A = load('steammessages_contentsystem.steamclient.json', ['CContentServerDirectory_GetManifestRequestCode_Request','CContentServerDirectory_GetManifestRequestCode_Response']);
-const B = load('steammessages_clientserver_2.json', ['CMsgClientServiceMethodLegacy']);
-const Req = A['CContentServerDirectory_GetManifestRequestCode_Request'];
-const Res = A['CContentServerDirectory_GetManifestRequestCode_Response'];
-const SM = B['CMsgClientServiceMethodLegacy'];
+const APP = 2868840, MAN = 3189583547542308026n;
 
-const client = new SteamUser({ enablePicsCache: false, autoRelogin: false });
-let msgCount = 0;
-client.on('loggedOn', () => {
-  console.log('[OK] 匿名 steamID=' + client.steamID);
-  const conn = client._connection;
-  // 兼容两种签名：可能 (msg) 也可能 (type, msg)
-  conn.stream.on('message', (a, b) => {
-    const payload = (b !== undefined && b !== null) ? b : a;
-    if (!payload || typeof payload === 'number') return;
-    let bBuf;
-    try { bBuf = Buffer.isBuffer(payload) ? payload : Buffer.from(payload); } catch (e) { return; }
-    if (bBuf.length < 8) return;
-    msgCount++;
-    const emsg = bBuf.readUInt32LE(0);
-    const hl = bBuf.readUInt32LE(4);
-    console.log('[<< #' + msgCount + '] EMsg=' + emsg + ' len=' + bBuf.length);
-    if (emsg === 152 || emsg === 15147 || emsg === 151) {
-      const body = bBuf.slice(8 + hl);
-      console.log('      body hex=' + body.toString('hex').slice(0, 220));
-      let i = 0, seg = null;
-      while (i < body.length) {
-        let f=0,sh=0,x; do { x=body[i++]; f|=(x&127)<<sh; sh+=7; } while(x&128);
-        const fld=f>>3, w=f&7;
-        if (w===0){ let v=0n,s3=0n; do{x=body[i++]; v|=BigInt(x&127)<<s3; s3+=7n;}while(x&128); }
-        else if (w===2){ let l=0,s4=0; do{x=body[i++]; l|=(x&127)<<s4; s4+=7;}while(x&128); const g=body.slice(i,i+l); i+=l; if(fld===1) console.log('      method=' + g.toString('utf8')); if(fld===2) seg=g; }
-        else break;
+(async () => {
+  const lr = await fetch('https://api.steampowered.com/ISteamDirectory/GetCMListForConnect/v1/?cellid=0');
+  const lj = await lr.json();
+  const list = (lj.response.serverlist || []).filter(x => !x.type || x.type === 'netfilter' || x.type === 'websockets');
+  console.log('[ok] CM 端点 ' + list.length + ' 个');
+  const targets = list.slice(0, 6).map(x => ({ host: String(x.endpoint).split(':')[0], port: Number(String(x.endpoint).split(':')[1]) || 27017 }));
+  let idx = 0, steamID = 0n, sessionID = 0;
+  const connect = () => {
+    if (idx >= targets.length) { console.log('[xx] 全部失败'); process.exit(1); }
+    const t = targets[idx++];
+    console.log('[..] 连 ' + t.host + ':' + t.port);
+    const s = net.connect(t.port, t.host);
+    s.setTimeout(12000);
+    let buf = Buffer.alloc(0), helloed = false;
+    s.on('connect', () => {
+      console.log('[ok] TCP 已连');
+      s.write(frame(4006, Buffer.alloc(0), pU(1, 65580)));
+      console.log('[>>] ClientHello');
+      setTimeout(() => {
+        s.write(frame(5514, Buffer.alloc(0), Buffer.concat([pU(1,65580), pB(24,1), pS(6,'english')])));
+        console.log('[>>] Logon anonymous');
+      }, 400);
+    });
+    s.on('data', (d) => {
+      buf = Buffer.concat([buf, d]);
+      while (buf.length >= 8) {
+        const len = buf.readUInt32LE(0) & 0x7fffffff;
+        if (buf.length < len + 4) break;
+        const pkt = buf.slice(4, 4+len); buf = buf.slice(4+len);
+        const emsg = pkt.readUInt32LE(0);
+        const hl = pkt.readUInt32LE(4);
+        const body = pkt.slice(8+hl);
+        console.log('[<<] EMsg=' + emsg + ' body=' + body.length);
+        if (emsg === 751) {
+          // 解析 eresult(1) 和 client_supplied_steamid(20, fixed64)
+          let i=0, er=-1;
+          while (i < body.length) {
+            let f=0,sh=0,x; do { x=body[i++]; f|=(x&127)<<sh; sh+=7; } while(x&128);
+            const fld=f>>3, w=f&7;
+            if (w===0) { let v=0n,s2=0n; do{x=body[i++]; v|=BigInt(x&127)<<s2; s2+=7n;}while(x&128); if(fld===1) er=Number(v); }
+            else if (w===1) { const b=body.slice(i, i+8); i+=8; if (fld===20) steamID=b.readBigUInt64LE(0); }
+            else if (w===2) { let l=0,s3=0; do{x=body[i++]; l|=(x&127)<<s3; s3+=7;}while(x&128); i+=l; }
+            else break;
+          }
+          console.log('[!!] 登录 eresult=' + er + ' steamID=' + steamID);
+          if (er !== 1) { s.destroy(); return connect(); }
+          // 发服务调用
+          const jobId = BigInt(Date.now()) * 1000n;
+          const hdr = Buffer.concat([pF(1, steamID), pU(2, sessionID), pF(10, jobId), pU(24, 2)]);
+          const req = Buffer.concat([pU(1, APP), pU(2, APP), pF(3, MAN), pS(4, '')]);
+          const sm = Buffer.concat([pS(1, 'ContentServerDirectory.GetManifestRequestCode#1'), pY(2, req), pB(3, 0)]);
+          s.write(frame(151, hdr, sm));
+          console.log('[>>] ServiceMethodCallFromClient(151) jobId=' + jobId);
+        }
+        if (emsg === 152 || emsg === 15147) {
+          console.log('[OK] 收到服务响应! body hex=' + body.toString('hex').slice(0,240));
+          process.exit(0);
+        }
       }
-      if (seg) {
-        try { const r = Res.decode(seg); console.log('[OK] requestCode = ' + r.manifest_request_code); process.exit(0); }
-        catch (e) { console.log('      内层解码失败 ' + e.message + ' hex=' + seg.toString('hex')); }
-      }
-    }
-  });
-  const reqBuf = Buffer.from(Req.encode(Req.create({ app_id: 2868840, depot_id: 2868840, manifest_id: 3189583547542308026, app_branch: '' })).finish());
-  const smBuf = Buffer.from(SM.encode(SM.create({ method_name: 'ContentServerDirectory.GetManifestRequestCode#1', serialized_method: reqBuf, is_notification: false })).finish());
-  client._send(SteamUser.EMsg.ServiceMethodCallFromClient, ByteBuffer.wrap(smBuf), (body) => {
-    console.log('[cb] 回调 len=' + (body ? body.length : 0));
-    if (body) console.log('     hex=' + Buffer.from(body).toString('hex').slice(0, 200));
-  });
-  console.log('[>>] 已发送 MRC 请求');
-  setTimeout(() => { console.log('[--] 结束，共收到 ' + msgCount + ' 条消息'); process.exit(0); }, 18000);
-});
-client.on('error', (e) => console.log('[xx] ' + e.message));
-client.logOn({ anonymous: true });
-setTimeout(() => process.exit(2), 70000);
+    });
+    s.on('timeout', () => { console.log('[xx] timeout'); s.destroy(); connect(); });
+    s.on('error', (e) => { console.log('[xx] ' + e.message); connect(); });
+  };
+  connect();
+})();
+setTimeout(() => { console.log('[--] 总超时'); process.exit(3); }, 70000);
