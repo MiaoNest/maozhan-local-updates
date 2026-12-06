@@ -148,6 +148,225 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:05.346Z"
   },
+  "3846750678": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3846750678",
+   "title": "AI决策学习 | AI Decision Tutor",
+   "fileName": "3846750678.zip",
+   "fileSizeBytes": 737709911,
+   "contentVersion": "manifest-1014877065545738174",
+   "directUrl": "",
+   "manifestId": "1014877065545738174",
+   "depotId": 2868840,
+   "requestCode": "8675426348897636495",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:08.548Z"
+  },
+  "3846758684": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3846758684",
+   "title": "More Defect Animations & 鸡煲娘化 兼容补丁",
+   "fileName": "3846758684.zip",
+   "fileSizeBytes": 2118329,
+   "contentVersion": "manifest-5950869859544447369",
+   "directUrl": "",
+   "manifestId": "5950869859544447369",
+   "depotId": 2868840,
+   "requestCode": "2850867579627632056",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:08.797Z"
+  },
+  "3847110148": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847110148",
+   "title": "Random Spire-Spire Expansion",
+   "fileName": "3847110148.zip",
+   "fileSizeBytes": 28117871,
+   "contentVersion": "manifest-8122632100985893299",
+   "directUrl": "",
+   "manifestId": "8122632100985893299",
+   "depotId": 2868840,
+   "requestCode": "4133622981631351389",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:08.745Z"
+  },
   "3847215646": {
    "mode": "UGC",
    "appId": 2868840,
@@ -805,6 +1024,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:06.799Z"
   },
+  "3848542306": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848542306",
+   "title": "单人玩多人模式",
+   "fileName": "3848542306.zip",
+   "fileSizeBytes": 320341,
+   "contentVersion": "manifest-6086315844051328755",
+   "directUrl": "",
+   "manifestId": "6086315844051328755",
+   "depotId": 2868840,
+   "requestCode": "12748972658374598702",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:08.549Z"
+  },
   "3848682549": {
    "mode": "UGC",
    "appId": 2868840,
@@ -877,6 +1169,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:04.986Z"
+  },
+  "3848685396": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848685396",
+   "title": "Elesis 艾丽希斯",
+   "fileName": "3848685396.zip",
+   "fileSizeBytes": 44884919,
+   "contentVersion": "manifest-6869359429460486809",
+   "directUrl": "",
+   "manifestId": "6869359429460486809",
+   "depotId": 2868840,
+   "requestCode": "13212656486652508396",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:08.547Z"
   },
   "3848972915": {
    "mode": "UGC",
