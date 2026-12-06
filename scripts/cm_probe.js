@@ -12,7 +12,12 @@ async function cmList() {
   const r = await fetch('https://api.steampowered.com/ISteamDirectory/GetCMListForConnect/v1/?cellid=0');
   const j = await r.json();
   const l = (j.response && j.response.serverlist) || [];
-  return l.map(x => ({ host: x.endpoint, port: Number(x.port) || 27017 }));
+  return l.map(x => {
+    const ep = String(x.endpoint || '');
+    const host = ep.split(':')[0];
+    const port = Number(x.port) || Number(ep.split(':')[1]) || 27017;
+    return { host, port };
+  }).filter(x => x.host);
 }
 
 (async () => {
