@@ -1,6 +1,7 @@
 const SteamUser = require('steam-user');
 const path = require('path');
 const protobuf = require('protobufjs');
+const ByteBuffer = require('bytebuffer');
 const pkgRoot = path.dirname(require.resolve('steam-user/package.json'));
 const genDir = path.join(pkgRoot, 'protobufs', 'generated');
 function load(f, names) {
@@ -54,7 +55,7 @@ client.on('loggedOn', () => {
   const EMSG = SteamUser.EMsg.ServiceMethodCallFromClient;
   console.log('[..] 带 callback 调用 _send(' + EMSG + ', ' + smBuf.length + ' 字节)');
   try {
-    client._send(EMSG, { method_name: 'ContentServerDirectory.GetManifestRequestCode#1', serialized_method: reqBuf, is_notification: false }, (body) => { console.log('[cb] 回调触发'); tryDecode(body, 'cb'); process.exit(0); });
+    client._send(EMSG, ByteBuffer.wrap(smBuf), (body) => { console.log('[cb] 回调触发'); tryDecode(body, 'cb'); process.exit(0); });
     console.log('[>>] 已发送（带 callback，会分配 jobId）');
   } catch (e) {
     console.log('[xx] _send 异常: ' + e.message);
