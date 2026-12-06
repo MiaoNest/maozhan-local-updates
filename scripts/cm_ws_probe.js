@@ -16,10 +16,12 @@ const fr = (emsg, body, hdr) => {
 async function cmList() {
   const r = await fetch('https://api.steampowered.com/ISteamDirectory/GetCMListForConnect/v1/?cellid=0');
   const j = await r.json();
-  return ((j.response && j.response.serverlist) || []).map(x => {
-    const ep = String(x.endpoint||'');
-    return { host: ep.split(':')[0], wss: Number(x.wss_port) || 0 };
-  }).filter(x => x.host && x.wss);
+  const list = (j.response && j.response.serverlist) || [];
+  if (process.env.DUMP) console.log('raw: ' + JSON.stringify(list[0] || {}).slice(0, 300));
+  return list.filter(x => !x.type || x.type === 'websockets').map(x => {
+    const ep = String(x.endpoint || '');
+    return { host: ep.split(':')[0], wss: 443 };
+  }).filter(x => x.host);
 }
 
 (async () => {
