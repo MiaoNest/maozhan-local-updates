@@ -4,7 +4,7 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -12,7 +12,5 @@ jobs:
           node-version: '20'
       - name: Install steam-user
         run: npm init -y > /dev/null 2>&1; npm i --silent steam-user
-      - name: Anonymous CM logon test
+      - name: Discover protobuf types
         run: node scripts/cm_steamuser.js
-        env:
-          MANIFEST_ID: '3189583547542308026'
