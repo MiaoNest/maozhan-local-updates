@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T16:46:20.318Z",
+ "generatedAt": "2026-12-06T00:51:02.846Z",
  "appId": 2868840,
  "items": {
   "3820891865": {
@@ -7,210 +7,365 @@
    "appId": 2868840,
    "publishedFileId": "3820891865",
    "title": "储君如意剑",
-   "fileName": "储君如意剑.zip",
+   "fileName": "3820891865.zip",
    "fileSizeBytes": 2054148,
    "contentVersion": "manifest-4217204511730951723",
-   "directUrl": null,
+   "directUrl": "",
    "manifestId": "4217204511730951723",
    "depotId": 2868840,
-   "requestCode": "2277734513050597809",
+   "requestCode": "12484093358470078303",
    "endpoints": [
     {
-     "origin": "http://xz.pphimalayanrt.com",
-     "query": null
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://st.dl.eccdnx.com",
-     "query": null
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://dl.steam.clngaa.com",
-     "query": null
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
     }
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
-   "expiresAt": "2026-12-01T16:56:24.532Z",
-   "serverTime": "2026-12-01T16:46:22.492092355Z",
-   "relayBaseUrl": "",
-   "versionId": "manifest:4217204511730951723",
-   "gameBranch": null,
-   "source": "self",
-   "generatedAt": "2026-12-01T16:46:24.532Z"
+   "expiresAt": "2026-12-06T01:01:03.247Z"
   },
   "3847215646": {
    "mode": "UGC",
    "appId": 2868840,
    "publishedFileId": "3847215646",
-   "title": "自走棋",
-   "fileName": "自走棋.zip",
-   "fileSizeBytes": null,
-   "contentVersion": "manifest-3418538578689503833",
-   "directUrl": null,
-   "manifestId": "3418538578689503833",
+   "title": "Auto Chess",
+   "fileName": "3847215646.zip",
+   "fileSizeBytes": 7752893,
+   "contentVersion": "manifest-3739535543037816371",
+   "directUrl": "",
+   "manifestId": "3739535543037816371",
    "depotId": 2868840,
-   "requestCode": "4224513675303537675",
+   "requestCode": "6470384496770369663",
    "endpoints": [
     {
-     "origin": "http://xz.pphimalayanrt.com",
-     "query": null
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://st.dl.eccdnx.com",
-     "query": null
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://dl.steam.clngaa.com",
-     "query": null
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
     }
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
-   "expiresAt": "2026-12-01T16:56:33.915Z",
-   "serverTime": "2026-12-01T16:46:33.241301588Z",
-   "relayBaseUrl": "",
-   "versionId": "manifest:3418538578689503833",
-   "gameBranch": null,
-   "source": "self",
-   "generatedAt": "2026-12-01T16:46:33.915Z"
+   "expiresAt": "2026-12-06T01:01:03.247Z"
   },
   "3847749746": {
    "mode": "UGC",
    "appId": 2868840,
    "publishedFileId": "3847749746",
-   "title": "蜘蛛巢之刃 · 良秀",
-   "fileName": "蜘蛛巢之刃 · 良秀.zip",
-   "fileSizeBytes": 1143314574,
-   "contentVersion": "manifest-8231302113825043174",
-   "directUrl": null,
-   "manifestId": "8231302113825043174",
+   "title": "Blade of the House of Spiders Ryōshū",
+   "fileName": "3847749746.zip",
+   "fileSizeBytes": 1181276194,
+   "contentVersion": "manifest-8286148468970516749",
+   "directUrl": "",
+   "manifestId": "8286148468970516749",
    "depotId": 2868840,
-   "requestCode": "6473363231530664880",
+   "requestCode": "9049707474530723809",
    "endpoints": [
     {
-     "origin": "http://xz.pphimalayanrt.com",
-     "query": null
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://st.dl.eccdnx.com",
-     "query": null
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://dl.steam.clngaa.com",
-     "query": null
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
     }
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
-   "expiresAt": "2026-12-01T16:56:30.615Z",
-   "serverTime": "2026-12-01T16:46:29.792531499Z",
-   "relayBaseUrl": "",
-   "versionId": "manifest:8231302113825043174",
-   "gameBranch": null,
-   "source": "self",
-   "generatedAt": "2026-12-01T16:46:30.615Z"
+   "expiresAt": "2026-12-06T01:01:03.145Z"
   },
   "3847941496": {
    "mode": "UGC",
    "appId": 2868840,
    "publishedFileId": "3847941496",
    "title": "Ichigo (Bleach) Playable Character",
-   "fileName": "Ichigo (Bleach) Playable Character.zip",
-   "fileSizeBytes": null,
+   "fileName": "3847941496.zip",
+   "fileSizeBytes": 74400828,
    "contentVersion": "manifest-3288319259793622208",
-   "directUrl": null,
+   "directUrl": "",
    "manifestId": "3288319259793622208",
    "depotId": 2868840,
-   "requestCode": "14426547462147503142",
+   "requestCode": "993865014510698865",
    "endpoints": [
     {
-     "origin": "http://xz.pphimalayanrt.com",
-     "query": null
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://st.dl.eccdnx.com",
-     "query": null
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://dl.steam.clngaa.com",
-     "query": null
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
     }
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
-   "expiresAt": "2026-12-01T16:56:38.173Z",
-   "serverTime": "2026-12-01T16:46:37.342354908Z",
-   "relayBaseUrl": "",
-   "versionId": "manifest:3288319259793622208",
-   "gameBranch": null,
-   "source": "self",
-   "generatedAt": "2026-12-01T16:46:38.173Z"
+   "expiresAt": "2026-12-06T01:01:03.545Z"
   },
-  "3848453998": {
+  "3849018763": {
    "mode": "UGC",
    "appId": 2868840,
-   "publishedFileId": "3848453998",
-   "title": "盛碗虫（安） | Bowlbug Anthony",
-   "fileName": "盛碗虫（安） _ Bowlbug Anthony.zip",
-   "fileSizeBytes": 387262,
-   "contentVersion": "manifest-255558294921264562",
-   "directUrl": null,
-   "manifestId": "255558294921264562",
+   "publishedFileId": "3849018763",
+   "title": "保护瓦皮 | Protect the Wuppy",
+   "fileName": "3849018763.zip",
+   "fileSizeBytes": 7992,
+   "contentVersion": "manifest-2569729598443805154",
+   "directUrl": "",
+   "manifestId": "2569729598443805154",
    "depotId": 2868840,
-   "requestCode": "17120277434901141423",
+   "requestCode": "4246975231781246063",
    "endpoints": [
     {
-     "origin": "http://xz.pphimalayanrt.com",
-     "query": null
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://st.dl.eccdnx.com",
-     "query": null
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
     },
     {
-     "origin": "http://dl.steam.clngaa.com",
-     "query": null
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
     }
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
-   "expiresAt": "2026-12-01T16:56:28.346Z",
-   "serverTime": "2026-12-01T16:46:27.043214627Z",
-   "relayBaseUrl": "",
-   "versionId": "manifest:255558294921264562",
-   "gameBranch": null,
-   "source": "self",
-   "generatedAt": "2026-12-01T16:46:28.346Z"
-  },
-  "3848700518": {
-   "mode": "UGC",
-   "appId": 2868840,
-   "publishedFileId": "3848700518",
-   "title": "Rixian's MSPain",
-   "fileName": "Rixian's MSPain.zip",
-   "fileSizeBytes": null,
-   "contentVersion": "manifest-4958479370351547893",
-   "directUrl": null,
-   "manifestId": "4958479370351547893",
-   "depotId": 2868840,
-   "requestCode": "6302350171052865394",
-   "endpoints": [
-    {
-     "origin": "http://xz.pphimalayanrt.com",
-     "query": null
-    },
-    {
-     "origin": "http://st.dl.eccdnx.com",
-     "query": null
-    },
-    {
-     "origin": "http://dl.steam.clngaa.com",
-     "query": null
-    }
-   ],
-   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
-   "expiresAt": "2026-12-01T16:56:32.063Z",
-   "serverTime": "2026-12-01T16:46:31.391578466Z",
-   "relayBaseUrl": "",
-   "versionId": "manifest:4958479370351547893",
-   "gameBranch": null,
-   "source": "self",
-   "generatedAt": "2026-12-01T16:46:32.063Z"
+   "expiresAt": "2026-12-06T01:01:03.545Z"
   }
  }
 }
