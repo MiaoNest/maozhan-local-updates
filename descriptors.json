@@ -1024,6 +1024,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:10.252Z"
   },
+  "3848138220": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848138220",
+   "title": "Modelib",
+   "fileName": "3848138220.zip",
+   "fileSizeBytes": 926088,
+   "contentVersion": "manifest-7616271066033629924",
+   "directUrl": "",
+   "manifestId": "7616271066033629924",
+   "depotId": 2868840,
+   "requestCode": "9813357721562585943",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:14.034Z"
+  },
   "3848177726": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1316,6 +1389,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:06.998Z"
   },
+  "3848433220": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848433220",
+   "title": "长崎素世mod v0.1.99（支持联机/beta版0.114）",
+   "fileName": "3848433220.zip",
+   "fileSizeBytes": 108367046,
+   "contentVersion": "manifest-3566982120468489080",
+   "directUrl": "",
+   "manifestId": "3566982120468489080",
+   "depotId": 2868840,
+   "requestCode": "12052798931062074727",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:14.034Z"
+  },
   "3848453998": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1461,6 +1607,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:06.799Z"
+  },
+  "3848484018": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848484018",
+   "title": "狸 (Li)",
+   "fileName": "3848484018.zip",
+   "fileSizeBytes": 64757419,
+   "contentVersion": "manifest-261918303800142946",
+   "directUrl": "",
+   "manifestId": "261918303800142946",
+   "depotId": 2868840,
+   "requestCode": "7898708552706432494",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:14.037Z"
   },
   "3848542306": {
    "mode": "UGC",
@@ -1680,6 +1899,152 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:08.547Z"
+  },
+  "3848809472": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848809472",
+   "title": "Mirror Demon Pack",
+   "fileName": "3848809472.zip",
+   "fileSizeBytes": 962630,
+   "contentVersion": "manifest-9096121943424022640",
+   "directUrl": "",
+   "manifestId": "9096121943424022640",
+   "depotId": 2868840,
+   "requestCode": "3471204687073739526",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:14.196Z"
+  },
+  "3848880667": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848880667",
+   "title": "Frieren — Public Playtest",
+   "fileName": "3848880667.zip",
+   "fileSizeBytes": 34724497,
+   "contentVersion": "manifest-2337342037151711045",
+   "directUrl": "",
+   "manifestId": "2337342037151711045",
+   "depotId": 2868840,
+   "requestCode": "18424655778011768099",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:14.034Z"
   },
   "3848970526": {
    "mode": "UGC",
