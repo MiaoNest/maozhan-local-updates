@@ -951,6 +951,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:15.895Z"
   },
+  "3847700108": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847700108",
+   "title": "Relic Bundle",
+   "fileName": "3847700108.zip",
+   "fileSizeBytes": 1838917,
+   "contentVersion": "manifest-289525972131501341",
+   "directUrl": "",
+   "manifestId": "289525972131501341",
+   "depotId": 2868840,
+   "requestCode": "7518851212080974422",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:21.297Z"
+  },
   "3847749746": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1023,6 +1096,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:03.145Z"
+  },
+  "3847771706": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847771706",
+   "title": "Totally not Shirakami Fubuki (Fool) 白上吹雪（愚者换皮）",
+   "fileName": "3847771706.zip",
+   "fileSizeBytes": 621137116,
+   "contentVersion": "manifest-5389430868678097732",
+   "directUrl": "",
+   "manifestId": "5389430868678097732",
+   "depotId": 2868840,
+   "requestCode": "6436488048731791000",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:21.098Z"
   },
   "3847814214": {
    "mode": "UGC",
@@ -1242,6 +1388,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:03.545Z"
+  },
+  "3847949168": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847949168",
+   "title": "Ancient Frames for Upgraded Cards",
+   "fileName": "3847949168.zip",
+   "fileSizeBytes": 22814,
+   "contentVersion": "manifest-548212722299076261",
+   "directUrl": "",
+   "manifestId": "548212722299076261",
+   "depotId": 2868840,
+   "requestCode": "5268814100085961248",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:21.346Z"
   },
   "3847994718": {
    "mode": "UGC",
@@ -1534,6 +1753,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:10.252Z"
+  },
+  "3848074402": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848074402",
+   "title": "【Beta】初音未来 Hatsune Miku · 尖塔演出",
+   "fileName": "3848074402.zip",
+   "fileSizeBytes": 198571099,
+   "contentVersion": "manifest-5207161675671623950",
+   "directUrl": "",
+   "manifestId": "5207161675671623950",
+   "depotId": 2868840,
+   "requestCode": "7831448278123996013",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:21.097Z"
   },
   "3848138220": {
    "mode": "UGC",
@@ -2264,6 +2556,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:14.037Z"
+  },
+  "3848485857": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848485857",
+   "title": "小名显示 Nickname Display (框选定位/自定义键位/热更新)",
+   "fileName": "3848485857.zip",
+   "fileSizeBytes": 117482,
+   "contentVersion": "manifest-34687110257544045",
+   "directUrl": "",
+   "manifestId": "34687110257544045",
+   "depotId": 2868840,
+   "requestCode": "3653754469666215592",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:21.099Z"
   },
   "3848486545": {
    "mode": "UGC",
