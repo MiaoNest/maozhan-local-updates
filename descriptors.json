@@ -221,6 +221,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:10.252Z"
   },
+  "3845143061": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3845143061",
+   "title": "尖塔矿工 SpireMiner",
+   "fileName": "3845143061.zip",
+   "fileSizeBytes": 15168764,
+   "contentVersion": "manifest-7780103915319518152",
+   "directUrl": "",
+   "manifestId": "7780103915319518152",
+   "depotId": 2868840,
+   "requestCode": "13135371894489391148",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:15.679Z"
+  },
   "3845252903": {
    "mode": "UGC",
    "appId": 2868840,
@@ -659,6 +732,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:03.247Z"
   },
+  "3847225139": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847225139",
+   "title": "ハンターキラーは恐ろしい強敵です",
+   "fileName": "3847225139.zip",
+   "fileSizeBytes": 285564,
+   "contentVersion": "manifest-8260374933357512847",
+   "directUrl": "",
+   "manifestId": "8260374933357512847",
+   "depotId": 2868840,
+   "requestCode": "8138934502570144611",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:15.895Z"
+  },
   "3847749746": {
    "mode": "UGC",
    "appId": 2868840,
@@ -731,6 +877,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:03.145Z"
+  },
+  "3847938361": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847938361",
+   "title": "Yukine Chris 雪音克莉絲 (Symphogear)",
+   "fileName": "3847938361.zip",
+   "fileSizeBytes": 204658719,
+   "contentVersion": "manifest-2090499938715741506",
+   "directUrl": "",
+   "manifestId": "2090499938715741506",
+   "depotId": 2868840,
+   "requestCode": "5996737329893729069",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:15.947Z"
   },
   "3847941496": {
    "mode": "UGC",
@@ -1389,6 +1608,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:06.998Z"
   },
+  "3848405796": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848405796",
+   "title": "Deal With It - The Dealer (Blackjack Character)",
+   "fileName": "3848405796.zip",
+   "fileSizeBytes": 12211816,
+   "contentVersion": "manifest-2857649639911900934",
+   "directUrl": "",
+   "manifestId": "2857649639911900934",
+   "depotId": 2868840,
+   "requestCode": "11539759828938092834",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:15.895Z"
+  },
   "3848433220": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1753,6 +2045,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-06T01:01:08.549Z"
+  },
+  "3848593480": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848593480",
+   "title": "+JP Claude大小姐 日本語化",
+   "fileName": "3848593480.zip",
+   "fileSizeBytes": 170323,
+   "contentVersion": "manifest-7649757000670865726",
+   "directUrl": "",
+   "manifestId": "7649757000670865726",
+   "depotId": 2868840,
+   "requestCode": "8839737532845843156",
+   "endpoints": [
+    {
+     "origin": "https://cache1-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache13-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache15-lax2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-06T01:01:15.845Z"
   },
   "3848682549": {
    "mode": "UGC",
