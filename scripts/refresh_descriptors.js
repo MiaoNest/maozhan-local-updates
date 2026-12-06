@@ -100,7 +100,7 @@ async function fetchCdnEndpoints() {
       .filter(function (x) { return x.host && String(x.type || '') !== 'SteamCacheGDS'; })
       .slice(0, 8)
       .map(function (x) { return 'https://' + x.host; });
-    const merged = Array.from(new Set(hosts.concat(CURATED_CDN))).slice(0, 14);
+    const merged = Array.from(new Set(CURATED_CDN.concat(hosts))).slice(0, 14);   // 亚洲节点优先，国内才快
     log('cdn endpoints', merged.length, merged[0] || '');
     return merged;
   } catch (e) { log('cdn list failed', e.message); return []; }
