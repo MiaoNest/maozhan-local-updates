@@ -35,6 +35,7 @@ jobs:
           MINT_REFRESH_TOKEN: ${{ secrets.MINT_REFRESH_TOKEN }}
           MINT_LOOP_MINUTES: '320'
           MINT_INTERVAL_SECONDS: '120'
+          REFRESH_LIMIT: '120'
           MINT_ACCOUNT: ${{ secrets.MINT_ACCOUNT }}
           MINT_PASSWORD: ${{ secrets.MINT_PASSWORD }}
           MINT_IMAP_HOST: ${{ secrets.MINT_IMAP_HOST }}
