@@ -78,6 +78,7 @@ function pickIds() {
 // Steam CDN 节点列表：客户端要靠它拉分块，必须在描述符里给出来
 // 全球候选节点：签发机在美国，只能拿到美洲节点；国内用户需要亚洲节点，所以固定补几个
 const CURATED_CDN = [
+  'https://steampipe.akamaized.net',
   'https://cache1-hkg1.steamcontent.com',
   'https://cache1-hkg2.steamcontent.com',
   'https://cache2-hkg1.steamcontent.com',
