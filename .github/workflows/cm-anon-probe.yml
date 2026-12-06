@@ -9,8 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Anonymous CM logon + GetManifestRequestCode
-        run: node scripts/cm_probe.js
+        run: node scripts/cm_ws_probe.js
         env:
           MANIFEST_ID: '3189583547542308026'
