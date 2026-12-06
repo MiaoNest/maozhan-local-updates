@@ -1,0 +1,16 @@
+name: cm-anon-probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Anonymous CM logon + GetManifestRequestCode
+        run: node scripts/cm_probe.js
+        env:
+          MANIFEST_ID: '3189583547542308026'
