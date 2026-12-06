@@ -9,8 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Anonymous CM logon + GetManifestRequestCode
-        run: node scripts/cm_ws_probe.js
+          node-version: '20'
+      - name: Install steam-user
+        run: npm init -y > /dev/null 2>&1; npm i --silent steam-user
+      - name: Anonymous CM logon test
+        run: node scripts/cm_steamuser.js
         env:
           MANIFEST_ID: '3189583547542308026'
