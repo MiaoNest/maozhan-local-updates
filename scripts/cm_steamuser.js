@@ -1,59 +1,18 @@
 const SteamUser = require('steam-user');
-const path = require('path');
-const protobuf = require('protobufjs');
-const pkgRoot = path.dirname(require.resolve('steam-user/package.json'));
-const genDir = path.join(pkgRoot, 'protobufs', 'generated');
-function load(f, names) {
-  const root = protobuf.Root.fromJSON(require(path.join(genDir, f)));
-  const o = {};
-  for (const n of names) { try { o[n] = root.lookupType(n); } catch (e) {} }
-  return o;
-}
-const A = load('steammessages_contentsystem.steamclient.json', ['CContentServerDirectory_GetManifestRequestCode_Request','CContentServerDirectory_GetManifestRequestCode_Response']);
-const B = load('steammessages_clientserver_2.json', ['CMsgClientServiceMethodLegacy']);
-const Req = A['CContentServerDirectory_GetManifestRequestCode_Request'];
-const Res = A['CContentServerDirectory_GetManifestRequestCode_Response'];
-const SM  = B['CMsgClientServiceMethodLegacy'];
-console.log('[ok] 类型就绪');
-
 const client = new SteamUser({ enablePicsCache: false, autoRelogin: false });
 client.on('loggedOn', () => {
   console.log('[OK] steamID=' + client.steamID);
+  console.log('=== client._send 源码 ===');
+  console.log(String(client._send).slice(0, 900));
   const conn = client._connection;
-  // 正确挂载：回调是 (type, msg)
-  conn.stream.on('message', (type, msg) => {
-    if (!msg || typeof msg === 'number') return;
-    const b = Buffer.isBuffer(msg) ? msg : Buffer.from(msg);
-    if (b.length < 8) return;
-    const emsg = b.readUInt32LE(0);
-    const hl = b.readUInt32LE(4);
-    if (emsg !== 152 && emsg !== 15147 && emsg !== 151) return;
-    const body = b.slice(8 + hl);
-    console.log('[!!] 响应 EMsg=' + emsg + ' len=' + body.length + ' hex=' + body.toString('hex').slice(0,160));
-    // 解 CMsgClientServiceMethodLegacyResponse { method_name=1, serialized_method=2 }
-    let i = 0, seg = null;
-    while (i < body.length) {
-      let f=0,sh=0,x; do { x=body[i++]; f|=(x&127)<<sh; sh+=7; } while(x&128);
-      const fld=f>>3, w=f&7;
-      if (w===0){ let v=0n,s3=0n; do{x=body[i++]; v|=BigInt(x&127)<<s3; s3+=7n;}while(x&128); }
-      else if (w===2){ let l=0,s4=0; do{x=body[i++]; l|=(x&127)<<s4; s4+=7;}while(x&128); const g=body.slice(i,i+l); i+=l; if(fld===1) console.log('     method=' + g.toString('utf8')); if(fld===2) seg=g; }
-      else break;
-    }
-    if (seg) {
-      try { const r = Res.decode(seg); console.log('[OK] requestCode = ' + r.manifest_request_code); }
-      catch (e) { console.log('[..] 内层解码失败 ' + e.message + ' hex=' + seg.toString('hex')); }
-    }
-    process.exit(0);
-  });
-  console.log('[ok] 已重新挂载 message 监听（两参数）');
-  const reqBuf = Buffer.from(Req.encode(Req.create({ app_id: 2868840, depot_id: 2868840, manifest_id: 3189583547542308026, app_branch: '' })).finish());
-  const smBuf = Buffer.from(SM.encode(SM.create({ method_name: 'ContentServerDirectory.GetManifestRequestCode#1', serialized_method: reqBuf, is_notification: false })).finish());
-  const EMSG = SteamUser.EMsg.ServiceMethodCallFromClient;
-  console.log('[..] 用 client._send(EMsg=' + EMSG + ', ' + smBuf.length + ' 字节)');
-  try { client._send(EMSG, smBuf); console.log('[>>] 已发送'); }
-  catch (e) { console.log('[xx] _send 失败: ' + e.message); }
-  setTimeout(() => { console.log('[--] 15 秒无响应'); process.exit(0); }, 15000);
+  console.log('=== conn.send 源码 ===');
+  console.log(String(conn.send).slice(0, 300));
+  console.log('=== stream.send 源码 ===');
+  console.log(String(conn.stream.send).slice(0, 500));
+  console.log('=== 是否有 _write / _sendRaw ===');
+  console.log(Object.getOwnPropertyNames(Object.getPrototypeOf(client)).filter(k => /send|write/i.test(k)).join(','));
+  process.exit(0);
 });
 client.on('error', (e) => console.log('[xx] ' + e.message));
 client.logOn({ anonymous: true });
-setTimeout(() => process.exit(2), 60000);
+setTimeout(() => process.exit(2), 50000);
