@@ -34,9 +34,14 @@ async function cmList() {
     let buf = Buffer.alloc(0), done = false;
     c.on('connect', () => {
       console.log('[ok] connected');
-      const body = Buffer.concat([pbU(1,65580), pbU(3,0), pbU(5,1771), pbS(6,'english'), pbU(7,20), pbB(24,1)]);
-      c.write(fr(5514, body));
-      console.log('[>>] Logon anonymous');
+      // 先握手：CMsgClientHello(4006) { protocol_version }
+      c.write(fr(4006, pbU(1, 65580)));
+      console.log('[>>] ClientHello');
+      setTimeout(() => {
+        const body = Buffer.concat([pbU(1,65580), pbB(24,1), pbS(6,'english'), pbU(5,1771)]);
+        c.write(fr(5514, body));
+        console.log('[>>] Logon anonymous');
+      }, 600);
     });
     c.on('data', (d) => {
       buf = Buffer.concat([buf, d]);
