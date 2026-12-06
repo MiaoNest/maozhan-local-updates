@@ -143,7 +143,7 @@ async function fetchCdnEndpoints() {
 }
 
 async function mintOnce(user, CDN) {
-  const ids = pickIds();
+  const ids = await pickIds();
   log('refreshing', ids.length, 'items');
 
   let depotKey = null;
