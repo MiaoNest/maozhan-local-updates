@@ -40,8 +40,14 @@ async function fetchPage(p) {
 async function kvPut(key, value) {
   const url = 'https://api.cloudflare.com/client/v4/accounts/' + ACC + '/storage/kv/namespaces/' + NS + '/values/' + encodeURIComponent(key);
   const headers = { 'Content-Type': 'application/json' };
-  if (KEY) headers['Authorization'] = 'Bearer ' + KEY;
-  if (EMAIL) headers['X-Auth-Email'] = EMAIL;
+  // cfk_ 开头是 Global API Key，必须配 X-Auth-Key + X-Auth-Email；
+  // 其它（cfut_ 之类）是 API Token，走 Bearer。
+  if (KEY && KEY.indexOf('cfk_') === 0) {
+    headers['X-Auth-Key'] = KEY;
+    if (EMAIL) headers['X-Auth-Email'] = EMAIL;
+  } else if (KEY) {
+    headers['Authorization'] = 'Bearer ' + KEY;
+  }
   const r = await fetch(url, { method: 'PUT', headers: headers, body: value });
   const txt = await r.text();
   if (!r.ok || txt.indexOf('"success":true') < 0) throw new Error('kv put ' + key + ' failed: ' + r.status + ' ' + txt.slice(0, 120));
@@ -72,6 +78,13 @@ async function main() {
   }
   log('collected ' + total + ' mods from ' + pages + ' pages');
 
+  // 安全阀：分片是全量覆盖写，抓取不完整（比如翻页中途失败）会造成大面积丢失。
+  // 少于 MIN_MODS 就拒绝上传，除非显式 FORCE=1。
+  const MIN_MODS = Number(process.env.MIN_MODS || 3000);
+  if (!DRY && total < MIN_MODS && process.env.FORCE !== '1') {
+    log('ABORT: only ' + total + ' mods collected (< ' + MIN_MODS + '). Refusing to overwrite KV. Set FORCE=1 to override.');
+    process.exit(2);
+  }
   const keys = Object.keys(shards).sort();
   let bytes = 0;
   for (const k of keys) {
