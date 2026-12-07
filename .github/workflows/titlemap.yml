@@ -1,0 +1,34 @@
+name: refresh-titlemap
+
+# 定时重抓上游全量索引，写进 Cloudflare KV 的 up:t:* 分片。
+# Worker 按 id 前缀读分片拿中文标题/简介，不再依赖抓 steamcommunity.com。
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-titlemap
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build and upload title map
+        env:
+          CF_ACCOUNT: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_KV_API_KEY: ${{ secrets.CF_KV_API_KEY }}
+          CF_EMAIL: ${{ secrets.CF_EMAIL }}
+          CF_KV_NS: ${{ secrets.CF_KV_NS }}
+        run: node scripts/build_titlemap.js
