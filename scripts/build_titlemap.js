@@ -85,6 +85,15 @@ async function main() {
     log('ABORT: only ' + total + ' mods collected (< ' + MIN_MODS + '). Refusing to overwrite KV. Set FORCE=1 to override.');
     process.exit(2);
   }
+  // 落盘备份：工作流会把这些文件提交进仓库，KV 万一被清空也能从 CDN 兜底
+  const DUMP_DIR = process.env.DUMP_DIR || '';
+  if (DUMP_DIR) {
+    fs.mkdirSync(DUMP_DIR, { recursive: true });
+    for (const k of Object.keys(shards).sort()) {
+      fs.writeFileSync(DUMP_DIR + '/t' + k + '.json', JSON.stringify(shards[k]), 'utf8');
+    }
+    log('dumped ' + Object.keys(shards).length + ' shards to ' + DUMP_DIR);
+  }
   const keys = Object.keys(shards).sort();
   let bytes = 0;
   for (const k of keys) {
