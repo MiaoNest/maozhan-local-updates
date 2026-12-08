@@ -1,0 +1,30 @@
+name: mint-cdn-tokens
+on:
+  workflow_dispatch:
+jobs:
+  mint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install deps
+        run: npm init -y > /dev/null 2>&1; npm i --silent steam-user steam-totp
+      - name: Mint CDN tokens
+        env:
+          MINT_ACCOUNT: ${{ secrets.MINT_ACCOUNT }}
+          MINT_PASSWORD: ${{ secrets.MINT_PASSWORD }}
+          MINT_SHARED_SECRET: ${{ secrets.MINT_SHARED_SECRET }}
+          STEAM_READER_ACCOUNT: ${{ secrets.STEAM_READER_ACCOUNT }}
+          STEAM_READER_PASSWORD: ${{ secrets.STEAM_READER_PASSWORD }}
+          STEAM_SHARED_SECRET: ${{ secrets.STEAM_SHARED_SECRET }}
+        run: node scripts/mint_cdn_tokens.js
+      - name: Upload tokens
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cn-tokens
+          path: cn_tokens.json
+          retention-days: 1
