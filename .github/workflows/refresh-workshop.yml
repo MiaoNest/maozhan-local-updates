@@ -58,18 +58,6 @@ jobs:
         run: |
           gh secret set STEAM_REFRESH_TOKEN --repo ${{ github.repository }} --body "$(cat new_refresh_token.txt)" && echo 'secret updated'
 
-      - name: Mint CN CDN tokens
-        if: always()
-        run: node scripts/mint_cn_tokens.js
-
-      - name: Upload CN tokens artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: cn-tokens
-          path: cn_tokens.json
-          retention-days: 1
-
       - name: Publish to the descriptors branch
         if: always()
         run: |
