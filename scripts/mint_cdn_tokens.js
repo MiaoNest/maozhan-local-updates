@@ -23,11 +23,32 @@ function log() { console.log.apply(console, ['[' + new Date().toISOString().slic
   });
   user.on('refreshToken', (t) => { try { fs.writeFileSync('new_refresh_token.txt', t); } catch (e) {} });
 
-  await new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('登录超时')), 60000);
-    user.once('loggedOn', () => { clearTimeout(t); resolve(); });
+  // 优先 refresh token：密码登录会被 Steam 限流（AccountLoginDeniedThrottle），
+  // 而 refresh token 是 mint 工作流一直在用的有效凭据。
+  const RT = (process.env.MINT_REFRESH_TOKEN || '').trim();
+  function waitLogon(ms) {
+    return new Promise(function (resolve, reject) {
+      let done = false;
+      const t = setTimeout(function () { if (!done) { done = true; cleanup(); reject(new Error('登录超时')); } }, ms);
+      function onOk() { if (done) return; done = true; cleanup(); resolve(); }
+      function onErr(e) { if (done) return; done = true; cleanup(); reject(e); }
+      function cleanup() { clearTimeout(t); user.removeListener('loggedOn', onOk); user.removeListener('error', onErr); }
+      user.once('loggedOn', onOk);
+      user.once('error', onErr);
+    });
+  }
+  let logged = false;
+  if (RT) {
+    log('尝试 refresh token 登录（长度 ' + RT.length + '）');
+    try { user.logOn({ refreshToken: RT }); await waitLogon(40000); logged = true; }
+    catch (e) { log('refresh token 失败:', e.message); try { user.logOff(); } catch (x) {} }
+  }
+  if (!logged) {
+    log('回退账号密码登录');
     user.logOn({ accountName: ACC, password: PASS });
-  });
+    await waitLogon(60000);
+    logged = true;
+  }
   log('已登录 steamID=' + String(user.steamID || ''));
 
   const out = { at: new Date().toISOString(), app: APP_ID, depot: DEPOT_ID, tokens: {} };
