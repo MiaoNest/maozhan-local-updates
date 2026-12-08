@@ -1,0 +1,20 @@
+name: probe-comments-reach
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check reachability of steamcommunity from Actions runner
+        run: |
+          for id in 3817002306 3852789690 3852890904 3852787520; do
+            code=$(curl -s -o /tmp/p.html -w "%{http_code}" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" \
+              "https://steamcommunity.com/sharedfiles/filedetails/comments/$id" --max-time 30 || echo "ERR")
+            bytes=$(wc -c < /tmp/p.html 2>/dev/null || echo 0)
+            blocks=$(grep -o 'commentthread_comment' /tmp/p.html 2>/dev/null | wc -l || echo 0)
+            echo "id=$id code=$code bytes=$bytes blocks=$blocks"
+            sleep 2
+          done
