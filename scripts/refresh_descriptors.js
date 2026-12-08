@@ -13,6 +13,7 @@
 
 const fs = require('fs');
 const SteamUser = require('steam-user');
+const EMsg = SteamUser.EMsg || require('steam-user').EMsg;
 
 const UA = 'maozhan-ops/1.0';
 const APP_ID = 2868840;
@@ -150,10 +151,23 @@ async function pushCdnTokens(user) {
   const hosts = {};
   for (const h of CN_CDN_HOSTS) {
     try {
-      const r = await user.getCDNAuthToken(APP_ID, DEPOT_ID, h);
+      // steam-user 的 getCDNAuthToken 硬编码 10 秒超时，实测三个节点全部超时。
+      // 这里直接发 EMsg 并放宽到 45 秒，同时打印 eresult 便于定位。
+      const r = await new Promise(function (resolve, reject) {
+        const timer = setTimeout(function () { reject(new Error('timeout 45000ms')); }, 45000);
+        try {
+          user._send(EMsg.ClientGetCDNAuthToken,
+            { app_id: APP_ID, depot_id: DEPOT_ID, host_name: h },
+            function (body) {
+              clearTimeout(timer);
+              if (body.eresult !== 1) return reject(new Error('eresult=' + body.eresult));
+              resolve({ token: body.token, expires: new Date(Number(body.expiration_time) * 1000) });
+            });
+        } catch (e) { clearTimeout(timer); reject(e); }
+      });
       const expSec = r.expires instanceof Date ? Math.floor(r.expires.getTime() / 1000) : 0;
       hosts[h] = { token: String(r.token), expiresSec: expSec };
-      log('cdn token ok ' + h + ' exp=' + expSec);
+      log('cdn token ok ' + h + ' exp=' + expSec + ' len=' + String(r.token).length);
     } catch (e) {
       log('cdn token fail ' + h + ' -> ' + (e && e.message || e));
     }
