@@ -1,0 +1,38 @@
+name: crawl-comments
+
+# 留言快照采集。放在 Actions 而不是 Worker：
+# Cloudflare 出口 IP 被 steamcommunity 持续 429，Actions（Azure）实测稳定 200。
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl-comments
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Crawl comments
+        run: python scripts/crawl_comments_ci.py 80
+      - name: Commit comments
+        run: |
+          git config user.name "maozhan-bot"
+          git config user.email "maozhan-bot@users.noreply.github.com"
+          git add comments 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no new comments"
+            exit 0
+          fi
+          git commit -m "chore: crawl comments ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push
