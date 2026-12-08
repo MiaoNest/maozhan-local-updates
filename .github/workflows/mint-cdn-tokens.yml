@@ -14,6 +14,7 @@ jobs:
         run: npm init -y > /dev/null 2>&1; npm i --silent steam-user steam-totp
       - name: Mint CDN tokens
         env:
+          MINT_REFRESH_TOKEN: \${{ secrets.MINT_REFRESH_TOKEN }}
           MINT_ACCOUNT: ${{ secrets.MINT_ACCOUNT }}
           MINT_PASSWORD: ${{ secrets.MINT_PASSWORD }}
           MINT_SHARED_SECRET: ${{ secrets.MINT_SHARED_SECRET }}
