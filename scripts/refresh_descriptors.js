@@ -142,6 +142,37 @@ async function fetchCdnEndpoints() {
   } catch (e) { log('cdn list failed', e.message); return []; }
 }
 
+/* 把中国区节点的 CDN 票据推到 Worker。
+ * 无票时这些节点对 manifest/chunk 一律 403（实测），有票才能下载。
+ * 票据只能由拥有游戏的 Steam 会话签发，所以复用本进程已有的登录态。 */
+const CN_CDN_HOSTS = ['st.dl.eccdnx.com', 'dl.steam.clngaa.com', 'xz.pphimalayanrt.com'];
+async function pushCdnTokens(user) {
+  const hosts = {};
+  for (const h of CN_CDN_HOSTS) {
+    try {
+      const r = await user.getCDNAuthToken(APP_ID, DEPOT_ID, h);
+      const expSec = r.expires instanceof Date ? Math.floor(r.expires.getTime() / 1000) : 0;
+      hosts[h] = { token: String(r.token), expiresSec: expSec };
+      log('cdn token ok ' + h + ' exp=' + expSec);
+    } catch (e) {
+      log('cdn token fail ' + h + ' -> ' + (e && e.message || e));
+    }
+  }
+  const n = Object.keys(hosts).length;
+  if (!n) { log('cdn token: 一个都没取到'); return; }
+  const base = process.env.SPIRE_BASE || 'https://spire-api-v1.maokk.top';
+  try {
+    const res = await fetch(base + '/api/downloads/browser/cdn/push', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-spire-key': 'spire-cdn-push-7f3a9c21' },
+      body: JSON.stringify({ hosts: hosts }),
+    });
+    log('cdn token pushed ' + n + ' 个 -> ' + res.status + ' ' + (await res.text()).slice(0, 100));
+  } catch (e) {
+    log('cdn token push failed ' + (e && e.message || e));
+  }
+}
+
 async function mintOnce(user, CDN) {
   const ids = await pickIds();
   log('refreshing', ids.length, 'items');
@@ -328,6 +359,9 @@ async function main() {
     log('=== 第 ' + round + ' 轮 ===');
     try {
       await mintOnce(user, CDN);
+    if (round === 1 || round % 8 === 0) {
+      try { await pushCdnTokens(user); } catch (e) { log('cdn token round failed', e && e.message || e); }
+    }
     } catch (e) { log('round failed', e && e.message || e); }
     if (!global.__succ && (deadline - Date.now()) < 6 * 60 * 1000) {
       global.__succ = true;
