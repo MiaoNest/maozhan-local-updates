@@ -1,7 +1,7 @@
 name: crawl-comments
 
 # 留言快照采集。放在 Actions 而不是 Worker：
-# Cloudflare 出口 IP 被 steamcommunity 持续 429，Actions（Azure）实测稳定 200。
+# Cloudflare 出口 IP 被 steamcommunity 持续 429，Actions（Azure）实测稳定 200（4/4）。
 on:
   schedule:
     - cron: '*/20 * * * *'
@@ -35,4 +35,14 @@ jobs:
             exit 0
           fi
           git commit -m "chore: crawl comments ($(date -u +%Y-%m-%dT%H:%MZ))"
-          git push
+          # 仓库里还有别的定时任务在同一分支提交，直接 push 会被 fetch-first 拒。
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin main; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push attempt $i failed, retrying..."
+            sleep 5
+          done
+          echo "push failed after retries"
+          exit 1
