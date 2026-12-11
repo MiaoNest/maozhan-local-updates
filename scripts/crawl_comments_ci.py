@@ -104,6 +104,8 @@ def targets():
                 print("read hot-ids failed:", e)
             break
     # 2) 全量枚举：按 pageSize=50 翻页，直到拿不到新 ID
+    #    注意 days 必须是 90：实测 sort=popular&days=-1 会退化成「最新」，
+    #    导致抓的一直是错的那批模组（3747xxx 老模组区段），热门榜前 100 只有 6% 有快照。
     page, seen_page, page_limit = 1, set(), int(os.environ.get("MAX_PAGES") or "200")
     # 够了就停：全站 6814 个没快照，只需要很少几页就能凑够本轮的量。
     # 每个分片都完整枚举 138 页纯属浪费时间（还拖慢 20 分钟一轮的节奏）。
@@ -116,7 +118,7 @@ def targets():
         for sort in ("popular",):
             try:
                 _, body = get(API + "/mods?appId=2868840&page=" + str(page) +
-                              "&pageSize=50&sort=" + sort + "&days=-1")
+                              "&pageSize=50&sort=" + sort + "&days=90")
                 items = json.loads(body).get("items") or []
             except Exception as e:
                 print("fetch page", page, "failed:", e)
@@ -154,7 +156,7 @@ def prioritize(ids):
     try:
         for sort, n in (("popular", 200), ("mostsubscribed", 200)):
             _, body = get(API + "/mods?appId=2868840&page=1&pageSize=" + str(n) +
-                          "&sort=" + sort + "&days=-1", timeout=30)
+                          "&sort=" + sort + "&days=" + ("90" if sort == "popular" else "-1"), timeout=30)
             for it in (json.loads(body).get("items") or []):
                 pid = str(it.get("publishedFileId") or "")
                 if pid: hot.add(pid)
