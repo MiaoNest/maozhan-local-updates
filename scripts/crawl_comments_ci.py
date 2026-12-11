@@ -5,12 +5,15 @@
   Cloudflare 的出口 IP 被 steamcommunity 持续 429，而 GitHub Actions（Azure）
   实测稳定 200（4/4 模组）。所以留言快照改由 Actions 定时抓，不需要任何人的电脑开机。
 """
-import json, os, re, sys, time, urllib.request, urllib.error
+import calendar, json, os, re, sys, threading, time, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 API = "https://spire-api-v1.maokk.top/api/workshop"
 OUT = "comments"
+# 快照最长复用时长（小时）。超过就重抓，保证留言能滚动更新。
+MAX_AGE_H = float(os.environ.get("MAX_AGE_H") or "6")
 
 def get(url, timeout=30):
     req = urllib.request.Request(url, headers={
@@ -67,27 +70,42 @@ def parse_blocks(html):
     return items
 
 def targets():
+    """枚举全量模组（分页拉 /mods），不再只取四个榜单的前 40 个。
+    实测榜单只覆盖约 120 个模组，而全站有 6800+，覆盖不足 2%。"""
     ids = []
     # 1) 本地热门清单（若仓库里有）
-    for p in ("hot-ids.json", "repo/hot-ids.json"):
-        if os.path.exists(p):
+    for pth in ("hot-ids.json", "repo/hot-ids.json"):
+        if os.path.exists(pth):
             try:
-                ids += [str(x) for x in (json.load(open(p, encoding="utf-8")).get("ids") or [])]
+                ids += [str(x) for x in (json.load(open(pth, encoding="utf-8")).get("ids") or [])]
             except Exception as e:
                 print("read hot-ids failed:", e)
             break
-    # 2) 最新 / 最新更新 / 最热门 / 最多人订阅
-    #    原来只有 newest+updated，热门榜（用户最常点的）覆盖不到。
-    for sort, n in (("newest", 40), ("updated", 40), ("popular", 40), ("mostsubscribed", 40)):
-        try:
-            _, body = get(API + "/mods?appId=2868840&page=1&pageSize=" + str(n) + "&sort=" + sort)
-            for it in (json.loads(body).get("items") or []):
+    # 2) 全量枚举：按 pageSize=50 翻页，直到拿不到新 ID
+    page, seen_page, page_limit = 1, set(), int(os.environ.get("MAX_PAGES") or "200")
+    while page <= page_limit:
+        got = 0
+        for sort in ("popular",):
+            try:
+                _, body = get(API + "/mods?appId=2868840&page=" + str(page) +
+                              "&pageSize=50&sort=" + sort + "&days=-1")
+                items = json.loads(body).get("items") or []
+            except Exception as e:
+                print("fetch page", page, "failed:", e)
+                items = []
+            for it in items:
                 pid = str(it.get("publishedFileId") or "")
-                if pid:
+                if pid and pid not in seen_page:
+                    seen_page.add(pid)
                     ids.append(pid)
-        except Exception as e:
-            print("fetch", sort, "failed:", e)
-    seen, out = set(), []
+                    got += 1
+        if got == 0:
+            break
+        if page % 20 == 0:
+            print("  enumerated", len(seen_page), "mods (page", page, ")")
+        page += 1
+        time.sleep(0.15)
+    out, seen = [], set()
     for i in ids:
         if i and i not in seen:
             seen.add(i)
@@ -95,54 +113,63 @@ def targets():
     return out
 
 def main():
-    limit = int(sys.argv[1] if len(sys.argv) > 1 else 80)
+    limit = int(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("LIMIT") or "8000")
+    workers = int(os.environ.get("WORKERS") or "8")
     ids = targets()[:limit]
-    print("targets:", len(ids))
+    print("targets:", len(ids), " workers:", workers, flush=True)
     os.makedirs(OUT, exist_ok=True)
-    ok = skipped = fail = 0
-    for pid in ids:
+    lock = threading.Lock()
+    stat = {"ok": 0, "skipped": 0, "fail": 0, "done": 0}
+
+    def one(pid):
         path = os.path.join(OUT, pid + ".json")
+        # 按龄刷新：快照比 MAX_AGE_H 小时新就跳过
         if os.path.exists(path):
             try:
                 old = json.load(open(path, encoding="utf-8"))
-                # 原来只要 items 非空就永远跳过 → 已有快照的模组永远不更新，
-                # 新留言/楼中楼回复永远抓不到。改成按龄刷新（MAX_AGE_H 小时）。
                 fetched = str(old.get("fetchedAt") or "")
-                fresh = False
                 if fetched and old.get("items"):
-                    try:
-                        import calendar
-                        ts = calendar.timegm(time.strptime(fetched, "%Y-%m-%dT%H:%M:%SZ"))
-                        fresh = (time.time() - ts) < MAX_AGE_H * 3600
-                    except Exception:
-                        fresh = False
-                if fresh:
-                    skipped += 1
-                    continue
+                    ts = calendar.timegm(time.strptime(fetched, "%Y-%m-%dT%H:%M:%SZ"))
+                    if (time.time() - ts) < MAX_AGE_H * 3600:
+                        with lock: stat["skipped"] += 1; stat["done"] += 1
+                        return
             except Exception:
                 pass
         try:
-            code, body = get("https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid)
+            code, body = get("https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid, timeout=20)
             if code != 200:
-                fail += 1
-                print("  " + pid + " -> HTTP " + str(code))
-                time.sleep(1.5)
-                continue
+                with lock: stat["fail"] += 1; stat["done"] += 1
+                return
             items = parse_blocks(body)
             if items:
-                json.dump({"id": pid, "fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                           "items": items}, open(path, "w", encoding="utf-8"), ensure_ascii=False)
-                ok += 1
-                print("  " + pid + " -> " + str(len(items)) + " 条")
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump({"id": pid, "fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                               "items": items}, f, ensure_ascii=False)
+                with lock: stat["ok"] += 1; stat["done"] += 1
             else:
-                skipped += 1
-                print("  " + pid + " -> 0 条")
-            time.sleep(1.2)
-        except Exception as e:
-            fail += 1
-            print("  " + pid + " -> ERR " + str(e)[:60])
-            time.sleep(1.5)
-    print("done ok=" + str(ok) + " skipped=" + str(skipped) + " fail=" + str(fail))
+                # 真空也算成功：写个空快照，避免下轮又白抓
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump({"id": pid, "fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                               "items": []}, f, ensure_ascii=False)
+                with lock: stat["skipped"] += 1; stat["done"] += 1
+        except Exception:
+            with lock: stat["fail"] += 1; stat["done"] += 1
+        time.sleep(float(os.environ.get("DELAY") or "0.6"))
+
+    def progress():
+        with lock: d = dict(stat)
+        print("  progress " + str(d["done"]) + "/" + str(len(ids)) +
+              "  ok=" + str(d["ok"]) + " skip=" + str(d["skipped"]) + " fail=" + str(d["fail"]), flush=True)
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(one, pid) for pid in ids]
+        last = 0
+        for i, _ in enumerate(as_completed(futs), 1):
+            if i - last >= 200:
+                last = i
+                progress()
+    progress()
+    print("done ok=" + str(stat["ok"]) + " skipped=" + str(stat["skipped"]) + " fail=" + str(stat["fail"]))
 
 if __name__ == "__main__":
     main()
