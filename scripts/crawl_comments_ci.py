@@ -84,7 +84,13 @@ def targets():
             break
     # 2) 全量枚举：按 pageSize=50 翻页，直到拿不到新 ID
     page, seen_page, page_limit = 1, set(), int(os.environ.get("MAX_PAGES") or "200")
+    # 够了就停：全站 6814 个没快照，只需要很少几页就能凑够本轮的量。
+    # 每个分片都完整枚举 138 页纯属浪费时间（还拖慢 20 分钟一轮的节奏）。
+    want = int(os.environ.get("ENUM_ENOUGH") or "0")
     while page <= page_limit:
+        if want and len(seen_page) >= want:
+            print("  enumerated", len(seen_page), "mods (enough, stopped)")
+            break
         got = 0
         for sort in ("popular",):
             try:
