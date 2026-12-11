@@ -58,7 +58,7 @@ jobs:
           WORKERS: '1'          # 单线程：本 IP 额度就这么多，快也没用
           DELAY: '0.8'
           MAX_AGE_H: '6'
-          HOT_AGE_H: '1'
+          HOT_AGE_H: '6'
           MAX_PAGES: '200'
           ENUM_ENOUGH: '800'
           SHARD: ${{ matrix.shard }}
