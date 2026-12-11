@@ -169,6 +169,14 @@ def main():
     workers = int(os.environ.get("WORKERS") or "8")
     allids = targets()
     prio = prioritize(allids)
+    # 分片：多个 runner 并行，每个拿自己的那一份。
+    # 为什么这么干：Steam 按 IP 限流，每个 runner 出口 IP 不同，
+    # 等于每个 job 都有一份新的额度（实测单 IP 只有 4~30 次）。
+    total_shards = max(1, int(os.environ.get("TOTAL_SHARDS") or "1"))
+    shard = max(0, int(os.environ.get("SHARD") or "0"))
+    if total_shards > 1:
+        prio = [x for i, x in enumerate(prio) if i % total_shards == shard]
+        print("分片 " + str(shard + 1) + "/" + str(total_shards) + " → " + str(len(prio)) + " 个", flush=True)
     ids = prio[:limit]
     print("targets:", len(ids), "/ 待刷", len(prio), "/ 全站", len(allids), " workers:", workers, flush=True)
     os.makedirs(OUT, exist_ok=True)
