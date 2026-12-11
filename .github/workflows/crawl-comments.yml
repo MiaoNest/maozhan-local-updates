@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,8 +53,9 @@ jobs:
           MAX_AGE_H: '6'
           HOT_AGE_H: '1'
           MAX_PAGES: '200'
+          ENUM_ENOUGH: '60'
           SHARD: ${{ matrix.shard }}
-          TOTAL_SHARDS: '6'
+          TOTAL_SHARDS: '10'
         run: python scripts/crawl_comments_ci.py
 
       - name: Commit shard ${{ matrix.shard }}
