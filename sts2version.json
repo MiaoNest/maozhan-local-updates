@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-11-28T09:48:00+08:00",
+  "updatedAt": "2026-12-11T17:06:04+08:00",
   "official": {
     "version": "v0.111.1",
     "file": "sts2-v0.111.1-android-body.zip"
   },
   "beta": {
-    "version": "v0.114.0",
-    "file": "sts2-v0.114.0-android-body.zip"
+    "version": "v0.115.0",
+    "file": "sts2-v0.115.0-android-body.zip"
   }
 }
