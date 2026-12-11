@@ -13,7 +13,8 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 API = "https://spire-api-v1.maokk.top/api/workshop"
 OUT = "comments"
 # 快照最长复用时长（小时）。超过就重抓，保证留言能滚动更新。
-MAX_AGE_H = float(os.environ.get("MAX_AGE_H") or "6")
+MAX_AGE_H = float(os.environ.get("MAX_AGE_H") or "6")     # 长尾模组刷新周期
+HOT_AGE_H = float(os.environ.get("HOT_AGE_H") or "1")     # 热门模组刷新周期
 
 def get(url, timeout=30):
     req = urllib.request.Request(url, headers={
@@ -112,11 +113,64 @@ def targets():
             out.append(i)
     return out
 
+
+def prioritize(ids):
+    """按「该刷新的紧迫度」排序，保证每轮都有产出。
+
+    以前直接 targets()[:limit] 取固定顺序的前 N 个，前面那批新鲜了就被跳过，
+    后面的模组永远轮不到。现在分三档：
+      0 档：完全没有快照            —— 最急
+      1 档：热门榜模组（快照 > HOT_AGE_H 小时）—— 用户最常点
+      2 档：其余（快照 > MAX_AGE_H 小时）
+    档内按 fetchedAt 从旧到新排。"""
+    hot = set()
+    try:
+        for sort, n in (("popular", 200), ("mostsubscribed", 200)):
+            _, body = get(API + "/mods?appId=2868840&page=1&pageSize=" + str(n) +
+                          "&sort=" + sort + "&days=-1", timeout=30)
+            for it in (json.loads(body).get("items") or []):
+                pid = str(it.get("publishedFileId") or "")
+                if pid: hot.add(pid)
+    except Exception as e:
+        print("hot list failed:", e)
+    now = time.time()
+    rows = []
+    for pid in ids:
+        age = None      # None = 没有快照
+        path = os.path.join(OUT, pid + ".json")
+        if os.path.exists(path):
+            try:
+                old = json.load(open(path, encoding="utf-8"))
+                fetched = str(old.get("fetchedAt") or "")
+                if fetched:
+                    age = (now - calendar.timegm(time.strptime(fetched, "%Y-%m-%dT%H:%M:%SZ"))) / 3600.0
+                if not old.get("items"):
+                    age = None      # 空快照视为没抓过，要重试
+            except Exception:
+                pass
+        if age is None:
+            tier = 0
+        elif pid in hot and age >= HOT_AGE_H:
+            tier = 1
+        elif age >= MAX_AGE_H:
+            tier = 2
+        else:
+            continue            # 还新鲜，本轮不管
+        rows.append((tier, age if age is not None else 1e9, pid))
+    rows.sort(key=lambda r: (r[0], -r[1]))   # 档位升序；档内越旧越靠前
+    print("待刷: " + str(len(rows)) + "（0档无快照 " +
+          str(sum(1 for r in rows if r[0] == 0)) + "，1档热门 " +
+          str(sum(1 for r in rows if r[0] == 1)) + "，2档长尾 " +
+          str(sum(1 for r in rows if r[0] == 2)) + "）")
+    return [r[2] for r in rows]
+
 def main():
     limit = int(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("LIMIT") or "8000")
     workers = int(os.environ.get("WORKERS") or "8")
-    ids = targets()[:limit]
-    print("targets:", len(ids), " workers:", workers, flush=True)
+    allids = targets()
+    prio = prioritize(allids)
+    ids = prio[:limit]
+    print("targets:", len(ids), "/ 待刷", len(prio), "/ 全站", len(allids), " workers:", workers, flush=True)
     os.makedirs(OUT, exist_ok=True)
     lock = threading.Lock()
     stat = {"ok": 0, "skipped": 0, "fail": 0, "done": 0}
