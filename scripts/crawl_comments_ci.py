@@ -120,8 +120,13 @@ def targets():
         # （实测这三榜的前 1 页覆盖率是 0~1%）。
         for sort in ("popular", "mostsubscribed", "updated", "newest"):
             try:
+                # days 必须按榜区分：只有 popular 用 90（近 90 天趋势），
+                # 另外三个榜必须用 -1（全时段）。写死 90 的话
+                # mostsubscribed/updated/newest 会返回空或退化，
+                # 实测只枚举到 90 个模组，三个稳定榜一个都没进来。
                 _, body = get(API + "/mods?appId=2868840&page=" + str(page) +
-                              "&pageSize=50&sort=" + sort + "&days=90")
+                              "&pageSize=50&sort=" + sort +
+                              "&days=" + ("90" if sort == "popular" else "-1"))
                 items = json.loads(body).get("items") or []
             except Exception as e:
                 print("fetch page", page, "failed:", e)
@@ -156,6 +161,7 @@ def prioritize(ids):
       2 档：其余（快照 > MAX_AGE_H 小时）
     档内按 fetchedAt 从旧到新排。"""
     hot = set()
+    stable = set()   # 去掉「最新」后的稳定三榜
     try:
         # 四个榜各取前 5 页（100 个），并集当作「用户能看到的热门」
         for sort, n in (("popular", 100), ("mostsubscribed", 100), ("updated", 100), ("newest", 100)):
@@ -163,7 +169,10 @@ def prioritize(ids):
                           "&sort=" + sort + "&days=" + ("90" if sort == "popular" else "-1"), timeout=30)
             for it in (json.loads(body).get("items") or []):
                 pid = str(it.get("publishedFileId") or "")
-                if pid: hot.add(pid)
+                if pid:
+                    hot.add(pid)
+                    if sort != "newest":
+                        stable.add(pid)
     except Exception as e:
         print("hot list failed:", e)
     now = time.time()
@@ -182,19 +191,25 @@ def prioritize(ids):
             except Exception:
                 pass
         if age is None:
-            tier = 0
+            # 没有快照时再按榜分档。
+            # 「最新」榜是个跑步机：每几十分钟就洗一遍，而且刚发布的模组
+            # 通常还没有留言。实测最近 15 个新快照里 10 个是这类
+            # （抓的时候在榜上，半小时后就被挤下去了），白白吃掉三分之二产能。
+            # 所以稳定三榜（热门/订阅/更新）排 0 档，「仅最新榜」排 1 档。
+            tier = 0 if pid in stable else 1
         elif pid in hot and age >= HOT_AGE_H:
-            tier = 1
-        elif age >= MAX_AGE_H:
             tier = 2
+        elif age >= MAX_AGE_H:
+            tier = 3
         else:
             continue            # 还新鲜，本轮不管
         rows.append((tier, age if age is not None else 1e9, pid))
     rows.sort(key=lambda r: (r[0], -r[1]))   # 档位升序；档内越旧越靠前
-    print("待刷: " + str(len(rows)) + "（0档无快照 " +
-          str(sum(1 for r in rows if r[0] == 0)) + "，1档热门 " +
-          str(sum(1 for r in rows if r[0] == 1)) + "，2档长尾 " +
-          str(sum(1 for r in rows if r[0] == 2)) + "）")
+    print("待刷: " + str(len(rows)) +
+          "（0档稳定榜无快照 " + str(sum(1 for r in rows if r[0] == 0)) +
+          "，1档仅最新榜 " + str(sum(1 for r in rows if r[0] == 1)) +
+          "，2档热门过期 " + str(sum(1 for r in rows if r[0] == 2)) +
+          "，3档长尾 " + str(sum(1 for r in rows if r[0] == 3)) + "）")
     return [r[2] for r in rows]
 
 def main():
