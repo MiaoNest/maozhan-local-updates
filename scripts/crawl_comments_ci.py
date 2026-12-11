@@ -76,8 +76,9 @@ def targets():
             except Exception as e:
                 print("read hot-ids failed:", e)
             break
-    # 2) 最新模组
-    for sort, n in (("newest", 40), ("updated", 40)):
+    # 2) 最新 / 最新更新 / 最热门 / 最多人订阅
+    #    原来只有 newest+updated，热门榜（用户最常点的）覆盖不到。
+    for sort, n in (("newest", 40), ("updated", 40), ("popular", 40), ("mostsubscribed", 40)):
         try:
             _, body = get(API + "/mods?appId=2868840&page=1&pageSize=" + str(n) + "&sort=" + sort)
             for it in (json.loads(body).get("items") or []):
@@ -104,7 +105,18 @@ def main():
         if os.path.exists(path):
             try:
                 old = json.load(open(path, encoding="utf-8"))
-                if old.get("items"):
+                # 原来只要 items 非空就永远跳过 → 已有快照的模组永远不更新，
+                # 新留言/楼中楼回复永远抓不到。改成按龄刷新（MAX_AGE_H 小时）。
+                fetched = str(old.get("fetchedAt") or "")
+                fresh = False
+                if fetched and old.get("items"):
+                    try:
+                        import calendar
+                        ts = calendar.timegm(time.strptime(fetched, "%Y-%m-%dT%H:%M:%SZ"))
+                        fresh = (time.time() - ts) < MAX_AGE_H * 3600
+                    except Exception:
+                        fresh = False
+                if fresh:
                     skipped += 1
                     continue
             except Exception:
