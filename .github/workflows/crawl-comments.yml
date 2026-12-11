@@ -53,7 +53,7 @@ jobs:
           MAX_AGE_H: '6'
           HOT_AGE_H: '1'
           MAX_PAGES: '200'
-          ENUM_ENOUGH: '60'
+          ENUM_ENOUGH: '800'
           SHARD: ${{ matrix.shard }}
           TOTAL_SHARDS: '10'
         run: python scripts/crawl_comments_ci.py
