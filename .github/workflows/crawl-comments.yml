@@ -1,22 +1,25 @@
 name: crawl-comments
 
-# 在 GitHub Actions 里抓 Steam 工坊留言，写入 comments/<id>.json。
-# 为什么不放 Worker：Cloudflare 出口 IP 被 steamcommunity 持续 429（实测 19/19），
-# 为什么不放客户端：国内手机连 steamcommunity.com 100% 丢包（实测），只有海外 IP 能抓。
+# 抓 Steam 工坊留言 → comments/<id>.json
 #
-# 抓取节奏（2026-12-11 调优）：
-#   上一版 8 线程 × 0.6s ≈ 13 请求/秒 → Steam 限流，6881 个里 6351 个失败。
-#   现在 2 线程 × 1.0s ≈ 1 请求/秒，单轮跑 1500 个（约 25 分钟），
-#   配合 20 分钟一次的定时，靠「分级优先级」逐轮把全站刷一遍。
+# 三条硬约束（都实测过）：
+#   1. Cloudflare Worker 出口 IP 打 steamcommunity 19/19 全 429 → 不能放 Worker
+#   2. 国内手机连 steamcommunity.com 100% 丢包          → 不能放客户端
+#   3. Steam 按 IP 限流极严，单 IP 只给 4~30 次就开始 429
+#      （8 线程 13 req/s → 6351/6881 失败；2 线程 1 req/s → 282/300 失败）
+#
+# 所以只能靠「并行 runner 借多份额度」：每个 job 的出口 IP 不同，
+# 6 个分片 = 6 个 IP = 一轮约 6 × 25 = 150 次。配合 20 分钟定时，
+# 一天能覆盖全站（6874 个）好几遍。
 on:
   schedule:
     - cron: '*/20 * * * *'
   workflow_dispatch:
     inputs:
       limit:
-        description: '本次最多抓多少个（默认 1500）'
+        description: '每个分片抓多少个'
         required: false
-        default: '1500'
+        default: '25'
 
 permissions:
   contents: write
@@ -28,7 +31,11 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,17 +45,19 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Crawl comments
+      - name: Crawl shard ${{ matrix.shard }}
         env:
-          LIMIT: ${{ inputs.limit || '1500' }}
-          WORKERS: '2'          # 2 线程：慢一点但不会被限流
-          DELAY: '1.0'          # 每线程抓完歇 1 秒
-          MAX_AGE_H: '6'        # 长尾模组 6 小时刷一次
-          HOT_AGE_H: '1'        # 热门模组 1 小时刷一次
+          LIMIT: ${{ inputs.limit || '25' }}
+          WORKERS: '1'          # 单线程：本 IP 额度就这么多，快也没用
+          DELAY: '0.8'
+          MAX_AGE_H: '6'
+          HOT_AGE_H: '1'
           MAX_PAGES: '200'
+          SHARD: ${{ matrix.shard }}
+          TOTAL_SHARDS: '6'
         run: python scripts/crawl_comments_ci.py
 
-      - name: Commit snapshots
+      - name: Commit shard ${{ matrix.shard }}
         run: |
           set -e
           git config user.name  "comments-bot"
@@ -58,7 +67,7 @@ jobs:
             echo "no changes"
             exit 0
           fi
-          git commit -m "comments: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git commit -m "comments: shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           BRANCH="${GITHUB_REF_NAME:-main}"
           for i in 1 2 3 4 5; do
             if git pull --rebase --autostash origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
