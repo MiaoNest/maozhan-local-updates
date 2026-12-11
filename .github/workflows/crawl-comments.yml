@@ -19,7 +19,7 @@ on:
       limit:
         description: '每个分片抓多少个'
         required: false
-        default: '25'
+        default: '10'
 
 permissions:
   contents: write
@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,7 +47,7 @@ jobs:
 
       - name: Crawl shard ${{ matrix.shard }}
         env:
-          LIMIT: ${{ inputs.limit || '25' }}
+          LIMIT: ${{ inputs.limit || '10' }}
           WORKERS: '1'          # 单线程：本 IP 额度就这么多，快也没用
           DELAY: '0.8'
           MAX_AGE_H: '6'
@@ -55,7 +55,7 @@ jobs:
           MAX_PAGES: '200'
           ENUM_ENOUGH: '800'
           SHARD: ${{ matrix.shard }}
-          TOTAL_SHARDS: '10'
+          TOTAL_SHARDS: '20'
         run: python scripts/crawl_comments_ci.py
 
       - name: Commit shard ${{ matrix.shard }}
