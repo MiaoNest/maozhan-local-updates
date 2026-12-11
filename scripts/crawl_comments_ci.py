@@ -6,6 +6,7 @@
   实测稳定 200（4/4 模组）。所以留言快照改由 Actions 定时抓，不需要任何人的电脑开机。
 """
 import calendar, json, os, re, sys, threading, time, urllib.request, urllib.error
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -24,6 +25,26 @@ def get(url, timeout=30):
     })
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.status, r.read().decode("utf-8", "replace")
+
+# 免费公共代理：直连被 429 时的兜底。
+# 实测 api.allorigins.win 能连上 Steam（其它几个全挂或被限流），
+# 成功率约 25%、单次 10~20 秒，所以只在直连失败时才用。
+PROXIES = [
+    ("allorigins", "https://api.allorigins.win/raw?url="),
+]
+
+
+def fetch_via_proxy(pid, timeout=35):
+    target = "https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid
+    for name, pre in PROXIES:
+        try:
+            code, body = get(pre + urllib.parse.quote(target, safe=""), timeout=timeout)
+            if code == 200 and body and "commentthread_comment" in body:
+                return name, body
+        except Exception:
+            continue
+    return None, None
+
 
 def strip_tags(s):
     s = re.sub(r"<br\s*/?>", "\n", s)
@@ -187,7 +208,7 @@ def main():
     print("targets:", len(ids), "/ 待刷", len(prio), "/ 全站", len(allids), " workers:", workers, flush=True)
     os.makedirs(OUT, exist_ok=True)
     lock = threading.Lock()
-    stat = {"ok": 0, "skipped": 0, "fail": 0, "done": 0}
+    stat = {"ok": 0, "skipped": 0, "fail": 0, "done": 0, "proxy": 0}
     errs = {}       # 异常类型 → 次数
     samples = []    # 前 8 条原始错误，便于定位
 
@@ -206,7 +227,19 @@ def main():
             except Exception:
                 pass
         try:
-            code, body = get("https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid, timeout=20)
+            code, body = None, None
+            try:
+                code, body = get("https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid, timeout=20)
+            except Exception:
+                code = 0
+            # 直连失败（429 或异常）→ 试免费公共代理，多一条 IP 路径就多一次机会
+            if code != 200:
+                pname, pbody = fetch_via_proxy(pid)
+                if pbody:
+                    body = pbody
+                    code = 200
+                    with lock:
+                        stat["proxy"] = stat.get("proxy", 0) + 1
             if code != 200:
                 with lock:
                     stat["fail"] += 1; stat["done"] += 1
@@ -245,7 +278,7 @@ def main():
                 last = i
                 progress()
     progress()
-    print("done ok=" + str(stat["ok"]) + " skipped=" + str(stat["skipped"]) + " fail=" + str(stat["fail"]))
+    print("done ok=" + str(stat["ok"]) + " (其中走代理 " + str(stat.get("proxy", 0)) + ") skipped=" + str(stat["skipped"]) + " fail=" + str(stat["fail"]))
     if errs:
         print("=== 失败原因汇总 ===")
         for k in sorted(errs, key=lambda x: -errs[x])[:10]:
