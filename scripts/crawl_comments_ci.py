@@ -15,7 +15,7 @@ API = "https://spire-api-v1.maokk.top/api/workshop"
 OUT = "comments"
 # 快照最长复用时长（小时）。超过就重抓，保证留言能滚动更新。
 MAX_AGE_H = float(os.environ.get("MAX_AGE_H") or "6")     # 长尾模组刷新周期
-HOT_AGE_H = float(os.environ.get("HOT_AGE_H") or "1")     # 热门模组刷新周期
+HOT_AGE_H = float(os.environ.get("HOT_AGE_H") or "6")     # 四榜模组刷新周期（实测 366 个 / 65 每小时 ≈ 5.6 小时，正好卡 6 小时）
 
 def get(url, timeout=30):
     req = urllib.request.Request(url, headers={
@@ -115,7 +115,10 @@ def targets():
             print("  enumerated", len(seen_page), "mods (enough, stopped)")
             break
         got = 0
-        for sort in ("popular",):
+        # 四个榜都要枚举。原来只有 popular，导致只出现在
+        # 「最新」「最新更新」「最多人订阅」上的模组从来没进过候选名单
+        # （实测这三榜的前 1 页覆盖率是 0~1%）。
+        for sort in ("popular", "mostsubscribed", "updated", "newest"):
             try:
                 _, body = get(API + "/mods?appId=2868840&page=" + str(page) +
                               "&pageSize=50&sort=" + sort + "&days=90")
@@ -154,7 +157,8 @@ def prioritize(ids):
     档内按 fetchedAt 从旧到新排。"""
     hot = set()
     try:
-        for sort, n in (("popular", 200), ("mostsubscribed", 200)):
+        # 四个榜各取前 5 页（100 个），并集当作「用户能看到的热门」
+        for sort, n in (("popular", 100), ("mostsubscribed", 100), ("updated", 100), ("newest", 100)):
             _, body = get(API + "/mods?appId=2868840&page=1&pageSize=" + str(n) +
                           "&sort=" + sort + "&days=" + ("90" if sort == "popular" else "-1"), timeout=30)
             for it in (json.loads(body).get("items") or []):
@@ -230,10 +234,12 @@ def main():
                 pass
         try:
             code, body = None, None
+            _err = ""
             try:
                 code, body = get("https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid, timeout=20)
-            except Exception:
+            except Exception as _e:
                 code = 0
+                _err = type(_e).__name__ + ": " + str(_e)[:60]
             # 直连失败（429 或异常）→ 试免费公共代理，多一条 IP 路径就多一次机会
             if code != 200:
                 pname, pbody = fetch_via_proxy(pid)
@@ -243,9 +249,10 @@ def main():
                     with lock:
                         stat["proxy"] = stat.get("proxy", 0) + 1
             if code != 200:
+                key = ("HTTP " + str(code)) if code else ("CONN " + (_err or "unknown"))
                 with lock:
                     stat["fail"] += 1; stat["done"] += 1
-                    errs["HTTP " + str(code)] = errs.get("HTTP " + str(code), 0) + 1
+                    errs[key] = errs.get(key, 0) + 1
                 return
             items = parse_blocks(body)
             if items:
