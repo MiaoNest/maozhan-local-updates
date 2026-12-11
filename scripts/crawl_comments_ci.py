@@ -120,6 +120,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     lock = threading.Lock()
     stat = {"ok": 0, "skipped": 0, "fail": 0, "done": 0}
+    errs = {}       # 异常类型 → 次数
+    samples = []    # 前 8 条原始错误，便于定位
 
     def one(pid):
         path = os.path.join(OUT, pid + ".json")
@@ -138,7 +140,9 @@ def main():
         try:
             code, body = get("https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid, timeout=20)
             if code != 200:
-                with lock: stat["fail"] += 1; stat["done"] += 1
+                with lock:
+                    stat["fail"] += 1; stat["done"] += 1
+                    errs["HTTP " + str(code)] = errs.get("HTTP " + str(code), 0) + 1
                 return
             items = parse_blocks(body)
             if items:
@@ -152,8 +156,12 @@ def main():
                     json.dump({"id": pid, "fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                                "items": []}, f, ensure_ascii=False)
                 with lock: stat["skipped"] += 1; stat["done"] += 1
-        except Exception:
-            with lock: stat["fail"] += 1; stat["done"] += 1
+        except Exception as ex:
+            key = type(ex).__name__ + ": " + str(ex)[:70]
+            with lock:
+                stat["fail"] += 1; stat["done"] += 1
+                errs[key] = errs.get(key, 0) + 1
+                if len(samples) < 8: samples.append(pid + " → " + key)
         time.sleep(float(os.environ.get("DELAY") or "0.6"))
 
     def progress():
@@ -170,6 +178,13 @@ def main():
                 progress()
     progress()
     print("done ok=" + str(stat["ok"]) + " skipped=" + str(stat["skipped"]) + " fail=" + str(stat["fail"]))
+    if errs:
+        print("=== 失败原因汇总 ===")
+        for k in sorted(errs, key=lambda x: -errs[x])[:10]:
+            print("  " + str(errs[k]) + " ×  " + k)
+        print("=== 样本 ===")
+        for s in samples:
+            print("  " + s)
 
 if __name__ == "__main__":
     main()
