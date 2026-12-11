@@ -1,0 +1,36 @@
+name: translate-titles
+
+# 给标题表里「不含中文」的模组补机器翻译，写进 KV 的 tr:t:<前缀> 叠加层。
+# 大表 up:t:* 继承自 apricityx，新模组在它翻译之前是英文；这一层专门补这个缺口。
+# 只翻标题不翻简介（简介太长，翻完 KV 体积和延迟都不划算）。
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '本次最多翻多少个标题'
+        required: false
+        default: '150'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: translate-titles
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Translate missing Chinese titles
+        env:
+          LIMIT: ${{ inputs.limit || '150' }}
+          SPIRE_PUSH_KEY: ${{ secrets.SPIRE_PUSH_KEY }}
+        run: python scripts/translate_titles.py
