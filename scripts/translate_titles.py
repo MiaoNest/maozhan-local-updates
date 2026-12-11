@@ -21,7 +21,10 @@ import json, os, re, sys, time, urllib.request, urllib.error, urllib.parse
 BASE = (os.environ.get("SPIRE_BASE") or "https://spire-api-v1.maokk.top").rstrip("/")
 PUSH = os.environ.get("SPIRE_PUSH_KEY") or "spire-cdn-push-7f3a9c21"
 LIMIT = int(os.environ.get("LIMIT") or "150")
-PREFS = [p.strip() for p in (os.environ.get("PREFS") or ",".join(str(x) for x in range(373, 386))).split(",") if p.strip()]
+# 默认按「新 ID 优先」倒序处理（385 → 373）。
+# 原因：榜单上显示的是较新发布的模组（382~385 段），按 373 正序翻的话
+# 前几轮全花在老模组上，用户能看到的那些一个都没轮到（实测翻了 300 条榜单中文率零变化）。
+PREFS = [p.strip() for p in (os.environ.get("PREFS") or ",".join(str(x) for x in range(385, 372, -1))).split(",") if p.strip()]
 
 CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 def log(*a): print(*a, flush=True)
