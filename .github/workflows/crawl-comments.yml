@@ -9,17 +9,18 @@ name: crawl-comments
 #      （8 线程 13 req/s → 6351/6881 失败；2 线程 1 req/s → 282/300 失败）
 #
 # 所以只能靠「并行 runner 借多份额度」：每个 job 的出口 IP 不同，
-# 6 个分片 = 6 个 IP = 一轮约 6 × 25 = 150 次。配合 20 分钟定时，
-# 一天能覆盖全站（6874 个）好几遍。
+# 2026-12-11 二次实测：并发越高越糟——20 个 runner 全部 429，因为 Steam
+# 是按整个 Azure IP 段限流的，不是按单个 IP（+27 / +12 / +0 三组对照）。
+# 现在改成 3 分片 × 12 次、每 2 小时一轮，温和但可持续，优先刷热门榜。
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '20 */2 * * *'
   workflow_dispatch:
     inputs:
       limit:
         description: '每个分片抓多少个'
         required: false
-        default: '10'
+        default: '12'
 
 permissions:
   contents: write
@@ -35,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        shard: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,7 +48,7 @@ jobs:
 
       - name: Crawl shard ${{ matrix.shard }}
         env:
-          LIMIT: ${{ inputs.limit || '10' }}
+          LIMIT: ${{ inputs.limit || '12' }}
           WORKERS: '1'          # 单线程：本 IP 额度就这么多，快也没用
           DELAY: '0.8'
           MAX_AGE_H: '6'
@@ -55,7 +56,7 @@ jobs:
           MAX_PAGES: '200'
           ENUM_ENOUGH: '800'
           SHARD: ${{ matrix.shard }}
-          TOTAL_SHARDS: '20'
+          TOTAL_SHARDS: '3'
         run: python scripts/crawl_comments_ci.py
 
       - name: Commit shard ${{ matrix.shard }}
