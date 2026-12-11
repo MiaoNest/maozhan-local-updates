@@ -77,10 +77,13 @@ jobs:
           fi
           git commit -m "comments: shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           BRANCH="${GITHUB_REF_NAME:-main}"
+          # 与 GitLab 同时写 comments/，rebase 冲突会卡死。改用 merge -X ours。
           for i in 1 2 3 4 5; do
-            if git pull --rebase --autostash origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+            if git pull --no-rebase --no-edit -X ours origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
               echo "pushed on attempt $i"; exit 0
             fi
-            echo "attempt $i rejected"; sleep $((i * 5))
+            echo "attempt $i failed, resetting"
+            git reset --hard HEAD > /dev/null 2>&1 || true
+            sleep $((i * 5))
           done
           echo "::error::留言快照推送失败"; exit 1
