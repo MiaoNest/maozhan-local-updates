@@ -9,6 +9,10 @@ name: crawl-comments
 #      （8 线程 13 req/s → 6351/6881 失败；2 线程 1 req/s → 282/300 失败）
 #
 # 所以只能靠「并行 runner 借多份额度」：每个 job 的出口 IP 不同，
+# 2026-12-11 三次实测：GitHub 的 schedule 事件会被大面积丢弃
+# （cron 配 */30，17:15 之后 5 小时一次都没跑）。所以主触发改由 Worker 的 cron
+# 每 20 分钟 dispatch 一次（CF 的 cron 实测精确到分钟）。
+# 这里保留一个每小时的第 7 分钟，只作为兜底。
 # 2026-12-11 二次实测：并发越高越糟——20 个 runner 全部 429，因为 Steam
 # 是按整个 Azure IP 段限流的，不是按单个 IP（+27 / +12 / +0 三组对照）。
 # 现在改成 3 分片 × 12 次、每 30 分钟一轮。
@@ -16,7 +20,7 @@ name: crawl-comments
 # 而公开仓库的 Actions 分钟数不计量，加密定时是纯赚。
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
     inputs:
       limit:
