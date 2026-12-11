@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # rebase 需要完整历史，浅克隆会失败
 
       - uses: actions/setup-node@v4
         with:
@@ -36,12 +38,26 @@ jobs:
 
       - name: Commit shard backup
         run: |
+          set -e
           git config user.name  "titlemap-bot"
           git config user.email "titlemap-bot@users.noreply.github.com"
           git add titlemap
           if git diff --cached --quiet; then
             echo "no changes"
-          else
-            git commit -m "titlemap: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git push
+            exit 0
           fi
+          git commit -m "titlemap: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          # 同一个仓库还有 list-bundle 工作流每分钟往 main 推，本任务跑 4~13 分钟，
+          # 直接 push 必然 "! [rejected] main -> main (fetch first)"（2026-12-07 起连续失败）。
+          # 先 rebase 拉平再推；并发推冲突时退避重试 5 次。
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "attempt $i rejected, backing off..."
+            sleep $((i * 5))
+          done
+          echo "::error::titlemap 备份推送连续 5 次失败"
+          exit 1
