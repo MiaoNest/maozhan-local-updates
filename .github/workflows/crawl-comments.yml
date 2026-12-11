@@ -1,11 +1,17 @@
 name: crawl-comments
 
-# 留言快照采集。放在 Actions 而不是 Worker：
-# Cloudflare 出口 IP 被 steamcommunity 持续 429，Actions（Azure）实测稳定 200（4/4）。
+# 在 GitHub Actions 里抓 Steam 工坊留言，写入 comments/<id>.json。
+# 为什么不放 Worker：Cloudflare 出口 IP 被 steamcommunity 持续 429（实测 19/19），
+# 而 Actions（Azure 出口）实测稳定 200。
 on:
   schedule:
     - cron: '*/20 * * * *'
   workflow_dispatch:
+    inputs:
+      limit:
+        description: '本次最多抓多少个模组（默认全量）'
+        required: false
+        default: '8000'
 
 permissions:
   contents: write
@@ -17,32 +23,41 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.11'
+
       - name: Crawl comments
-        run: python scripts/crawl_comments_ci.py 80
-      - name: Commit comments
+        env:
+          LIMIT: ${{ inputs.limit || '8000' }}
+          WORKERS: '8'          # 8 线程：全量 6874 个约 31 分钟
+          DELAY: '0.6'          # 每线程抓完歇 0.6s，对 Steam 友好
+          MAX_AGE_H: '6'        # 快照超 6 小时就重抓
+          MAX_PAGES: '200'      # 枚举上限（每页 50）
+        run: python scripts/crawl_comments_ci.py
+
+      - name: Commit snapshots
         run: |
-          git config user.name "maozhan-bot"
-          git config user.email "maozhan-bot@users.noreply.github.com"
-          git add comments 2>/dev/null || true
+          set -e
+          git config user.name  "comments-bot"
+          git config user.email "comments-bot@users.noreply.github.com"
+          git add comments
           if git diff --cached --quiet; then
-            echo "no new comments"
+            echo "no changes"
             exit 0
           fi
-          git commit -m "chore: crawl comments ($(date -u +%Y-%m-%dT%H:%MZ))"
-          # 仓库里还有别的定时任务在同一分支提交，直接 push 会被 fetch-first 拒。
+          git commit -m "comments: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          BRANCH="${GITHUB_REF_NAME:-main}"
           for i in 1 2 3 4 5; do
-            if git pull --rebase --autostash origin main && git push origin main; then
-              echo "pushed on attempt $i"
-              exit 0
+            if git pull --rebase --autostash origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "pushed on attempt $i"; exit 0
             fi
-            echo "push attempt $i failed, retrying..."
-            sleep 5
+            echo "attempt $i rejected"; sleep $((i * 5))
           done
-          echo "push failed after retries"
-          exit 1
+          echo "::error::留言快照推送失败"; exit 1
