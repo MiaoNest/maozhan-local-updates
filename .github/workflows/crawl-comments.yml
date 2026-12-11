@@ -2,16 +2,21 @@ name: crawl-comments
 
 # 在 GitHub Actions 里抓 Steam 工坊留言，写入 comments/<id>.json。
 # 为什么不放 Worker：Cloudflare 出口 IP 被 steamcommunity 持续 429（实测 19/19），
-# 而 Actions（Azure 出口）实测稳定 200。
+# 为什么不放客户端：国内手机连 steamcommunity.com 100% 丢包（实测），只有海外 IP 能抓。
+#
+# 抓取节奏（2026-12-11 调优）：
+#   上一版 8 线程 × 0.6s ≈ 13 请求/秒 → Steam 限流，6881 个里 6351 个失败。
+#   现在 2 线程 × 1.0s ≈ 1 请求/秒，单轮跑 1500 个（约 25 分钟），
+#   配合 20 分钟一次的定时，靠「分级优先级」逐轮把全站刷一遍。
 on:
   schedule:
     - cron: '*/20 * * * *'
   workflow_dispatch:
     inputs:
       limit:
-        description: '本次最多抓多少个模组（默认全量）'
+        description: '本次最多抓多少个（默认 1500）'
         required: false
-        default: '8000'
+        default: '1500'
 
 permissions:
   contents: write
@@ -23,7 +28,7 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,11 +40,12 @@ jobs:
 
       - name: Crawl comments
         env:
-          LIMIT: ${{ inputs.limit || '8000' }}
-          WORKERS: '8'          # 8 线程：全量 6874 个约 31 分钟
-          DELAY: '0.6'          # 每线程抓完歇 0.6s，对 Steam 友好
-          MAX_AGE_H: '6'        # 快照超 6 小时就重抓
-          MAX_PAGES: '200'      # 枚举上限（每页 50）
+          LIMIT: ${{ inputs.limit || '1500' }}
+          WORKERS: '2'          # 2 线程：慢一点但不会被限流
+          DELAY: '1.0'          # 每线程抓完歇 1 秒
+          MAX_AGE_H: '6'        # 长尾模组 6 小时刷一次
+          HOT_AGE_H: '1'        # 热门模组 1 小时刷一次
+          MAX_PAGES: '200'
         run: python scripts/crawl_comments_ci.py
 
       - name: Commit snapshots
