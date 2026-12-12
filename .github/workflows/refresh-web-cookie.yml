@@ -37,7 +37,7 @@ jobs:
           git config user.name 'maozhan-bot'
           git config user.email 'maozhan-bot@users.noreply.github.com'
           git add -f comments 2>/dev/null || true
-          if git diff --cached --quiet; then echo 'no comment changes'; else git commit -m "chore: comments cache $(date -u +%Y-%m-%dT%H:%MZ)"; git push; fi
+          if git diff --cached --quiet; then echo 'no comment changes'; else git commit -m "chore: comments cache $(date -u +%Y-%m-%dT%H:%MZ)"; for i in 1 2 3 4 5; do git push && break; git fetch origin main; git rebase origin/main || git rebase --abort; sleep $((i * 3)); done; fi
 
       - name: Self check
         run: |
