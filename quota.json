@@ -1,16 +1,15 @@
 {
- "generatedAt": "2026-12-12T06:04:08.903Z",
+ "generatedAt": "2026-12-12T06:00:18.219Z",
  "day": "2026-12-12",
- "used": 95000,
+ "used": 11836,
  "limit": 100000,
- "pct": 95,
- "degraded": true,
+ "pct": 11.8,
+ "degraded": false,
  "byScript": {
   "spire-workshop": 7729,
   "sts2-front-patch": 722,
   "axxxx-auth-injector": 1873,
   "sts2-comments": 1287,
   "dl": 225
- },
- "_note": "TEST - will be restored"
+ }
 }
