@@ -59,6 +59,9 @@ async function pickIds() {
 
 async function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
+  // 先把目录建出来：全部批次失败时 index.json 仍要能写，
+  // 否则报 ENOENT 把真正的失败原因（批次全挂）盖掉。
+  fs.mkdirSync(OUT, { recursive: true });
   const ids = await pickIds();
   log('exporting', ids.length, 'mods');
   const index = { generatedAt: new Date().toISOString(), ids: [] };
