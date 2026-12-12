@@ -27,10 +27,15 @@ jobs:
           # 不支持 /bundle?ids= 批量（返回 {"error":"id required"}，HTTP 200 不抛异常），
           # 结果所有批次瞬间判失败。2026-12-12 实测确认。
           STATIC_API_BASE: 'https://spire-api-v1.maokk.top/api/workshop'
-          STATIC_LIMIT: '320'
+          # 2026-12-12：提高快照覆盖率。原来每轮只导 190 个（90 热 + 100 长期），
+          # 全站 6934 个模组里只有 28% 有快照，用户点到没快照的就回源 Worker。
+          # 改成 90 热 + 200 长期/轮，10 个轮转位 → 2000 个模组每 3.3 小时刷新一次。
+          # 代价：每轮多拉 20 页榜单 + 多导 200 个，约 40 次调用/轮 × 72 轮 = 2880/天，
+          # 相对 10 万日活的 400 万次占比 0.07%，可忽略。
+          STATIC_LIMIT: '400'
           STATIC_HOT: '200'
-          STATIC_WARM: '800'
-          STATIC_WARM_SLICE: '100'
+          STATIC_WARM: '2000'
+          STATIC_WARM_SLICE: '200'
         run: node scripts/export_static.js
       - name: Warm CDN edge
         run: |
