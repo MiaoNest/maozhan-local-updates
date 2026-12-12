@@ -71,11 +71,16 @@ async function main() {
   // 占 Cloudflare 免费额度 31%，是账号里最大的一笔开销（不是外部爬虫，是这条管线）。
   // Worker 侧已支持 ?ids=a,b,c，每批最多 15 个（子请求 45/50）。
   // 320 个模组：320 次调用 → 22 次，省 93%。
-  function writeOne(id, b) {
+  async function writeOne(id, b) {
     const dir = path.join(OUT, 'item');
     fs.mkdirSync(dir, { recursive: true });
-    // 图集也存进去：App 打开详情时就不必单独打 /gallery（实测每会话 7 次）
-    const gal = (b.gallery && b.gallery.imageUrls) ? b.gallery.imageUrls : [];
+    // 图集单独取一次（/gallery 只有 1.3KB，190 个/天 = 190 次调用，可忽略）。
+    // 试过并进 /bundle，但 12×4=48 个子请求触到 CF 限制，批量失败率从 0 涨到 36/190，所以改回独立取。
+    let gal = [];
+    try {
+      const g = await getJson(API + '/gallery?id=' + id);
+      if (g && Array.isArray(g.imageUrls)) gal = g.imageUrls;
+    } catch (e) {}
     fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: b.item || {}, stats: b.stats || null, imageUrls: gal }, null, 0));
     const cm = b.comments || null;
     if (cm && (cm.items || []).length) {
@@ -94,7 +99,7 @@ async function main() {
       const map = (j && j.items) || {};
       for (const id of batchIds) {
         const b = map[id];
-        if (b && b.item && Object.keys(b.item).length) { writeOne(id, b); ok++; }
+        if (b && b.item && Object.keys(b.item).length) { await writeOne(id, b); ok++; }
         else { fail++; }
       }
     } catch (e) { fail += batchIds.length; }
