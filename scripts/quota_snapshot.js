@@ -136,9 +136,10 @@
     // 账号 A：用 Bearer token
     // 账号 B：用 Global API Key（X-Auth-Key + X-Auth-Email）—— 真正生产账号
     const ACC_A = ACCOUNT;
-    const ACC_B = LOCAL.CF_ACCOUNT_B || '52f4979964b9dec78e8f4493410ce24a';
-    const GKEY = LOCAL.CF_GLOBAL_KEY || '';
-    const GMAIL = LOCAL.CF_GLOBAL_EMAIL || '';
+    // 环境变量优先（GitHub Actions），其次本机 credentials.env
+    const ACC_B = process.env.CF_ACCOUNT_B || LOCAL.CF_ACCOUNT_B || '52f4979964b9dec78e8f4493410ce24a';
+    const GKEY = process.env.CF_GLOBAL_KEY || LOCAL.CF_GLOBAL_KEY || '';
+    const GMAIL = process.env.CF_GLOBAL_EMAIL || LOCAL.CF_GLOBAL_EMAIL || '';
     const authA = { authorization: 'Bearer ' + TOKEN };
     const authB = (GKEY && GMAIL) ? { 'x-auth-key': GKEY, 'x-auth-email': GMAIL } : null;
     console.log('查询两个 Cloudflare 账号...');
