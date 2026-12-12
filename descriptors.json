@@ -148,6 +148,298 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:25.274Z"
   },
+  "3845078316": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3845078316",
+   "title": "火花 Sparxie",
+   "fileName": "3845078316.zip",
+   "fileSizeBytes": 50455750,
+   "contentVersion": "manifest-8493941383323588868",
+   "directUrl": "",
+   "manifestId": "8493941383323588868",
+   "depotId": 2868840,
+   "requestCode": "16736014567318230789",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:28.573Z"
+  },
+  "3846750678": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3846750678",
+   "title": "AI决策学习 | AI Decision Tutor",
+   "fileName": "3846750678.zip",
+   "fileSizeBytes": 738456608,
+   "contentVersion": "manifest-2164872167871601574",
+   "directUrl": "",
+   "manifestId": "2164872167871601574",
+   "depotId": 2868840,
+   "requestCode": "10270000783389015199",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:28.031Z"
+  },
+  "3847110148": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847110148",
+   "title": "Random Spire-Spire Expansion",
+   "fileName": "3847110148.zip",
+   "fileSizeBytes": 29602083,
+   "contentVersion": "manifest-6792144338581061252",
+   "directUrl": "",
+   "manifestId": "6792144338581061252",
+   "depotId": 2868840,
+   "requestCode": "3994541673650129808",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:28.471Z"
+  },
+  "3847168880": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847168880",
+   "title": "SlaytheStelLive",
+   "fileName": "3847168880.zip",
+   "fileSizeBytes": 806884433,
+   "contentVersion": "manifest-4729117444566628230",
+   "directUrl": "",
+   "manifestId": "4729117444566628230",
+   "depotId": 2868840,
+   "requestCode": "12409677109650502855",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:28.573Z"
+  },
   "3847215646": {
    "mode": "UGC",
    "appId": 2868840,
@@ -439,6 +731,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:26.393Z"
+  },
+  "3848177726": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848177726",
+   "title": "皮肤切换器预览修复 + 防闪退（Mint / 恐惧模式）",
+   "fileName": "3848177726.zip",
+   "fileSizeBytes": 22959,
+   "contentVersion": "manifest-2989158511633304640",
+   "directUrl": "",
+   "manifestId": "2989158511633304640",
+   "depotId": 2868840,
+   "requestCode": "17803217707202239427",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:28.027Z"
   },
   "3848389713": {
    "mode": "UGC",
