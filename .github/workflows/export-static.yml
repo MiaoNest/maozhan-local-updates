@@ -32,10 +32,13 @@ jobs:
           # 改成 90 热 + 200 长期/轮，10 个轮转位 → 2000 个模组每 3.3 小时刷新一次。
           # 代价：每轮多拉 20 页榜单 + 多导 200 个，约 40 次调用/轮 × 72 轮 = 2880/天，
           # 相对 10 万日活的 400 万次占比 0.07%，可忽略。
-          STATIC_LIMIT: '400'
+          # 2026-12-12：改为全量覆盖。warm-ids.json 里有 6918 个模组，
+          # 每轮导 400 个 → 18 个槽位 → 6 小时轮完全站一遍。
+          # 不再需要翻 70 页榜单（清单在仓库里），所以总成本反而下降了。
+          STATIC_LIMIT: '500'
           STATIC_HOT: '200'
-          STATIC_WARM: '2000'
-          STATIC_WARM_SLICE: '200'
+          STATIC_WARM: '6918'
+          STATIC_WARM_SLICE: '400'
         run: node scripts/export_static.js
       - name: Warm CDN edge
         run: |
