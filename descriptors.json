@@ -732,6 +732,152 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:44.874Z"
   },
+  "3842282412": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3842282412",
+   "title": "Kurumi Tokisaki (@虫) – Hextech Runes Expansion",
+   "fileName": "3842282412.zip",
+   "fileSizeBytes": 2456405,
+   "contentVersion": "manifest-3588398788419011595",
+   "directUrl": "",
+   "manifestId": "3588398788419011595",
+   "depotId": 2868840,
+   "requestCode": "14563526213598280",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:49.604Z"
+  },
+  "3842331292": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3842331292",
+   "title": "Run Resumer",
+   "fileName": "3842331292.zip",
+   "fileSizeBytes": 758254,
+   "contentVersion": "manifest-5341772247679875217",
+   "directUrl": "",
+   "manifestId": "5341772247679875217",
+   "depotId": 2868840,
+   "requestCode": "6925295943744145488",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:49.601Z"
+  },
   "3842342119": {
    "mode": "UGC",
    "appId": 2868840,
@@ -804,6 +950,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:25.274Z"
+  },
+  "3842735189": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3842735189",
+   "title": "Akagi（赤木茂）",
+   "fileName": "3842735189.zip",
+   "fileSizeBytes": 352418172,
+   "contentVersion": "manifest-7677242477926163568",
+   "directUrl": "",
+   "manifestId": "7677242477926163568",
+   "depotId": 2868840,
+   "requestCode": "11663736625797669793",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:49.604Z"
   },
   "3842841697": {
    "mode": "UGC",
@@ -1315,6 +1534,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:30.222Z"
+  },
+  "3845485586": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3845485586",
+   "title": "Trace Drawer",
+   "fileName": "3845485586.zip",
+   "fileSizeBytes": 76656250,
+   "contentVersion": "manifest-5132227428342974292",
+   "directUrl": "",
+   "manifestId": "5132227428342974292",
+   "depotId": 2868840,
+   "requestCode": "46683176822264369",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:49.604Z"
   },
   "3845565291": {
    "mode": "UGC",
@@ -4162,6 +4454,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:33.022Z"
+  },
+  "3848443310": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848443310",
+   "title": "储菌 · 破碎菌王【测试分支】",
+   "fileName": "3848443310.zip",
+   "fileSizeBytes": 88108166,
+   "contentVersion": "manifest-1017658873627118866",
+   "directUrl": "",
+   "manifestId": "1017658873627118866",
+   "depotId": 2868840,
+   "requestCode": "4388473525502487437",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:49.923Z"
   },
   "3848453998": {
    "mode": "UGC",
