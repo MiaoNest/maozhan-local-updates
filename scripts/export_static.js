@@ -63,28 +63,42 @@ async function main() {
   log('exporting', ids.length, 'mods');
   const index = { generatedAt: new Date().toISOString(), ids: [] };
   let ok = 0, fail = 0;
-  async function processOne(id) {
-    try {
-      const b = await getJson(API + '/bundle?id=' + id + '&n=30');
-      const dir = path.join(OUT, 'item');
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: b.item || {}, stats: b.stats || null }, null, 0));
-      const cm = b.comments || null;
-      if (cm && (cm.items || []).length) {
-        const cdir = path.join(OUT, 'comments');
-        fs.mkdirSync(cdir, { recursive: true });
-        fs.writeFileSync(path.join(cdir, id + '.json'), JSON.stringify({ items: cm.items, total: cm.total, more: cm.more, pageSize: 10, generatedAt: new Date().toISOString() }, null, 0));
-      }
-      index.ids.push(id);
-      ok++;
-      if (ok % 20 === 0) log('  ...', ok);
-    } catch (e) { fail++; }
-
+  // 批量导出：一次请求拿 15 个模组的 bundle。
+  // 原来每个模组一次请求，每次导 320 个、约 6 次/小时 —— 实测每天约 3 万次调用，
+  // 占 Cloudflare 免费额度 31%，是账号里最大的一笔开销（不是外部爬虫，是这条管线）。
+  // Worker 侧已支持 ?ids=a,b,c，每批最多 15 个（子请求 45/50）。
+  // 320 个模组：320 次调用 → 22 次，省 93%。
+  function writeOne(id, b) {
+    const dir = path.join(OUT, 'item');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: b.item || {}, stats: b.stats || null }, null, 0));
+    const cm = b.comments || null;
+    if (cm && (cm.items || []).length) {
+      const cdir = path.join(OUT, 'comments');
+      fs.mkdirSync(cdir, { recursive: true });
+      fs.writeFileSync(path.join(cdir, id + '.json'), JSON.stringify({ items: cm.items, total: cm.total, more: cm.more, pageSize: 10, generatedAt: new Date().toISOString() }, null, 0));
+    }
+    index.ids.push(id);
   }
-  const CONC = Number(process.env.STATIC_CONCURRENCY || 6);
-  const queue = ids.slice();
-  async function drain() { while (queue.length) { const id = queue.shift(); await processOne(id); } }
-  await Promise.all(Array.from({ length: Math.min(CONC, ids.length) }, drain));
+  const BATCH = Number(process.env.STATIC_BATCH || 15);
+  const batches = [];
+  for (let i = 0; i < ids.length; i += BATCH) batches.push(ids.slice(i, i + BATCH));
+  async function processBatch(batchIds) {
+    try {
+      const j = await getJson(API + '/bundle?ids=' + batchIds.join(',') + '&n=30');
+      const map = (j && j.items) || {};
+      for (const id of batchIds) {
+        const b = map[id];
+        if (b && b.item && Object.keys(b.item).length) { writeOne(id, b); ok++; }
+        else { fail++; }
+      }
+    } catch (e) { fail += batchIds.length; }
+    log('  ...ok=' + ok + ' fail=' + fail + ' / ' + ids.length);
+  }
+  const CONC = Number(process.env.STATIC_CONCURRENCY || 3);
+  const queue = batches.slice();
+  async function drain() { while (queue.length) { const b = queue.shift(); await processBatch(b); } }
+  await Promise.all(Array.from({ length: Math.min(CONC, batches.length) }, drain));
 
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 1));
   log('done ok=' + ok + ' fail=' + fail);
