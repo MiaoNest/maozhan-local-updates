@@ -7,11 +7,25 @@
   const fs = require('fs');
   const https = require('https');
 
+  // 环境变量优先（GitHub Actions 用），否则读本机 credentials.env（本地计划任务用）。
+  // 这样计划任务不需要把 token 明文写进批处理。
+  function loadLocalEnv() {
+    const out = {};
+    try {
+      const p = require('path').join(__dirname, '..', 'credentials.env');
+      require('fs').readFileSync(p, 'utf8').split(/\r?\n/).forEach(function (line) {
+        const m = /^([A-Z_][A-Z0-9_]*)=(.*)$/.exec(line);
+        if (m) out[m[1]] = m[2].trim();
+      });
+    } catch (e) {}
+    return out;
+  }
+  const LOCAL = loadLocalEnv();
   // 仓库里已存的 secret 叫 CF_API_TOKEN / CF_ACCOUNT_ID，这里都兼容
-  const TOKEN = process.env.CF_API_TOKEN || process.env.CF_TOKEN || '';
-  const ACCOUNT = process.env.CF_ACCOUNT_ID || process.env.CF_ACCOUNT || '';
-  const REPO = process.env.GH_REPO || 'MiaoNest/maozhan-local-updates';
-  const PAT = process.env.GH_PAT || '';
+  const TOKEN = process.env.CF_API_TOKEN || process.env.CF_TOKEN || LOCAL.CF_TOKEN || '';
+  const ACCOUNT = process.env.CF_ACCOUNT_ID || process.env.CF_ACCOUNT || LOCAL.CF_ACCOUNT || '';
+  const REPO = process.env.GH_REPO || LOCAL.GH_REPO || 'MiaoNest/maozhan-local-updates';
+  const PAT = process.env.GH_PAT || LOCAL.GH_PAT || '';
   const FREE_LIMIT = 100000;   // Cloudflare Workers 免费版每日请求上限
   const DEGRADE_AT = 90000;    // 到这个数开始降级
 
@@ -87,22 +101,57 @@
     });
   }
 
+  async function gqlPost(gqlBody, authHeaders) {
+    return await new Promise(function (resolve, reject) {
+      const body = JSON.stringify({ query: gqlBody });
+      const req = require('https').request({
+        hostname: 'api.cloudflare.com', path: '/client/v4/graphql', method: 'POST',
+        headers: Object.assign({ 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) }, authHeaders),
+      }, function (res) {
+        let buf = ''; res.on('data', function (c) { buf += c; });
+        res.on('end', function () { try { resolve(JSON.parse(buf)); } catch (e) { reject(new Error('bad json')); } });
+      });
+      req.on('error', reject); req.setTimeout(30000, function () { req.destroy(new Error('timeout')); });
+      req.write(body); req.end();
+    });
+  }
+
+  // 查一个账号今天的用量
+  async function usageOf(accountId, authHeaders, label) {
+    const today = new Date().toISOString().slice(0, 10);
+    const q = 'query { viewer { accounts(filter:{accountTag:"' + accountId + '"}) { workersInvocationsAdaptive(limit:100, filter:{date:"' + today + '"}) { sum { requests } dimensions { scriptName } } } } }';
+    try {
+      const j = await gqlPost(q, authHeaders);
+      if (j.errors) { console.log('  [' + label + '] GraphQL 错误: ' + JSON.stringify(j.errors).slice(0, 150)); return null; }
+      const rows = (j.data && j.data.viewer && j.data.viewer.accounts && j.data.viewer.accounts[0] && j.data.viewer.accounts[0].workersInvocationsAdaptive) || [];
+      const byScript = {}; let total = 0;
+      rows.forEach(function (r) { const n = (r.sum && r.sum.requests) || 0; const sc = (r.dimensions && r.dimensions.scriptName) || 'unknown'; byScript[sc] = (byScript[sc] || 0) + n; total += n; });
+      console.log('  [' + label + '] ' + total + ' 次  ' + JSON.stringify(byScript));
+      return { accountId: accountId, label: label, total: total, byScript: byScript };
+    } catch (e) { console.log('  [' + label + '] 查询失败 ' + String(e.message || e).slice(0, 60)); return null; }
+  }
+
   async function main() {
     if (!TOKEN || !ACCOUNT) { console.log('缺少 CF_TOKEN 或 CF_ACCOUNT'); process.exit(2); }
+    // 账号 A：用 Bearer token
+    // 账号 B：用 Global API Key（X-Auth-Key + X-Auth-Email）—— 真正生产账号
+    const ACC_A = ACCOUNT;
+    const ACC_B = LOCAL.CF_ACCOUNT_B || '52f4979964b9dec78e8f4493410ce24a';
+    const GKEY = LOCAL.CF_GLOBAL_KEY || '';
+    const GMAIL = LOCAL.CF_GLOBAL_EMAIL || '';
+    const authA = { authorization: 'Bearer ' + TOKEN };
+    const authB = (GKEY && GMAIL) ? { 'x-auth-key': GKEY, 'x-auth-email': GMAIL } : null;
+    console.log('查询两个 Cloudflare 账号...');
+    const resA = await usageOf(ACC_A, authA, 'A(旧)');
+    const resB = authB ? await usageOf(ACC_B, authB, 'B(生产)') : null;
+    const list = [resA, resB].filter(Boolean);
+    if (!list.length) { console.log('两个账号都查不到用量'); process.exit(1); }
+    // 取用量最大的作为"当前压力"（最紧的那个决定降级）
     const today = new Date().toISOString().slice(0, 10);
-    // 按 worker 分组取今天的请求数
-    const q = 'query { viewer { accounts(filter:{accountTag:"' + ACCOUNT + '"}) { workersInvocationsAdaptive(limit:100, filter:{date:"' + today + '"}) { sum { requests } dimensions { scriptName } } } } }';
-    const j = await gql(q);
-    if (j.errors) { console.log('GraphQL 错误: ' + JSON.stringify(j.errors).slice(0, 300)); process.exit(1); }
-    const rows = (j.data && j.data.viewer && j.data.viewer.accounts && j.data.viewer.accounts[0] && j.data.viewer.accounts[0].workersInvocationsAdaptive) || [];
-    const byScript = {};
-    let total = 0;
-    rows.forEach(function (r) {
-      const n = (r.sum && r.sum.requests) || 0;
-      const s = (r.dimensions && r.dimensions.scriptName) || 'unknown';
-      byScript[s] = (byScript[s] || 0) + n;
-      total += n;
-    });
+    const worst = list.reduce(function (a, b) { return (b.total > a.total) ? b : a; });
+    const total = worst.total;
+    const byScript = worst.byScript;
+    console.log('最紧的账号: ' + worst.label + '  ' + total + ' / ' + FREE_LIMIT + ' = ' + (total / FREE_LIMIT * 100).toFixed(1) + '%');
     const out = {
       generatedAt: new Date().toISOString(),
       day: today,
@@ -111,6 +160,8 @@
       pct: Math.round(total / FREE_LIMIT * 1000) / 10,
       degraded: total >= DEGRADE_AT,
       byScript: byScript,
+      accounts: list.map(function (x) { return { label: x.label, id: x.accountId, used: x.total }; }),
+      bindingAccount: worst.label,
     };
     console.log('今日用量 ' + total + ' / ' + FREE_LIMIT + ' (' + out.pct + '%)  降级=' + out.degraded);
     console.log('分脚本: ' + JSON.stringify(byScript));
