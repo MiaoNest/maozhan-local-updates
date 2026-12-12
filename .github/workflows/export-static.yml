@@ -10,7 +10,11 @@ permissions:
 
 concurrency:
   group: export-static
-  cancel-in-progress: false
+  # 2026-12-12：改成 true。Worker 的 cron 会在两个机房各派发一次（相隔 21 秒），
+  # 导致每轮导出跑两遍、额度双倍。KV 去重试过但无效（跨机房同时读，写入还没传播）。
+  # 工作流的 concurrency 是 GitHub 侧的确定性锁：第二次进来会取消第一次。
+  # 反正两轮做的是同一份工作，取消哪次都无所谓。
+  cancel-in-progress: true
 
 jobs:
   export:
