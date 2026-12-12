@@ -40,7 +40,16 @@ jobs:
             exit 0
           fi
           git commit -m "chore: sync authors ($(date -u +%Y-%m-%dT%H:%MZ))"
-          git push
+          # 2026-12-12 修复：直接 git push 会被其它工作流（export-static / crawl-comments / titlemap）
+          # 抢先推送导致 "failed to push some refs"（实测近 3 次失败 2 次）。
+          # concurrency 只能防自己并发，防不了跨工作流冲突，所以必须先 rebase 再推，并重试。
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed"; break; fi
+            echo "push rejected, rebasing (attempt $i)"
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep $((i * 3))
+          done
 
       # 提交后清一次 jsDelivr 缓存，缩短各镜像拿到新名单的延迟
       - name: Purge CDN cache
