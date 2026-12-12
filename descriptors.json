@@ -221,6 +221,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:52.872Z"
   },
+  "3748424910": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3748424910",
+   "title": "The Life Master",
+   "fileName": "3748424910.zip",
+   "fileSizeBytes": 70108001,
+   "contentVersion": "manifest-7813863955947491317",
+   "directUrl": "",
+   "manifestId": "7813863955947491317",
+   "depotId": 2868840,
+   "requestCode": "11605519949168343466",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:54.522Z"
+  },
   "3748645069": {
    "mode": "UGC",
    "appId": 2868840,
@@ -513,6 +586,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:52.872Z"
   },
+  "3779901482": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3779901482",
+   "title": "Choose The Ancient",
+   "fileName": "3779901482.zip",
+   "fileSizeBytes": 1936201,
+   "contentVersion": "manifest-6445625757383307871",
+   "directUrl": "",
+   "manifestId": "6445625757383307871",
+   "depotId": 2868840,
+   "requestCode": "6192489089043084957",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:54.621Z"
+  },
   "3781723792": {
    "mode": "UGC",
    "appId": 2868840,
@@ -585,6 +731,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:52.872Z"
+  },
+  "3786161552": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3786161552",
+   "title": "给茶艺大师一拳 punch the tea master",
+   "fileName": "3786161552.zip",
+   "fileSizeBytes": 4580473,
+   "contentVersion": "manifest-1929511765883884468",
+   "directUrl": "",
+   "manifestId": "1929511765883884468",
+   "depotId": 2868840,
+   "requestCode": "12902609456991662968",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:54.621Z"
   },
   "3807160929": {
    "mode": "UGC",
@@ -804,6 +1023,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:51.333Z"
+  },
+  "3816658424": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3816658424",
+   "title": "The Flaw | Infested Automaton [Playable Character]",
+   "fileName": "3816658424.zip",
+   "fileSizeBytes": 59804902,
+   "contentVersion": "manifest-8935901108423033058",
+   "directUrl": "",
+   "manifestId": "8935901108423033058",
+   "depotId": 2868840,
+   "requestCode": "12698489270192913046",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:54.421Z"
   },
   "3819703784": {
    "mode": "UGC",
@@ -1096,6 +1388,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:48.138Z"
+  },
+  "3838432138": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3838432138",
+   "title": "Pokémon Adventure",
+   "fileName": "3838432138.zip",
+   "fileSizeBytes": 776967538,
+   "contentVersion": "manifest-2560287489802225299",
+   "directUrl": "",
+   "manifestId": "2560287489802225299",
+   "depotId": 2868840,
+   "requestCode": "17753408919114098057",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:54.083Z"
   },
   "3840753533": {
    "mode": "UGC",
