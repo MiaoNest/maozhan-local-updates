@@ -1,15 +1,15 @@
 {
- "generatedAt": "2026-12-12T06:00:18.219Z",
+ "generatedAt": "2026-12-12T06:58:52.223Z",
  "day": "2026-12-12",
- "used": 11836,
+ "used": 12647,
  "limit": 100000,
- "pct": 11.8,
+ "pct": 12.6,
  "degraded": false,
  "byScript": {
-  "spire-workshop": 7729,
-  "sts2-front-patch": 722,
-  "axxxx-auth-injector": 1873,
-  "sts2-comments": 1287,
-  "dl": 225
+  "spire-workshop": 7851,
+  "sts2-front-patch": 893,
+  "axxxx-auth-injector": 2154,
+  "sts2-comments": 1467,
+  "dl": 282
  }
 }
