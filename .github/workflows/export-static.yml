@@ -23,6 +23,10 @@ jobs:
           node-version: '20'
       - name: Export
         env:
+          # 必须显式指定：脚本默认值是 stsmod.com，那上面跑的是旧版 Worker，
+          # 不支持 /bundle?ids= 批量（返回 {"error":"id required"}，HTTP 200 不抛异常），
+          # 结果所有批次瞬间判失败。2026-12-12 实测确认。
+          STATIC_API_BASE: 'https://spire-api-v1.maokk.top/api/workshop'
           STATIC_LIMIT: '320'
           STATIC_HOT: '200'
           STATIC_WARM: '800'
