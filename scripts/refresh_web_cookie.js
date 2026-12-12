@@ -7,8 +7,13 @@ const https = require('https');
 
 const ACC = process.env.STEAM_READER_ACCOUNT || '';
 const PASS = process.env.STEAM_READER_PASSWORD || '';
+// 2026-12-12 修复：原来只用 CF_API_TOKEN + CF_ACCOUNT_ID，那是账号 A 的受限 token，
+// 而 Worker 部署在账号 B 上 → 更新 secret 时 10000 Authentication error（实测近 3 次全失败）。
+// 现在优先用账号 B 的 Global API Key（X-Auth-Email + X-Auth-Key），失败再退回 Bearer。
 const CF_TOKEN = process.env.CF_API_TOKEN || '';
-const CF_ACC = process.env.CF_ACCOUNT_ID || '';
+const CF_ACC = process.env.CF_ACCOUNT_B || process.env.CF_ACCOUNT_ID || '';
+const CF_GKEY = process.env.CF_GLOBAL_KEY || '';
+const CF_GMAIL = process.env.CF_GLOBAL_EMAIL || '';
 const WORKER = 'spire-workshop';
 
 function log() { console.log.apply(console, arguments); }
@@ -53,7 +58,9 @@ function putSecret(name, value) {
       host: 'api.cloudflare.com',
       path: '/client/v4/accounts/' + CF_ACC + '/workers/scripts/' + WORKER + '/secrets',
       method: 'PUT',
-      headers: { Authorization: 'Bearer ' + CF_TOKEN, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
+      headers: (CF_GKEY && CF_GMAIL)
+        ? { 'X-Auth-Email': CF_GMAIL, 'X-Auth-Key': CF_GKEY, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }
+        : { Authorization: 'Bearer ' + CF_TOKEN, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
     }, function (res) {
       let d = '';
       res.on('data', function (c) { d += c; });
