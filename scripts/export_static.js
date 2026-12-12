@@ -74,7 +74,9 @@ async function main() {
   function writeOne(id, b) {
     const dir = path.join(OUT, 'item');
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: b.item || {}, stats: b.stats || null }, null, 0));
+    // 图集也存进去：App 打开详情时就不必单独打 /gallery（实测每会话 7 次）
+    const gal = (b.gallery && b.gallery.imageUrls) ? b.gallery.imageUrls : [];
+    fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: b.item || {}, stats: b.stats || null, imageUrls: gal }, null, 0));
     const cm = b.comments || null;
     if (cm && (cm.items || []).length) {
       const cdir = path.join(OUT, 'comments');
