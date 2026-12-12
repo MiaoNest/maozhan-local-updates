@@ -71,17 +71,12 @@ async function main() {
   // 占 Cloudflare 免费额度 31%，是账号里最大的一笔开销（不是外部爬虫，是这条管线）。
   // Worker 侧已支持 ?ids=a,b,c，每批最多 15 个（子请求 45/50）。
   // 320 个模组：320 次调用 → 22 次，省 93%。
-  async function writeOne(id, b) {
+  function writeOne(id, b) {
     const dir = path.join(OUT, 'item');
     fs.mkdirSync(dir, { recursive: true });
-    // 图集单独取一次（/gallery 只有 1.3KB，190 个/天 = 190 次调用，可忽略）。
-    // 试过并进 /bundle，但 12×4=48 个子请求触到 CF 限制，批量失败率从 0 涨到 36/190，所以改回独立取。
-    let gal = [];
-    try {
-      const g = await getJson(API + '/gallery?id=' + id);
-      if (g && Array.isArray(g.imageUrls)) gal = g.imageUrls;
-    } catch (e) {}
-    fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: b.item || {}, stats: b.stats || null, imageUrls: gal }, null, 0));
+    // 图集不放快照：Steam 对同一社区页会返回不同变体（实测一次 106KB 带 38 张图、
+    // 一次 173KB 完全没有），抓取本身不可靠。改由 App 端本地缓存 + 懒加载。
+    fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ item: b.item || {}, stats: b.stats || null }, null, 0));
     const cm = b.comments || null;
     if (cm && (cm.items || []).length) {
       const cdir = path.join(OUT, 'comments');
@@ -99,7 +94,7 @@ async function main() {
       const map = (j && j.items) || {};
       for (const id of batchIds) {
         const b = map[id];
-        if (b && b.item && Object.keys(b.item).length) { await writeOne(id, b); ok++; }
+        if (b && b.item && Object.keys(b.item).length) { writeOne(id, b); ok++; }
         else { fail++; }
       }
     } catch (e) { fail += batchIds.length; }
