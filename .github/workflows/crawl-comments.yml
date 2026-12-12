@@ -33,7 +33,8 @@ permissions:
 
 concurrency:
   group: crawl-comments
-  cancel-in-progress: false
+  # 2026-12-12：Worker cron 跨机房重复派发，改成取消前一次
+  cancel-in-progress: true
 
 jobs:
   crawl:
