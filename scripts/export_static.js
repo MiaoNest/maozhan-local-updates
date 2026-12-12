@@ -30,31 +30,36 @@ async function pickIds() {
   const HOT_MAX = Number(process.env.STATIC_HOT || 200);
   const hotList = Array.from(hot).slice(0, HOT_MAX);
 
-  // 次热：从榜单拉一批，去掉热门的，再按时间轮转切片
+  // 次热：从仓库里的全量 ID 清单稳定切片，不再每轮翻 70 页榜单。
+  // 清单 warm-ids.json 由 scripts/gen_warm_ids.js 每天生成一次（6918 个模组）。
+  // 好处：① 覆盖面 100%（原来只有 800 个轮转）② 每轮省掉 70 次榜单请求。
   let warmAll = [];
-  const WARM_MAX = Number(process.env.STATIC_WARM || 800);
+  const WARM_MAX = Number(process.env.STATIC_WARM || 6918);
   try {
-    const pages = Math.ceil(WARM_MAX / 100);
-    for (let p = 1; p <= pages; p++) {
-      const d = await getJson(API + '/mods?mode=trend&page=' + p + '&pageSize=100');
-      (d.items || []).forEach(function (it) {
-        const id = String(it.publishedFileId || it.id || '');
-        if (/^\d+$/.test(id) && !hot.has(id)) warmAll.push(id);
-      });
-    }
-  } catch (e) { log('warm list failed', e.message); }
-  warmAll = Array.from(new Set(warmAll)).slice(0, WARM_MAX);
+    const w = JSON.parse(fs.readFileSync('warm-ids.json', 'utf8'));
+    warmAll = (w.ids || []).filter(function (k) { return /^\d+$/.test(k) && !hot.has(k); }).slice(0, WARM_MAX);
+  } catch (err) { log('no warm-ids.json, fallback to list fetch'); }
+  if (!warmAll.length) {
+    // 兜底：清单缺失时退回原来的榜单抓取
+    try {
+      const pages = Math.ceil(WARM_MAX / 100);
+      for (let p = 1; p <= pages; p++) {
+        const d = await getJson(API + '/mods?mode=trend&page=' + p + '&pageSize=100');
+        (d.items || []).forEach(function (it) {
+          const id = String(it.publishedFileId || it.id || '');
+          if (/^\d+$/.test(id) && !hot.has(id)) warmAll.push(id);
+        });
+      }
+    } catch (err) { log('warm list failed', err.message); }
+    warmAll = Array.from(new Set(warmAll)).slice(0, WARM_MAX);
+  }
 
-  const SLICE = Number(process.env.STATIC_WARM_SLICE || 67);
+  const SLICE = Number(process.env.STATIC_WARM_SLICE || 400);
   const slots = Math.max(1, Math.ceil(warmAll.length / SLICE));
+  // 用 20 分钟为单位的绝对时间做槽位，保证不同 runner 之间也能接续
   const slot = Math.floor(Date.now() / (20 * 60 * 1000)) % slots;
   const warmSlice = warmAll.slice(slot * SLICE, slot * SLICE + SLICE);
-  log('tiers: hot=' + hotList.length + ' warmAll=' + warmAll.length + ' slice=' + warmSlice.length + ' slot=' + slot + '/' + slots);
-
-  const out = [];
-  const seen = new Set();
-  hotList.concat(warmSlice).forEach(function (k) { if (!seen.has(k)) { seen.add(k); out.push(k); } });
-  return out.slice(0, Number(process.env.STATIC_LIMIT || 300));
+  log('tiers: hot=' + hotList.length + ' warmAll=' + warmAll.length + ' slice=' + warmSlice.length + ' slot=' + slot + '/' + slots + ' (full cycle ' + (slots*20/60) + 'h)');
 }
 
 async function main() {
