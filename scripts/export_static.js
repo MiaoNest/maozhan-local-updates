@@ -60,6 +60,11 @@ async function pickIds() {
   const slot = Math.floor(Date.now() / (20 * 60 * 1000)) % slots;
   const warmSlice = warmAll.slice(slot * SLICE, slot * SLICE + SLICE);
   log('tiers: hot=' + hotList.length + ' warmAll=' + warmAll.length + ' slice=' + warmSlice.length + ' slot=' + slot + '/' + slots + ' (full cycle ' + (slots*20/60) + 'h)');
+
+  const out = [];
+  const seen = new Set();
+  hotList.concat(warmSlice).forEach(function (k) { if (!seen.has(k)) { seen.add(k); out.push(k); } });
+  return out.slice(0, Number(process.env.STATIC_LIMIT || 500));
 }
 
 async function main() {
