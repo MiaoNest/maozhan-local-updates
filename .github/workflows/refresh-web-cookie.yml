@@ -27,6 +27,10 @@ jobs:
           STEAM_READER_IMAP_PASS: ${{ secrets.STEAM_READER_IMAP_PASS }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          # 2026-12-12：Worker 在账号 B 上，必须用账号 B 的凭据才能更新它的 secret
+          CF_ACCOUNT_B: ${{ secrets.CF_ACCOUNT_B }}
+          CF_GLOBAL_KEY: ${{ secrets.CF_GLOBAL_KEY }}
+          CF_GLOBAL_EMAIL: ${{ secrets.CF_GLOBAL_EMAIL }}
         run: node scripts/refresh_web_cookie.js
       - name: Commit comments cache
         run: |
