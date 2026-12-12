@@ -23,8 +23,10 @@ jobs:
           node-version: '20'
       - name: Write quota snapshot
         env:
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          # 用专门的 secret：原来的 CF_API_TOKEN 没有「账户分析」读取权限，
+          # 实测报 authorization denied。下面两个是 2026-12-12 加的，已验证可用。
+          CF_API_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ANALYTICS_ACCOUNT }}
           GH_PAT: ${{ secrets.GH_PAT }}
           GH_REPO: ${{ github.repository }}
         run: node scripts/quota_snapshot.js
