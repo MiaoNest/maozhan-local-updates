@@ -659,6 +659,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:28.471Z"
   },
+  "3847168688": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847168688",
+   "title": "北斗の拳 ジャギ / Jagi",
+   "fileName": "3847168688.zip",
+   "fileSizeBytes": 15924048,
+   "contentVersion": "manifest-6090161933398828981",
+   "directUrl": "",
+   "manifestId": "6090161933398828981",
+   "depotId": 2868840,
+   "requestCode": "16740869081577045460",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:38.521Z"
+  },
   "3847168880": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1170,6 +1243,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:23.426Z"
   },
+  "3847994718": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847994718",
+   "title": "超快模式 / Ultra Fast — 比快速模式更快",
+   "fileName": "3847994718.zip",
+   "fileSizeBytes": 12188,
+   "contentVersion": "manifest-2478758865880661399",
+   "directUrl": "",
+   "manifestId": "2478758865880661399",
+   "depotId": 2868840,
+   "requestCode": "7673674877637439713",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:38.084Z"
+  },
   "3848019801": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1388,6 +1534,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:29.759Z"
+  },
+  "3848074402": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848074402",
+   "title": "【Beta】初音未来 Hatsune Miku · 尖塔演出",
+   "fileName": "3848074402.zip",
+   "fileSizeBytes": 198571099,
+   "contentVersion": "manifest-5207161675671623950",
+   "directUrl": "",
+   "manifestId": "5207161675671623950",
+   "depotId": 2868840,
+   "requestCode": "4884631581860964465",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:38.621Z"
   },
   "3848138220": {
    "mode": "UGC",
@@ -2046,6 +2265,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:33.022Z"
   },
+  "3848486545": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848486545",
+   "title": "钟离 Zhongli | Rex Lapis Character Mod",
+   "fileName": "3848486545.zip",
+   "fileSizeBytes": 80249211,
+   "contentVersion": "manifest-1981436676558459388",
+   "directUrl": "",
+   "manifestId": "1981436676558459388",
+   "depotId": 2868840,
+   "requestCode": "15967746318505293907",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:38.081Z"
+  },
   "3848523892": {
    "mode": "UGC",
    "appId": 2868840,
@@ -2483,6 +2775,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-12T14:38:26.872Z"
+  },
+  "3848699193": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848699193",
+   "title": "文本打乱",
+   "fileName": "3848699193.zip",
+   "fileSizeBytes": 12226964,
+   "contentVersion": "manifest-1223825128118878107",
+   "directUrl": "",
+   "manifestId": "1223825128118878107",
+   "depotId": 2868840,
+   "requestCode": "5223505872244772740",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-ord1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-ord1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-12T14:38:38.080Z"
   },
   "3848729396": {
    "mode": "UGC",
