@@ -1,0 +1,30 @@
+name: quota-snapshot
+
+# 每小时把 Cloudflare 的真实每日用量写进 quota.json。
+# 起因：worker 的 healthz.quota 用 caches.default 计数，那是「按机房」的，
+# 不是账号全局值（实测 12:12 显示 4107，CF 分析 API 显示 10847）。
+# 前端自适应轮询读的是 quota.json，才能真的在额度紧张时降级。
+
+on:
+  schedule:
+    - cron: '7 * * * *'      # 每小时第 7 分钟
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Write quota snapshot
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GH_REPO: ${{ github.repository }}
+        run: node scripts/quota_snapshot.js
