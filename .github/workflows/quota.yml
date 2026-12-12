@@ -27,6 +27,9 @@ jobs:
           # 实测报 authorization denied。下面两个是 2026-12-12 加的，已验证可用。
           CF_API_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ANALYTICS_ACCOUNT }}
+          CF_ACCOUNT_B: ${{ secrets.CF_ACCOUNT_B }}
+          CF_GLOBAL_KEY: ${{ secrets.CF_GLOBAL_KEY }}
+          CF_GLOBAL_EMAIL: ${{ secrets.CF_GLOBAL_EMAIL }}
           GH_PAT: ${{ secrets.GH_PAT }}
           GH_REPO: ${{ github.repository }}
         run: node scripts/quota_snapshot.js
