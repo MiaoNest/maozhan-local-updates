@@ -252,6 +252,26 @@ def main():
             _err = ""
             try:
                 code, body = get("https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid, timeout=20)
+                _pages, _total = [], 0
+                if code == 200:
+                    for _pg in range(1, int(os.environ.get("CMT_PAGES") or "6") + 1):
+                        _u = "https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid + ("" if _pg == 1 else ("?pagenum=%d" % _pg))
+                        try:
+                            _c, _b = (code, body) if _pg == 1 else get(_u, timeout=20)
+                        except Exception:
+                            break
+                        if _c != 200 or not _b:
+                            break
+                        if _pg == 1:
+                            _m = re.search(r"([0-9][0-9,]*)[ \t]*(?:条)?[ \t]*(?:留言|comments)", _b)
+                            _total = int(_m.group(1).replace(",", "")) if _m else 0
+                        _it = parse_blocks(_b)
+                        if not _it:
+                            break
+                        _pages.extend(_it)
+                        if len(_pages) >= 200:
+                            break
+                        time.sleep(0.4)
             except Exception as _e:
                 code = 0
                 _err = type(_e).__name__ + ": " + str(_e)[:60]
@@ -269,11 +289,13 @@ def main():
                     stat["fail"] += 1; stat["done"] += 1
                     errs[key] = errs.get(key, 0) + 1
                 return
-            items = parse_blocks(body)
+            items = _pages if _pages else parse_blocks(body)
             if items:
+                _gen = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 with open(path, "w", encoding="utf-8") as f:
-                    json.dump({"id": pid, "fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                               "items": items}, f, ensure_ascii=False)
+                    json.dump({"id": pid, "fetchedAt": _gen, "items": items,
+                               "total": _total or len(items), "more": (_total or len(items)) > len(items),
+                               "pageSize": 10, "generatedAt": _gen}, f, ensure_ascii=False)
                 with lock: stat["ok"] += 1; stat["done"] += 1
             else:
                 # 真空也算成功：写个空快照，避免下轮又白抓
