@@ -15,7 +15,12 @@ API = "https://spire-api-v1.maokk.top/api/workshop"
 OUT = "comments"
 # 快照最长复用时长（小时）。超过就重抓，保证留言能滚动更新。
 MAX_AGE_H = float(os.environ.get("MAX_AGE_H") or "6")     # 长尾模组刷新周期
-HOT_AGE_H = float(os.environ.get("HOT_AGE_H") or "6")     # 四榜模组刷新周期（实测 366 个 / 65 每小时 ≈ 5.6 小时，正好卡 6 小时）
+HOT_AGE_H = float(os.environ.get("HOT_AGE_H") or "1")     # 热门模组刷新周期
+# 每个模组只存前 20 条（App 每页 10 条 → 正好覆盖前两页）。
+# 快照的作用是“不翻页时不消耗 Worker/CF 配额”，不可能覆盖全站全量留言。
+SNAP_LIMIT = int(os.environ.get("SNAP_LIMIT") or "20")
+# 热门榜单枚举页数：50 条/页，默认 12 页 = 每个榜 600 个模组
+HOT_PAGES = int(os.environ.get("HOT_PAGES") or "12")
 
 def get(url, timeout=30):
     req = urllib.request.Request(url, headers={
@@ -154,25 +159,35 @@ def targets():
 def prioritize(ids):
     """按「该刷新的紧迫度」排序，保证每轮都有产出。
 
-    以前直接 targets()[:limit] 取固定顺序的前 N 个，前面那批新鲜了就被跳过，
-    后面的模组永远轮不到。现在分三档：
-      0 档：完全没有快照            —— 最急
-      1 档：热门榜模组（快照 > HOT_AGE_H 小时）—— 用户最常点
-      2 档：其余（快照 > MAX_AGE_H 小时）
-    档内按 fetchedAt 从旧到新排。"""
-    hot = set()
+    2026-12-18：改成以「本周热门 → 近三个月热门 → 其余榜 → 长尾」为序。
+    快照只存前 20 条（前两页），目标是让用户不翻页时完全不碰 Worker/CF 配额，
+    所以优先把用户最可能点开的高热模组铺满。"""
+    week, hot90 = set(), set()
     stable = set()   # 去掉「最新」后的稳定三榜
     try:
-        # 四个榜各取前 5 页（100 个），并集当作「用户能看到的热门」
-        for sort, n in (("popular", 100), ("mostsubscribed", 100), ("updated", 100), ("newest", 100)):
+        # 本周热门 + 近三个月热门：多翻几页，能覆盖多少覆盖多少
+        for days, bucket in ((7, week), (90, hot90)):
+            for p in range(1, HOT_PAGES + 1):
+                try:
+                    _, body = get(API + "/mods?appId=2868840&page=" + str(p) + "&pageSize=50&sort=popular&days=" + str(days), timeout=30)
+                    items = json.loads(body).get("items") or []
+                except Exception:
+                    items = []
+                if not items:
+                    break
+                for it in items:
+                    pid = str(it.get("publishedFileId") or "")
+                    if pid:
+                        bucket.add(pid)
+                time.sleep(0.1)
+            print("hot days=" + str(days) + " → " + str(len(bucket)), flush=True)
+        for sort, n in (("mostsubscribed", 100), ("updated", 100), ("newest", 100)):
             _, body = get(API + "/mods?appId=2868840&page=1&pageSize=" + str(n) +
-                          "&sort=" + sort + "&days=" + ("90" if sort == "popular" else "-1"), timeout=30)
+                          "&sort=" + sort + "&days=-1", timeout=30)
             for it in (json.loads(body).get("items") or []):
                 pid = str(it.get("publishedFileId") or "")
                 if pid:
-                    hot.add(pid)
-                    if sort != "newest":
-                        stable.add(pid)
+                    stable.add(pid)
     except Exception as e:
         print("hot list failed:", e)
     now = time.time()
@@ -191,25 +206,25 @@ def prioritize(ids):
             except Exception:
                 pass
         if age is None:
-            # 没有快照时再按榜分档。
-            # 「最新」榜是个跑步机：每几十分钟就洗一遍，而且刚发布的模组
-            # 通常还没有留言。实测最近 15 个新快照里 10 个是这类
-            # （抓的时候在榜上，半小时后就被挤下去了），白白吃掉三分之二产能。
-            # 所以稳定三榜（热门/订阅/更新）排 0 档，「仅最新榜」排 1 档。
-            tier = 0 if pid in stable else 1
-        elif pid in hot and age >= HOT_AGE_H:
+            tier = 0 if pid in week else (1 if pid in hot90 else (2 if pid in stable else 3))
+        elif pid in week and age >= HOT_AGE_H:
+            tier = 0
+        elif pid in hot90 and age >= HOT_AGE_H * 2:
+            tier = 1
+        elif pid in stable and age >= MAX_AGE_H:
             tier = 2
         elif age >= MAX_AGE_H:
-            tier = 3
+            tier = 4
         else:
             continue            # 还新鲜，本轮不管
         rows.append((tier, age if age is not None else 1e9, pid))
     rows.sort(key=lambda r: (r[0], -r[1]))   # 档位升序；档内越旧越靠前
     print("待刷: " + str(len(rows)) +
-          "（0档稳定榜无快照 " + str(sum(1 for r in rows if r[0] == 0)) +
-          "，1档仅最新榜 " + str(sum(1 for r in rows if r[0] == 1)) +
-          "，2档热门过期 " + str(sum(1 for r in rows if r[0] == 2)) +
-          "，3档长尾 " + str(sum(1 for r in rows if r[0] == 3)) + "）")
+          "（0档本周热门 " + str(sum(1 for r in rows if r[0] == 0)) +
+          "，1档三月热门 " + str(sum(1 for r in rows if r[0] == 1)) +
+          "，2档稳定榜 " + str(sum(1 for r in rows if r[0] == 2)) +
+          "，3档其它新模组 " + str(sum(1 for r in rows if r[0] == 3)) +
+          "，4档长尾 " + str(sum(1 for r in rows if r[0] == 4)) + "）")
     return [r[2] for r in rows]
 
 def main():
@@ -252,26 +267,6 @@ def main():
             _err = ""
             try:
                 code, body = get("https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid, timeout=20)
-                _pages, _total = [], 0
-                if code == 200:
-                    for _pg in range(1, int(os.environ.get("CMT_PAGES") or "6") + 1):
-                        _u = "https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid + ("" if _pg == 1 else ("?pagenum=%d" % _pg))
-                        try:
-                            _c, _b = (code, body) if _pg == 1 else get(_u, timeout=20)
-                        except Exception:
-                            break
-                        if _c != 200 or not _b:
-                            break
-                        if _pg == 1:
-                            _m = re.search(r"([0-9][0-9,]*)[ \t]*(?:条)?[ \t]*(?:留言|comments)", _b)
-                            _total = int(_m.group(1).replace(",", "")) if _m else 0
-                        _it = parse_blocks(_b)
-                        if not _it:
-                            break
-                        _pages.extend(_it)
-                        if len(_pages) >= 200:
-                            break
-                        time.sleep(0.4)
             except Exception as _e:
                 code = 0
                 _err = type(_e).__name__ + ": " + str(_e)[:60]
@@ -289,13 +284,26 @@ def main():
                     stat["fail"] += 1; stat["done"] += 1
                     errs[key] = errs.get(key, 0) + 1
                 return
-            items = _pages if _pages else parse_blocks(body)
+            items = parse_blocks(body)
+            # 只保留前 20 条（App 每页 10 条 → 覆盖前两页）。
+            # 首页通常就有 20 条；不足且还有更多页时补抓第 2 页，保证两页都够用。
+            total = 0
+            mt = re.search(r'_totalcount"[^>]*>(\d[\d,]*)<', body) or re.search(r'(\d[\d,]*)\s*条留言', body)
+            if mt:
+                total = int(mt.group(1).replace(",", ""))
+            if len(items) < SNAP_LIMIT and total > len(items):
+                try:
+                    _, body2 = get("https://steamcommunity.com/sharedfiles/filedetails/comments/" + pid + "/?ctp=2", timeout=20)
+                    extra = parse_blocks(body2)
+                    known = set(x["id"] for x in items)
+                    items += [x for x in extra if x["id"] not in known]
+                except Exception:
+                    pass
+            items = items[:SNAP_LIMIT]
             if items:
-                _gen = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 with open(path, "w", encoding="utf-8") as f:
-                    json.dump({"id": pid, "fetchedAt": _gen, "items": items,
-                               "total": _total or len(items), "more": (_total or len(items)) > len(items),
-                               "pageSize": 10, "generatedAt": _gen}, f, ensure_ascii=False)
+                    json.dump({"id": pid, "fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                               "total": total or len(items), "items": items}, f, ensure_ascii=False)
                 with lock: stat["ok"] += 1; stat["done"] += 1
             else:
                 # 真空也算成功：写个空快照，避免下轮又白抓
