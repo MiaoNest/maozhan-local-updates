@@ -1,72 +1,49 @@
 name: crawl-comments
 
-# 抓 Steam 工坊留言 → comments/<id>.json
-#
-# 三条硬约束（都实测过）：
-#   1. Cloudflare Worker 出口 IP 打 steamcommunity 19/19 全 429 → 不能放 Worker
-#   2. 国内手机连 steamcommunity.com 100% 丢包          → 不能放客户端
-#   3. Steam 按 IP 限流极严，单 IP 只给 4~30 次就开始 429
-#      （8 线程 13 req/s → 6351/6881 失败；2 线程 1 req/s → 282/300 失败）
-#
-# 所以只能靠「并行 runner 借多份额度」：每个 job 的出口 IP 不同，
-# 2026-12-11 三次实测：GitHub 的 schedule 事件会被大面积丢弃
-# （cron 配 */30，17:15 之后 5 小时一次都没跑）。所以主触发改由 Worker 的 cron
-# 每 20 分钟 dispatch 一次（CF 的 cron 实测精确到分钟）。
-# 这里保留一个每小时的第 7 分钟，只作为兜底。
-# 2026-12-11 二次实测：并发越高越糟——20 个 runner 全部 429，因为 Steam
-# 是按整个 Azure IP 段限流的，不是按单个 IP（+27 / +12 / +0 三组对照）。
-# 现在改成 3 分片 × 12 次、每 30 分钟一轮。
-# 实测限流窗口是间歇性的（连续三轮：+0 / +9 / 超时），跑得越勤越容易撞上开着的窗口，
-# 而公开仓库的 Actions 分钟数不计量，加密定时是纯赚。
+# 在 GitHub Actions 里抓 Steam 工坊留言，写入 comments/<id>.json。
+# 为什么不放 Worker：Cloudflare 出口 IP 被 steamcommunity 持续 429（2026-12-11 实测 19/19 全 429），
+# 而 Actions（Azure 出口）实测稳定 200。留言快照改由 Actions 抓，App 从 jsDelivr 读。
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     inputs:
       limit:
-        description: '每个分片抓多少个'
+        description: '本次最多抓多少个模组'
         required: false
-        default: '12'
+        default: '80'
 
 permissions:
   contents: write
 
 concurrency:
   group: crawl-comments
-  # 2026-12-12：Worker cron 跨机房重复派发，改成取消前一次
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2]
+    timeout-minutes: 40
     steps:
+      # 2026-12-18 重大修复：以前 checkout 的是 main，comments/ 快照提交后也推回
+      # main —— 而 App/Worker 读的是 data 分支，爬虫产出从来没生效过（main 上
+      # 躺着一堆 12-11 的旧格式快照：头像=举报图标、sid=vanity、无作者标记）。
+      # 现在直接在 data 分支上工作，age 判定也终于能读到真实快照的新旧。
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0        # rebase 需要完整历史
+          ref: data
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Crawl shard ${{ matrix.shard }}
+      - name: Crawl comments
         env:
-          LIMIT: ${{ inputs.limit || '12' }}
-          WORKERS: '1'          # 单线程：本 IP 额度就这么多，快也没用
-          DELAY: '0.8'
-          MAX_AGE_H: '6'
-          HOT_AGE_H: '6'
-          MAX_PAGES: '200'
-          ENUM_ENOUGH: '350'
-          SHARD: ${{ matrix.shard }}
-          TOTAL_SHARDS: '3'
-        run: python scripts/crawl_comments_ci.py
+          MAX_AGE_H: '6'        # 快照超过 6 小时就重抓，保证留言滚动更新
+        run: python scripts/crawl_comments_ci.py ${{ inputs.limit || '80' }}
 
-      - name: Commit shard ${{ matrix.shard }}
+      - name: Commit snapshots
         run: |
           set -e
           git config user.name  "comments-bot"
@@ -76,15 +53,17 @@ jobs:
             echo "no changes"
             exit 0
           fi
-          git commit -m "comments: shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          BRANCH="${GITHUB_REF_NAME:-main}"
-          # 与 GitLab 同时写 comments/，rebase 冲突会卡死。改用 merge -X ours。
+          git commit -m "comments: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          # data 分支由 export-static 每 20 分钟在推，直接 push 会 fetch-first 报错。
+          # rebase 到最新 data 再推，退避重试。
+          BRANCH="data"
           for i in 1 2 3 4 5; do
-            if git pull --no-rebase --no-edit -X ours origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
-              echo "pushed on attempt $i"; exit 0
+            if git pull --rebase --autostash origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "pushed on attempt $i"
+              exit 0
             fi
-            echo "attempt $i failed, resetting"
-            git reset --hard HEAD > /dev/null 2>&1 || true
+            echo "attempt $i rejected, backing off..."
             sleep $((i * 5))
           done
-          echo "::error::留言快照推送失败"; exit 1
+          echo "::error::留言快照推送连续 5 次失败"
+          exit 1
