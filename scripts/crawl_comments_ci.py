@@ -81,19 +81,91 @@ def parse_blocks(html):
         tm = re.search(r'data-timestamp="(\d+)"', chunk)
         if tm:
             ts = int(tm.group(1))
-        av = ""
-        am = re.findall(r'<img[^>]*src="([^"]+)"', chunk)
-        if am:
-            av = am[-1]
         items.append({
             "id": cid,
             "author": name[:32],
             "steamId": sid,
-            "avatar": av,
+            "avatar": pick_avatar(chunk),
             "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(ts)) if ts else None,
             "tsText": "",
             "text": text[:1200],
         })
+    return items
+
+
+# ── 2026-12-18 头像与作者标记修复 ──────────────────────────────
+# 以前 av = 所有 <img> 的最后一个，而留言块末尾那个 <img> 是「举报/国旗」小图标
+# （public/images/skin_1/notification_icon_flag_light.png），真头像被顶掉。
+# App 端从这份快照首屏渲染（jsDelivr 直连，不经过 Worker），错误头像 = 灰剪影。
+ICON_RE = re.compile(r"notification_icon|avatar_frame|/public/images/|/placeholder|blank\.gif|x9x9\.gif|/economy/emoticon/", re.I)
+AVA_RE = re.compile(r"avatars\.[a-z.]+\.steamstatic\.com/|/(?:economy/image|ugc)/|steamuserimages", re.I)
+
+def pick_avatar(chunk):
+    urls = re.findall(r'<img[^>]*src="([^"]+)"', chunk) + \
+           re.findall(r'<img[^>]*srcset="([^"\s]+)', chunk)
+    urls = [u.replace("\\/", "/") for u in urls]
+    urls = [("https:" + u) if u.startswith("//") else u for u in urls]
+    good = [u for u in urls if AVA_RE.search(u) and not ICON_RE.search(u)]
+    if good:
+        return good[0]
+    ni = [u for u in urls if not ICON_RE.search(u)]
+    return ni[-1] if ni else ""
+
+_vanity_cache = {}
+_vanity_lock = threading.Lock()
+
+def resolve_profile(path):
+    """steamcommunity.com/profiles/<sid> 或 /id/<vanity> 的 ?xml=1 一次拿 steamID64 + avatarFull。
+    Actions（Azure IP）访问 Steam 稳定；结果全 run 缓存，同一用户只请求一次。"""
+    with _vanity_lock:
+        if path in _vanity_cache:
+            return _vanity_cache[path]
+    sid64, ava = "", ""
+    try:
+        code, body = get("https://steamcommunity.com/" + path.strip("/") + "/?xml=1", timeout=15)
+        if code == 200:
+            m = re.search(r"<steamID64>(\d{17})</steamID64>", body)
+            if m:
+                sid64 = m.group(1)
+            a = re.search(r"<avatarFull><!\[CDATA\[(.*?)\]\]></avatarFull>", body)
+            if a:
+                ava = a.group(1)
+    except Exception:
+        pass
+    with _vanity_lock:
+        _vanity_cache[path] = (sid64, ava)
+    time.sleep(0.2)
+    return (sid64, ava)
+
+def enrich(items, pid):
+    """补 steamId64（自定义 URL 用户）/ 真头像 / isAuthor 标记。
+    App 首屏直接吃这份快照：头像空 = 灰剪影，steamId 空 = 作者标记永远出不来。"""
+    creator = ""
+    try:
+        _, body = get("https://cdn.jsdelivr.net/gh/MiaoNest/maozhan-local-updates@data/item/" + pid + ".json", timeout=15)
+        creator = str(((json.loads(body).get("item") or {}).get("creatorSteamId")) or "")
+    except Exception:
+        pass
+    for it in items:
+        sid = str(it.get("steamId") or "")
+        av = str(it.get("avatar") or "")
+        bad_av = (not av) or bool(ICON_RE.search(av))
+        if re.fullmatch(r"\d{17}", sid):
+            if bad_av:
+                _, a2 = resolve_profile("profiles/" + sid)
+                if a2:
+                    it["avatar"] = a2
+        elif sid:
+            # 自定义 URL 用户：快照里只有名字没有数字 ID，头像也常是空的。
+            # 一次 /id/<name>/?xml=1 同时补 steamId64 和头像。
+            s2, a2 = resolve_profile("id/" + sid)
+            if s2:
+                it["steamId"] = s2
+                it["profileUrl"] = "https://steamcommunity.com/profiles/" + s2
+            if a2:
+                it["avatar"] = a2
+        if creator and str(it.get("steamId") or "") == creator:
+            it["isAuthor"] = True
     return items
 
 def targets():
@@ -300,6 +372,7 @@ def main():
                 except Exception:
                     pass
             items = items[:SNAP_LIMIT]
+            items = enrich(items, pid)
             if items:
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump({"id": pid, "fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
