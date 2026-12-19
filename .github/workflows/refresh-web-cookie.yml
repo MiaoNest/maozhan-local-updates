@@ -1,8 +1,8 @@
 name: refresh-web-cookie
 
 on:
-  schedule:
-    - cron: '5 * * * *'   # 每小时一次：续 cookie + 预热热门模组留言
+  # 2026-12-19：Worker 已改为匿名抓取，不再需要 Steam 登录 cookie。
+  # 此工作流仅保留手动触发（用于评论快照预热），不再定时运行。
   workflow_dispatch:
 
 permissions:
