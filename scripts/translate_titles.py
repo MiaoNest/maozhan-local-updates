@@ -29,6 +29,10 @@ PREFS = [p.strip() for p in (os.environ.get("PREFS") or ",".join(str(x) for x in
 CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 def log(*a): print(*a, flush=True)
 
+BILIBILI_API = "https://index-translate.bilibili.com/v1/chat/completions"
+BILIBILI_MODEL = "Index-Translate-35B-A3B"
+SPLIT_MARKER = "<<<SPLIT>>>"
+
 def http(url, data=None, headers=None, timeout=60):
     h = {"user-agent": "stsmod-title-translate/1.0"}
     if headers: h.update(headers)
@@ -44,16 +48,54 @@ def get_json(url):
     code, body = http(url)
     return json.loads(body) if code == 200 else None
 
-def translate(texts):
-    """Worker 的 /translate 返回 {"to":..,"texts":[..],"engine":..}"""
+def translate_bilibili(texts):
+    """主线路：Bilibili Index-Translate（从 GitHub Actions 直连）。
+    单条直接翻译；多条用分隔符拼接后一次翻译。"""
+    is_multi = len(texts) > 1
+    content = (
+        "将以下每一段文本翻译为简体中文，直接输出翻译结果，不要解释。段落之间用 "
+        + SPLIT_MARKER + " 分隔，输出时也用同样的分隔符分隔，不要添加额外内容。\n\n"
+        + ("\n" + SPLIT_MARKER + "\n").join(texts)
+    ) if is_multi else (
+        "将以下文本翻译为简体中文，直接输出翻译结果，不要进行任何解释。\n\n" + texts[0]
+    )
+    try:
+        code, body = http(BILIBILI_API,
+                          data={"model": BILIBILI_MODEL, "messages": [{"role": "user", "content": content}]},
+                          headers={"user-agent": "Index-Translate-Client/1.0"})
+        if code != 200:
+            return None
+        j = json.loads(body)
+        result = j.get("choices", [{}])[0].get("message", {}).get("content", "")
+        if not result:
+            return None
+        if not is_multi:
+            return [result.strip()]
+        parts = [s.strip() for s in result.split(SPLIT_MARKER)]
+        if len(parts) >= len(texts):
+            return parts[:len(texts)]
+        lines = [s.strip() for s in result.split("\n") if s.strip()]
+        if len(lines) >= len(texts):
+            return lines[:len(texts)]
+        return None
+    except Exception:
+        return None
+
+def translate_worker(texts):
+    """备用线路：Worker 的 /translate（Edge 翻译）"""
     code, body = http(BASE + "/api/workshop/translate?to=zh-Hans", data=texts)
     if code != 200: return None
     j = json.loads(body)
     arr = j.get("texts") if isinstance(j, dict) else j
     if not isinstance(arr, list) or not arr: return None
-    # 实测接口单批最多返回 12 条（传 20 只回 12），按较短的一边配对，
-    # 多出来的下一次重试时自然还会被扫到。
     return arr[:len(texts)]
+
+def translate(texts):
+    """主线路 Bilibili，失败回退 Worker Edge。"""
+    out = translate_bilibili(texts)
+    if out:
+        return out
+    return translate_worker(texts)
 
 def main():
     total_done = 0
