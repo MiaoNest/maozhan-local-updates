@@ -1,8 +1,8 @@
 name: warm-authors
 
 on:
-  schedule:
-    - cron: '23 */6 * * *'   # 每 6 小时一次：从 GitHub IP 预热作者列表到 KV
+  # 2026-12-19：Steam 现已对 GitHub Actions 出口 IP 也返回 429，此工作流无法抓取工坊页。
+  # 作者预热改由本机 scripts/warm_authors.py 手动执行（家宽 IP 不被限速）。
   workflow_dispatch:
     inputs:
       limit:
