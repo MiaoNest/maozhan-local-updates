@@ -2,6 +2,11 @@ name: mint-qr
 
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: '1=SteamClient(descriptors/CDN), 2=WebBrowser(web cookie)'
+        required: false
+        default: '1'
 
 jobs:
   qr:
@@ -20,4 +25,5 @@ jobs:
       - name: QR login
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
+          MINT_PLATFORM: ${{ inputs.platform || '1' }}
         run: node scripts/mint_qr.js
