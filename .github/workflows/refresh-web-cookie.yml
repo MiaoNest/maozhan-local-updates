@@ -22,22 +22,20 @@ jobs:
         env:
           STEAM_READER_ACCOUNT: ${{ secrets.STEAM_READER_ACCOUNT }}
           STEAM_READER_PASSWORD: ${{ secrets.STEAM_READER_PASSWORD }}
+          STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
+          MINT_REFRESH_TOKEN: ${{ secrets.MINT_REFRESH_TOKEN }}
           STEAM_READER_IMAP_HOST: ${{ secrets.STEAM_READER_IMAP_HOST }}
           STEAM_READER_IMAP_USER: ${{ secrets.STEAM_READER_IMAP_USER }}
           STEAM_READER_IMAP_PASS: ${{ secrets.STEAM_READER_IMAP_PASS }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          # 2026-12-12：Worker 在账号 B 上，必须用账号 B 的凭据才能更新它的 secret
-          CF_ACCOUNT_B: ${{ secrets.CF_ACCOUNT_B }}
-          CF_GLOBAL_KEY: ${{ secrets.CF_GLOBAL_KEY }}
-          CF_GLOBAL_EMAIL: ${{ secrets.CF_GLOBAL_EMAIL }}
         run: node scripts/refresh_web_cookie.js
       - name: Commit comments cache
         run: |
           git config user.name 'maozhan-bot'
           git config user.email 'maozhan-bot@users.noreply.github.com'
           git add -f comments 2>/dev/null || true
-          if git diff --cached --quiet; then echo 'no comment changes'; else git commit -m "chore: comments cache $(date -u +%Y-%m-%dT%H:%MZ)"; for i in 1 2 3 4 5; do git push && break; git fetch origin main; git rebase origin/main || git rebase --abort; sleep $((i * 3)); done; fi
+          if git diff --cached --quiet; then echo 'no comment changes'; else git commit -m "chore: comments cache $(date -u +%Y-%m-%dT%H:%MZ)"; git push; fi
 
       - name: Self check
         run: |
