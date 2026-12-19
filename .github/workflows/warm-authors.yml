@@ -1,0 +1,31 @@
+name: warm-authors
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'   # 每 6 小时一次：从 GitHub IP 预热作者列表到 KV
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '预热模组数量'
+        default: '40'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Warm author cache
+        env:
+          CF_GLOBAL_KEY: ${{ secrets.CF_GLOBAL_KEY }}
+          CF_GLOBAL_EMAIL: ${{ secrets.CF_GLOBAL_EMAIL }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_KV_NS: ${{ secrets.CF_KV_NS }}
+        run: node scripts/warm_authors_gh.js ${{ github.event.inputs.limit || 40 }}
