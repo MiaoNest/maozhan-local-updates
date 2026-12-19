@@ -91,12 +91,12 @@ def translate_worker(texts):
     return arr[:len(texts)]
 
 def translate(texts):
-    """主线路 Bilibili，失败回退 Worker Edge。"""
-    out = translate_bilibili(texts)
-    if out:
-        return out, "bilibili"
+    """主线路 Worker Edge，失败回退 Bilibili。"""
     out = translate_worker(texts)
-    return out, "edge"
+    if out:
+        return out, "edge"
+    out = translate_bilibili(texts)
+    return out, "bilibili"
 
 def main():
     total_done = 0
