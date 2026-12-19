@@ -7,13 +7,9 @@ const https = require('https');
 
 const ACC = process.env.STEAM_READER_ACCOUNT || '';
 const PASS = process.env.STEAM_READER_PASSWORD || '';
-// 2026-12-12 修复：原来只用 CF_API_TOKEN + CF_ACCOUNT_ID，那是账号 A 的受限 token，
-// 而 Worker 部署在账号 B 上 → 更新 secret 时 10000 Authentication error（实测近 3 次全失败）。
-// 现在优先用账号 B 的 Global API Key（X-Auth-Email + X-Auth-Key），失败再退回 Bearer。
+const RT = process.env.STEAM_REFRESH_TOKEN || process.env.MINT_REFRESH_TOKEN || '';
 const CF_TOKEN = process.env.CF_API_TOKEN || '';
-const CF_ACC = process.env.CF_ACCOUNT_B || process.env.CF_ACCOUNT_ID || '';
-const CF_GKEY = process.env.CF_GLOBAL_KEY || '';
-const CF_GMAIL = process.env.CF_GLOBAL_EMAIL || '';
+const CF_ACC = process.env.CF_ACCOUNT_ID || '';
 const WORKER = 'spire-workshop';
 
 function log() { console.log.apply(console, arguments); }
@@ -58,9 +54,7 @@ function putSecret(name, value) {
       host: 'api.cloudflare.com',
       path: '/client/v4/accounts/' + CF_ACC + '/workers/scripts/' + WORKER + '/secrets',
       method: 'PUT',
-      headers: (CF_GKEY && CF_GMAIL)
-        ? { 'X-Auth-Email': CF_GMAIL, 'X-Auth-Key': CF_GKEY, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }
-        : { Authorization: 'Bearer ' + CF_TOKEN, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
+      headers: { Authorization: 'Bearer ' + CF_TOKEN, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
     }, function (res) {
       let d = '';
       res.on('data', function (c) { d += c; });
@@ -135,9 +129,56 @@ function parseBlocks(html) {
   }
   return items;
 }
-(async function main() {
-  if (!ACC || !PASS) { log('no reader account configured, skip'); return; }
-  if (!CF_TOKEN || !CF_ACC) { log('no CF credentials, skip'); return; }
+// 从已认证的 session 提取 web cookie、抓留言、写 Worker secret。成功则 process.exit(0)。
+async function saveCookiesAndExit(session) {
+  const cookies = await session.getWebCookies();
+  const pick = {};
+  cookies.forEach(function (c) {
+    const pair = String(c).split(';')[0].trim();
+    const m = /^([A-Za-z0-9_]+)=(.+)$/.exec(pair);
+    if (!m) return;
+    if (m[1] === 'steamLoginSecure' || m[1] === 'sessionid') pick[m[1]] = m[2];
+  });
+  const keep = Object.keys(pick).map(function (k) { return k + '=' + pick[k]; });
+  const header = keep.join('; ');
+  log('cookies: ' + cookies.length + ' kept=' + keep.length + ' bytes=' + header.length);
+  log('names: ' + Object.keys(pick).join(','));
+  if (!/steamLoginSecure/.test(header)) { log('no steamLoginSecure'); process.exit(2); }
+  await crawlComments(header).catch(function (e) { log('crawl failed: ' + e.message); });
+  const r = await putSecret('STEAM_WEB_COOKIE', header);
+  log('secret write: ' + r.status);
+  // 续期后的 refresh token 写回 secret，下次直接用
+  try {
+    const rt = session && session.refreshToken;
+    if (rt) {
+      const r2 = await putSecret('STEAM_REFRESH_TOKEN', rt);
+      log('token write: ' + r2.status);
+    } else {
+      log('token write: skipped (no refreshToken on session)');
+    }
+  } catch (e) { log('token write fail: ' + e.message); }
+  if (r.status !== 200 && r.status !== 201) { log(r.body); process.exit(4); }
+  process.exit(0);
+}
+
+// 用 refresh token 直接续 cookie，不走密码登录（避开 Steam 对云 IP 的密码登录封锁）。
+async function refreshTokenLogin() {
+  if (!RT) { log('no refresh token configured'); return false; }
+  const s = new LoginSession(EAuthTokenPlatformType.WebBrowser);
+  s.refreshToken = RT;
+  try {
+    const renewed = await s.renewRefreshToken();
+    log('refresh token login ok, renewed=' + renewed);
+  } catch (e) {
+    log('refresh token login failed: ' + e.message + ' eresult=' + (e.eresult || ''));
+    return false;
+  }
+  await saveCookiesAndExit(s);
+  return true;
+}
+
+async function passwordLogin() {
+  if (!ACC || !PASS) { log('no reader account configured, skip password login'); return false; }
   const startedAt = Date.now();
   const s = new LoginSession(EAuthTokenPlatformType.WebBrowser);
   s.on('steamGuard', function (domain, callback, lastCodeWrong) {
@@ -149,37 +190,8 @@ function parseBlocks(html) {
   });
   s.on('error', function (e) { log('login error', e.message, e.eresult || ''); process.exit(1); });
   s.on('authenticated', async function () {
-    try {
-      const cookies = await s.getWebCookies();
-      // 只保留 Worker 需要的两条，避免超过 secret 长度限制
-      const pick = {};
-      cookies.forEach(function (c) {
-        const pair = String(c).split(';')[0].trim();          // 去掉 expires/path/HttpOnly 等属性
-        const m = /^([A-Za-z0-9_]+)=(.+)$/.exec(pair);
-        if (!m) return;
-        if (m[1] === 'steamLoginSecure' || m[1] === 'sessionid') pick[m[1]] = m[2];
-      });
-      const keep = Object.keys(pick).map(function (k) { return k + '=' + pick[k]; });
-      const header = keep.join('; ');
-      log('cookies: ' + cookies.length + ' kept=' + keep.length + ' bytes=' + header.length);
-      log('names: ' + Object.keys(pick).join(','));
-      if (!/steamLoginSecure/.test(header)) { log('no steamLoginSecure'); process.exit(2); }
-      await crawlComments(header).catch(function (e) { log('crawl failed: ' + e.message); });
-      const r = await putSecret('STEAM_WEB_COOKIE', header);
-      log('secret write: ' + r.status);
-      // 同时刷新 CM 用的 refresh token：descriptors 作业靠它登录，过期就会 AccessDenied
-      try {
-        const rt = s && s.refreshToken;
-        if (rt) {
-          const r2 = await putSecret('STEAM_REFRESH_TOKEN', rt);
-          log('token write: ' + r2.status);
-        } else {
-          log('token write: skipped (no refreshToken on session)');
-        }
-      } catch (e) { log('token write fail: ' + e.message); }
-      if (r.status !== 200 && r.status !== 201) { log(r.body); process.exit(4); }
-      process.exit(0);
-    } catch (e) { log('cookie fail', e.message); process.exit(2); }
+    try { await saveCookiesAndExit(s); }
+    catch (e) { log('cookie fail', e.message); process.exit(2); }
   });
   const start = await s.startWithCredentials({ accountName: ACC, password: PASS });
   if (start.actionRequired) {
@@ -195,5 +207,15 @@ function parseBlocks(html) {
       try { await s.submitSteamGuardCode(code); log('code submitted ok'); } catch (e) { log('submit failed: ' + e.message + ' eresult=' + (e.eresult || '')); process.exit(4); }
     }
   }
+}
+
+(async function main() {
+  if (!CF_TOKEN || !CF_ACC) { log('no CF credentials, skip'); return; }
+  // 优先 refresh token（稳定，不触发 Steam Guard，不受云 IP 密码登录封锁影响）
+  const ok = await refreshTokenLogin();
+  if (ok) return;
+  // 回退到密码登录（仅当 refresh token 失效时）
+  log('falling back to password login');
+  await passwordLogin();
   setTimeout(function () { log('timeout'); process.exit(6); }, 300000);
 })().catch(function (e) { log('fatal', e.message); process.exit(7); });
