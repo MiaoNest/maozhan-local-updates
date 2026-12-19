@@ -94,8 +94,9 @@ def translate(texts):
     """主线路 Bilibili，失败回退 Worker Edge。"""
     out = translate_bilibili(texts)
     if out:
-        return out
-    return translate_worker(texts)
+        return out, "bilibili"
+    out = translate_worker(texts)
+    return out, "edge"
 
 def main():
     total_done = 0
@@ -130,19 +131,16 @@ def main():
             batch = items[i:i+10]
             titles = [t for _, t in batch]
             try:
-                arr = translate(titles)
+                arr, engine = translate(titles)
                 if not arr:
                     log("    批次返回异常，跳过"); time.sleep(2); continue
                 for (mid, orig), zh in zip(batch, arr):
                     zh = str(zh or "").strip()
-                    # 翻译结果本身是中文才计数；但如果翻译后还是英文（像 Mplib 2.0
-                    # 这类专有名词），也要写进叠加层，否则每轮都会重新翻一遍，
-                    # 白白消耗额度。写进去的值与原标题相同，对展示无影响。
                     if zh and CJK.search(zh):
                         payload[mid] = [zh, ""]
                     elif zh:
-                        payload[mid] = [zh, ""]   # 已尝试标记，内容不变
-                log("    批次 " + str(i//10+1) + " OK → 累计 " + str(len(payload)))
+                        payload[mid] = [zh, ""]
+                log("    批次 " + str(i//10+1) + " OK[" + engine + "] → 累计 " + str(len(payload)))
             except Exception as e:
                 log("    翻译失败: " + str(e)[:80])
             time.sleep(0.8)
