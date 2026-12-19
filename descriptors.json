@@ -221,6 +221,298 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-19T12:52:23.323Z"
   },
+  "3840753533": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3840753533",
+   "title": "Calculator",
+   "fileName": "3840753533.zip",
+   "fileSizeBytes": 44919,
+   "contentVersion": "manifest-3787204783983779271",
+   "directUrl": "",
+   "manifestId": "3787204783983779271",
+   "depotId": 2868840,
+   "requestCode": "14810015400774464214",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:24.915Z"
+  },
+  "3841065202": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3841065202",
+   "title": "温迪 Venti（愚者换皮）",
+   "fileName": "3841065202.zip",
+   "fileSizeBytes": 79130505,
+   "contentVersion": "manifest-7952389913755678778",
+   "directUrl": "",
+   "manifestId": "7952389913755678778",
+   "depotId": 2868840,
+   "requestCode": "15671593284624649779",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:24.915Z"
+  },
+  "3841494945": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3841494945",
+   "title": "The Culinarian",
+   "fileName": "3841494945.zip",
+   "fileSizeBytes": 9229931,
+   "contentVersion": "manifest-8652024597819216320",
+   "directUrl": "",
+   "manifestId": "8652024597819216320",
+   "depotId": 2868840,
+   "requestCode": "7188932333236964402",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:24.915Z"
+  },
+  "3841539366": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3841539366",
+   "title": "The Thief",
+   "fileName": "3841539366.zip",
+   "fileSizeBytes": 18386755,
+   "contentVersion": "manifest-2058389732811594777",
+   "directUrl": "",
+   "manifestId": "2058389732811594777",
+   "depotId": 2868840,
+   "requestCode": "6198317838313200581",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:24.764Z"
+  },
   "3842342119": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1023,6 +1315,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-19T12:52:22.212Z"
+  },
+  "3846182454": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3846182454",
+   "title": "亡灵契约师｜群青的魔女全卡图替换",
+   "fileName": "3846182454.zip",
+   "fileSizeBytes": 97540399,
+   "contentVersion": "manifest-2341433261710406214",
+   "directUrl": "",
+   "manifestId": "2341433261710406214",
+   "depotId": 2868840,
+   "requestCode": "812618434532003436",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:24.915Z"
   },
   "3846346247": {
    "mode": "UGC",
