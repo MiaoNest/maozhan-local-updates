@@ -2,6 +2,225 @@
  "generatedAt": "2026-12-19T12:42:01.115Z",
  "appId": 2868840,
  "items": {
+  "3747638748": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3747638748",
+   "title": "事件透视 RandomVision",
+   "fileName": "3747638748.zip",
+   "fileSizeBytes": 196939,
+   "contentVersion": "manifest-2846702407909059691",
+   "directUrl": "",
+   "manifestId": "2846702407909059691",
+   "depotId": 2868840,
+   "requestCode": "8417436400343082454",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:33.515Z"
+  },
+  "3747880391": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3747880391",
+   "title": "[Azur Lane] Base Ship - \"Python\" Boss and Elite Monster MOD",
+   "fileName": "3747880391.zip",
+   "fileSizeBytes": 3470112,
+   "contentVersion": "manifest-9002342193396547681",
+   "directUrl": "",
+   "manifestId": "9002342193396547681",
+   "depotId": 2868840,
+   "requestCode": "1887044795344035256",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:33.666Z"
+  },
+  "3748706217": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3748706217",
+   "title": "Darkest Dungeon Narrator Voice – Custom Narration",
+   "fileName": "3748706217.zip",
+   "fileSizeBytes": 184786340,
+   "contentVersion": "manifest-3042197195850595350",
+   "directUrl": "",
+   "manifestId": "3042197195850595350",
+   "depotId": 2868840,
+   "requestCode": "12496444637363575562",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:33.068Z"
+  },
   "3749033335": {
    "mode": "UGC",
    "appId": 2868840,
@@ -220,6 +439,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-19T12:52:28.333Z"
+  },
+  "3752445798": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3752445798",
+   "title": "+JP FakeMerchantExpansion 日本語化 [ModLocalizer]",
+   "fileName": "3752445798.zip",
+   "fileSizeBytes": 14159,
+   "contentVersion": "manifest-5786571921821794644",
+   "directUrl": "",
+   "manifestId": "5786571921821794644",
+   "depotId": 2868840,
+   "requestCode": "14480221896554325216",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:33.065Z"
   },
   "3758930550": {
    "mode": "UGC",
@@ -1096,6 +1388,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-19T12:52:26.185Z"
+  },
+  "3838935516": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3838935516",
+   "title": "愚者旋律改名：攻防过",
+   "fileName": "3838935516.zip",
+   "fileSizeBytes": 6624,
+   "contentVersion": "manifest-4199718034866075900",
+   "directUrl": "",
+   "manifestId": "4199718034866075900",
+   "depotId": 2868840,
+   "requestCode": "5584768104682552163",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:33.666Z"
   },
   "3840753533": {
    "mode": "UGC",
