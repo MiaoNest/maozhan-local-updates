@@ -3,9 +3,13 @@
 // 这样你看到的码在之后 ~60 秒内都还能被扫成功。
 const fs = require('fs');
 const { execSync } = require('child_process');
-const { LoginSession } = require('steam-session');
+const { LoginSession, EAuthTokenPlatformType } = require('steam-session');
 const REPO = 'MiaoNest/maozhan-local-updates';
 const PAT = process.env.GH_PAT || '';
+// MINT_PLATFORM: 1=SteamClient(默认，给 descriptors/CDN 用)，2=WebBrowser(给 web cookie 用)
+const PLATFORM = Number(process.env.MINT_PLATFORM || 1);
+const PLATFORM_NAME = { 1: 'SteamClient', 2: 'WebBrowser', 3: 'MobileApp' }[PLATFORM] || String(PLATFORM);
+const SECRET_NAME = PLATFORM === 2 ? 'STEAM_REFRESH_TOKEN' : 'MINT_REFRESH_TOKEN';
 function log(){ console.log.apply(console, ['[' + new Date().toISOString().slice(11,19) + ']'].concat([].slice.call(arguments))); }
 const ENV = Object.assign({}, process.env, { GH_TOKEN: PAT });
 function publish(url) {
@@ -19,17 +23,18 @@ function publish(url) {
 }
 function writeToken(rt) {
   try {
-    execSync('gh secret set MINT_REFRESH_TOKEN --repo ' + REPO, { input: rt, stdio: ['pipe','ignore','inherit'], env: ENV });
-    log('MINT_REFRESH_TOKEN written');
+    execSync('gh secret set ' + SECRET_NAME + ' --repo ' + REPO, { input: rt, stdio: ['pipe','ignore','inherit'], env: ENV });
+    log(SECRET_NAME + ' written');
   } catch (e) { log('secret write failed', e.message); }
 }
 async function main() {
   const deadline = Date.now() + 25 * 60 * 1000;
   let round = 0;
+  log('platform=' + PLATFORM_NAME + ' secret=' + SECRET_NAME);
   while (Date.now() < deadline) {
     round++;
     try {
-      const s = new LoginSession(1);
+      const s = new LoginSession(PLATFORM);
       s.on('authenticated', function () {
         const rt = s.refreshToken;
         log('AUTHENTICATED round=' + round + ' len=' + String(rt || '').length);
