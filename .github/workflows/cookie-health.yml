@@ -1,8 +1,7 @@
 name: cookie-health
 
 on:
-  schedule:
-    - cron: '17 * * * *'
+  # 2026-12-19：Worker 已改为匿名抓取，cookie 状态不再需要监控。保留手动触发。
   workflow_dispatch:
 
 permissions:
