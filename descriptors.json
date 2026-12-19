@@ -1170,6 +1170,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-19T12:52:26.186Z"
   },
+  "3810917618": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3810917618",
+   "title": "势魏延｜三国杀主题角色 Mod",
+   "fileName": "3810917618.zip",
+   "fileSizeBytes": 76806110,
+   "contentVersion": "manifest-6187688877645539775",
+   "directUrl": "",
+   "manifestId": "6187688877645539775",
+   "depotId": 2868840,
+   "requestCode": "17327297374949845649",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:36.315Z"
+  },
   "3811350909": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1243,6 +1316,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-19T12:52:23.323Z"
   },
+  "3813813219": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3813813219",
+   "title": "[影之诗·影之幻境] ShadowverseWarchess × STS2",
+   "fileName": "3813813219.zip",
+   "fileSizeBytes": 53804926,
+   "contentVersion": "manifest-437185788175590719",
+   "directUrl": "",
+   "manifestId": "437185788175590719",
+   "depotId": 2868840,
+   "requestCode": "10238244565294065426",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:36.315Z"
+  },
   "3815579206": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1315,6 +1461,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-19T12:52:28.863Z"
+  },
+  "3817969864": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3817969864",
+   "title": "Grab Snakebite on Sight",
+   "fileName": "3817969864.zip",
+   "fileSizeBytes": 315931,
+   "contentVersion": "manifest-5045369574981729085",
+   "directUrl": "",
+   "manifestId": "5045369574981729085",
+   "depotId": 2868840,
+   "requestCode": "17754558447517115466",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:36.315Z"
   },
   "3820891865": {
    "mode": "UGC",
@@ -1462,6 +1681,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-19T12:52:23.323Z"
   },
+  "3823878336": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3823878336",
+   "title": "碧蓝幻想 Relink · 希耶提 | Seofon – Granblue Fantasy: Relink (Public Beta)",
+   "fileName": "3823878336.zip",
+   "fileSizeBytes": 187451071,
+   "contentVersion": "manifest-8085809904991345369",
+   "directUrl": "",
+   "manifestId": "8085809904991345369",
+   "depotId": 2868840,
+   "requestCode": "8016214978183398040",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:36.314Z"
+  },
   "3824854157": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1534,6 +1826,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-19T12:52:26.185Z"
+  },
+  "3831792775": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3831792775",
+   "title": "La Bestia de Nurgle / The Beast of Nurgle",
+   "fileName": "3831792775.zip",
+   "fileSizeBytes": 27826065,
+   "contentVersion": "manifest-3985084441622884336",
+   "directUrl": "",
+   "manifestId": "3985084441622884336",
+   "depotId": 2868840,
+   "requestCode": "67007536466450077",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache5-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache10-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-19T12:52:36.314Z"
   },
   "3832142299": {
    "mode": "UGC",
