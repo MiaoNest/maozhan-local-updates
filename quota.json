@@ -1,28 +1,28 @@
 {
- "generatedAt": "2026-12-25T22:47:07.436Z",
+ "generatedAt": "2026-12-26T02:55:35.424Z",
  "period": "month",
- "day": "2026-12-25",
- "used": 1158910,
+ "day": "2026-12-26",
+ "used": 1168170,
  "limit": 10000000,
- "pct": 11.6,
+ "pct": 11.7,
  "degraded": false,
  "overageUsd": 0,
  "baseUsd": 5,
  "byScript": {
   "maozhan": 27560,
-  "spire-workshop": 1125880,
+  "spire-workshop": 1135140,
   "mgss-room": 5470
  },
  "accounts": [
   {
    "label": "A(旧)",
    "id": "b6d64d79f9803334b73fb98bd076a83d",
-   "used": 573840
+   "used": 575810
   },
   {
    "label": "B(生产)",
    "id": "52f4979964b9dec78e8f4493410ce24a",
-   "used": 1158910
+   "used": 1168170
   }
  ],
  "bindingAccount": "B(生产)"
