@@ -75,6 +75,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-26T12:28:49.160Z"
   },
+  "3775147277": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3775147277",
+   "title": "双先古之民遗物 (Double Ancient Relic)",
+   "fileName": "3775147277.zip",
+   "fileSizeBytes": 8489,
+   "contentVersion": "manifest-1905181700851648763",
+   "directUrl": "",
+   "manifestId": "1905181700851648763",
+   "depotId": 2868840,
+   "requestCode": "9995844505589979410",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:52.810Z"
+  },
   "3807160929": {
    "mode": "UGC",
    "appId": 2868840,
@@ -294,6 +367,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-26T12:28:51.011Z"
   },
+  "3817947760": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3817947760",
+   "title": "合欢宗柳如烟 Liu Ruyan",
+   "fileName": "3817947760.zip",
+   "fileSizeBytes": 120228037,
+   "contentVersion": "manifest-8217144298497093705",
+   "directUrl": "",
+   "manifestId": "8217144298497093705",
+   "depotId": 2868840,
+   "requestCode": "1620435630920314617",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:52.206Z"
+  },
   "3820891865": {
    "mode": "UGC",
    "appId": 2868840,
@@ -512,6 +658,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-26T12:28:47.396Z"
+  },
+  "3833708351": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3833708351",
+   "title": "WIP (4/85) Icewreath's Full Art Overhaul: Regent",
+   "fileName": "3833708351.zip",
+   "fileSizeBytes": 8575193,
+   "contentVersion": "manifest-1196040364559240118",
+   "directUrl": "",
+   "manifestId": "1196040364559240118",
+   "depotId": 2868840,
+   "requestCode": "16759561938502142685",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:52.660Z"
   },
   "3840753533": {
    "mode": "UGC",
@@ -1169,6 +1388,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-26T12:28:44.214Z"
+  },
+  "3843963355": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3843963355",
+   "title": "SCAgent--AI对话，好感度，嘴炮劝降，支持多人（修复增强版）",
+   "fileName": "3843963355.zip",
+   "fileSizeBytes": 64197126,
+   "contentVersion": "manifest-6078118892365843705",
+   "directUrl": "",
+   "manifestId": "6078118892365843705",
+   "depotId": 2868840,
+   "requestCode": "12578565427921553876",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:52.203Z"
   },
   "3845029435": {
    "mode": "UGC",
@@ -4527,6 +4819,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-26T12:28:33.630Z"
+  },
+  "3848443310": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848443310",
+   "title": "储菌 · 破碎菌王【测试分支】",
+   "fileName": "3848443310.zip",
+   "fileSizeBytes": 88108166,
+   "contentVersion": "manifest-1017658873627118866",
+   "directUrl": "",
+   "manifestId": "1017658873627118866",
+   "depotId": 2868840,
+   "requestCode": "4442145567288422923",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:52.203Z"
   },
   "3848453998": {
    "mode": "UGC",
