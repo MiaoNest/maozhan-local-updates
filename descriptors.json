@@ -951,6 +951,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-26T12:28:22.565Z"
   },
+  "3847814214": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847814214",
+   "title": "Mesugaki Regent全卡面替换 (Mesugaki Regent Card Art)",
+   "fileName": "3847814214.zip",
+   "fileSizeBytes": 117447727,
+   "contentVersion": "manifest-4808544790406802102",
+   "directUrl": "",
+   "manifestId": "4808544790406802102",
+   "depotId": 2868840,
+   "requestCode": "6415827051312703542",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:37.760Z"
+  },
   "3847938361": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1973,6 +2046,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-26T12:28:33.631Z"
   },
+  "3848530421": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848530421",
+   "title": "[鸣潮//Wuthering Waves] 今汐 Jinhsi",
+   "fileName": "3848530421.zip",
+   "fileSizeBytes": 149192628,
+   "contentVersion": "manifest-5162002272668388844",
+   "directUrl": "",
+   "manifestId": "5162002272668388844",
+   "depotId": 2868840,
+   "requestCode": "12353826169823690664",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:37.135Z"
+  },
   "3848542306": {
    "mode": "UGC",
    "appId": 2868840,
@@ -2264,6 +2410,152 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-26T12:28:27.209Z"
+  },
+  "3848699193": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848699193",
+   "title": "文本打乱",
+   "fileName": "3848699193.zip",
+   "fileSizeBytes": 12226964,
+   "contentVersion": "manifest-1223825128118878107",
+   "directUrl": "",
+   "manifestId": "1223825128118878107",
+   "depotId": 2868840,
+   "requestCode": "10157330840011070729",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:37.761Z"
+  },
+  "3848729396": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848729396",
+   "title": "爱丽丝 · 故障机器人粗线全卡图",
+   "fileName": "3848729396.zip",
+   "fileSizeBytes": 86409950,
+   "contentVersion": "manifest-2239752970617544664",
+   "directUrl": "",
+   "manifestId": "2239752970617544664",
+   "depotId": 2868840,
+   "requestCode": "2930121711630898855",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:37.761Z"
   },
   "3848809472": {
    "mode": "UGC",
@@ -2848,6 +3140,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2026-12-26T12:28:32.311Z"
+  },
+  "3849074034": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3849074034",
+   "title": "Minecraft-WitchBrew",
+   "fileName": "3849074034.zip",
+   "fileSizeBytes": 9615818,
+   "contentVersion": "manifest-1673106838745752158",
+   "directUrl": "",
+   "manifestId": "1673106838745752158",
+   "depotId": 2868840,
+   "requestCode": "18342070870080069586",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache8-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache9-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache4-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2026-12-26T12:28:37.560Z"
   },
   "3849104027": {
    "mode": "UGC",
