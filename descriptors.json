@@ -221,6 +221,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:19:54.932Z"
   },
+  "3845252903": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3845252903",
+   "title": "穷仔的尖塔搭子",
+   "fileName": "3845252903.zip",
+   "fileSizeBytes": 4719613,
+   "contentVersion": "manifest-644958696656217934",
+   "directUrl": "",
+   "manifestId": "644958696656217934",
+   "depotId": 2868840,
+   "requestCode": "5811023835947622496",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:19:56.377Z"
+  },
   "3846750678": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1024,6 +1097,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:19:53.485Z"
   },
+  "3848319513": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848319513",
+   "title": "Blue Archive — Takanashi Hoshino (Armed) Replaces The Watcher v0.5.10",
+   "fileName": "3848319513.zip",
+   "fileSizeBytes": 74861579,
+   "contentVersion": "manifest-593510615686539714",
+   "directUrl": "",
+   "manifestId": "593510615686539714",
+   "depotId": 2868840,
+   "requestCode": "1300569183661290445",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:19:56.682Z"
+  },
   "3848389713": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1462,6 +1608,152 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:19:52.384Z"
   },
+  "3848880667": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848880667",
+   "title": "Frieren — Public Playtest",
+   "fileName": "3848880667.zip",
+   "fileSizeBytes": 34724497,
+   "contentVersion": "manifest-2337342037151711045",
+   "directUrl": "",
+   "manifestId": "2337342037151711045",
+   "depotId": 2868840,
+   "requestCode": "3035869253218496099",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:19:56.582Z"
+  },
+  "3848970526": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3848970526",
+   "title": "WaluigiMelodies",
+   "fileName": "3848970526.zip",
+   "fileSizeBytes": 10659826,
+   "contentVersion": "manifest-820929152829101521",
+   "directUrl": "",
+   "manifestId": "820929152829101521",
+   "depotId": 2868840,
+   "requestCode": "14504869654224327160",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:19:56.377Z"
+  },
   "3848972915": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1680,6 +1972,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:19:50.933Z"
+  },
+  "3849028136": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3849028136",
+   "title": "境界的两面 · 八云紫 | Yukari Yakumo",
+   "fileName": "3849028136.zip",
+   "fileSizeBytes": 92456301,
+   "contentVersion": "manifest-3343228938465402006",
+   "directUrl": "",
+   "manifestId": "3343228938465402006",
+   "depotId": 2868840,
+   "requestCode": "4307461505186487944",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:19:56.376Z"
   },
   "3849032776": {
    "mode": "UGC",
