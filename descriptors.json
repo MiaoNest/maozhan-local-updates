@@ -2,6 +2,79 @@
  "generatedAt": "2027-01-02T21:09:48.285Z",
  "appId": 2868840,
  "items": {
+  "3807160929": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3807160929",
+   "title": "AutoTarget",
+   "fileName": "3807160929.zip",
+   "fileSizeBytes": 9274,
+   "contentVersion": "manifest-2016543171472439156",
+   "directUrl": "",
+   "manifestId": "2016543171472439156",
+   "depotId": 2868840,
+   "requestCode": "7360800005130718396",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:11.934Z"
+  },
   "3811350909": {
    "mode": "UGC",
    "appId": 2868840,
@@ -220,6 +293,152 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:20:09.934Z"
+  },
+  "3824854157": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3824854157",
+   "title": "Fencer Vargas",
+   "fileName": "3824854157.zip",
+   "fileSizeBytes": 7965877,
+   "contentVersion": "manifest-6865925319953355840",
+   "directUrl": "",
+   "manifestId": "6865925319953355840",
+   "depotId": 2868840,
+   "requestCode": "6217776165721329693",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:11.783Z"
+  },
+  "3841065202": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3841065202",
+   "title": "温迪 Venti（愚者换皮）",
+   "fileName": "3841065202.zip",
+   "fileSizeBytes": 79130505,
+   "contentVersion": "manifest-7952389913755678778",
+   "directUrl": "",
+   "manifestId": "7952389913755678778",
+   "depotId": 2868840,
+   "requestCode": "9004373107054659803",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:11.610Z"
   },
   "3841539366": {
    "mode": "UGC",
@@ -1827,6 +2046,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:19:59.358Z"
   },
+  "3847437910": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847437910",
+   "title": "wallpaper 背景",
+   "fileName": "3847437910.zip",
+   "fileSizeBytes": 4058457,
+   "contentVersion": "manifest-4596038422528824661",
+   "directUrl": "",
+   "manifestId": "4596038422528824661",
+   "depotId": 2868840,
+   "requestCode": "17701122336755439949",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:11.884Z"
+  },
   "3847700108": {
    "mode": "UGC",
    "appId": 2868840,
@@ -2045,6 +2337,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:20:05.072Z"
+  },
+  "3847788662": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3847788662",
+   "title": "回调愚者（RevertedFool）",
+   "fileName": "3847788662.zip",
+   "fileSizeBytes": 100740,
+   "contentVersion": "manifest-6131811986060588426",
+   "directUrl": "",
+   "manifestId": "6131811986060588426",
+   "depotId": 2868840,
+   "requestCode": "12791672199250084326",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:11.610Z"
   },
   "3847814214": {
    "mode": "UGC",
