@@ -2,6 +2,79 @@
  "generatedAt": "2027-01-02T21:09:48.285Z",
  "appId": 2868840,
  "items": {
+  "3747562127": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3747562127",
+   "title": "Flagellant (Playable character)",
+   "fileName": "3747562127.zip",
+   "fileSizeBytes": 71017899,
+   "contentVersion": "manifest-6965505102860892896",
+   "directUrl": "",
+   "manifestId": "6965505102860892896",
+   "depotId": 2868840,
+   "requestCode": "2347303876900353417",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:18.585Z"
+  },
   "3747600443": {
    "mode": "UGC",
    "appId": 2868840,
@@ -294,6 +367,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:20:14.500Z"
   },
+  "3751898896": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3751898896",
+   "title": "快速SL按钮 / Quick SL Button",
+   "fileName": "3751898896.zip",
+   "fileSizeBytes": 12579,
+   "contentVersion": "manifest-2659034380097476262",
+   "directUrl": "",
+   "manifestId": "2659034380097476262",
+   "depotId": 2868840,
+   "requestCode": "9471414136105463573",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:18.482Z"
+  },
   "3757404569": {
    "mode": "UGC",
    "appId": 2868840,
@@ -439,6 +585,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:20:15.884Z"
+  },
+  "3764086482": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3764086482",
+   "title": "Life with spire（Tom ＆ Jerry pictures）",
+   "fileName": "3764086482.zip",
+   "fileSizeBytes": 53153418,
+   "contentVersion": "manifest-7734610584806033944",
+   "directUrl": "",
+   "manifestId": "7734610584806033944",
+   "depotId": 2868840,
+   "requestCode": "4875849989254613779",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:18.585Z"
   },
   "3796018942": {
    "mode": "UGC",
@@ -805,6 +1024,79 @@
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:20:16.085Z"
   },
+  "3817002306": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3817002306",
+   "title": "观者形态与美化",
+   "fileName": "3817002306.zip",
+   "fileSizeBytes": 14392319,
+   "contentVersion": "manifest-275869655969140952",
+   "directUrl": "",
+   "manifestId": "275869655969140952",
+   "depotId": 2868840,
+   "requestCode": "13847026998990185133",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:18.685Z"
+  },
   "3820891865": {
    "mode": "UGC",
    "appId": 2868840,
@@ -1096,6 +1388,79 @@
    ],
    "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
    "expiresAt": "2027-01-02T21:20:17.180Z"
+  },
+  "3833061799": {
+   "mode": "UGC",
+   "appId": 2868840,
+   "publishedFileId": "3833061799",
+   "title": "战士美化（可战损版）·贞德",
+   "fileName": "3833061799.zip",
+   "fileSizeBytes": 33054815,
+   "contentVersion": "manifest-1207202016833009848",
+   "directUrl": "",
+   "manifestId": "1207202016833009848",
+   "depotId": 2868840,
+   "requestCode": "7584328953918515471",
+   "endpoints": [
+    {
+     "origin": "https://steampipe.akamaized.net",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-hkg2.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-hkg1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-tyo1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-sgp1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-lax1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache1-fra1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache7-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache2-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache3-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache6-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache12-sea1.steamcontent.com",
+     "query": ""
+    },
+    {
+     "origin": "https://cache11-sea1.steamcontent.com",
+     "query": ""
+    }
+   ],
+   "depotKeyBase64": "7+QFt81O51tpYfKK2LqapXqeVwV4V9vZIeVq07NHzTs=",
+   "expiresAt": "2027-01-02T21:20:18.532Z"
   },
   "3840753533": {
    "mode": "UGC",
